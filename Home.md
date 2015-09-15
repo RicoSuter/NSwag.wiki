@@ -1,12 +1,12 @@
 Swagger generators: 
 
-- [[WebApiToSwaggerGenerator]]
-- [[AssemblyTypeToSwaggerGenerator]]
+- From ASP.NET Web API controller: [[WebApiToSwaggerGenerator]] and [[WebApiAssemblyToSwaggerGenerator]]
+- From .NET type: [[AssemblyToSwaggerGenerator]]
 
 Client generators: 
 
-- [[SwaggerToCSharpGenerator]]
-- [[SwaggerToTypeScriptGenerator]]
+- To C#/.NET: [[SwaggerToCSharpGenerator]]
+- To TypeScript: [[SwaggerToTypeScriptGenerator]]
 
 Usage types: 
 
