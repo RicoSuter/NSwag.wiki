@@ -3,7 +3,7 @@ Swagger generators:
 - From ASP.NET Web API controller: 
     - [[WebApiToSwaggerGenerator]]
     - [[WebApiAssemblyToSwaggerGenerator]]
-- From .NET type: [[AssemblyToSwaggerGenerator]]
+- From .NET type: [[AssemblyTypeToSwaggerGenerator]]
 
 Client generators: 
 
