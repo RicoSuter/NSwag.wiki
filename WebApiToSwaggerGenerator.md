@@ -5,7 +5,7 @@ The `WebApiToSwaggerGenerator` generates a Swagger specification from a Web API 
 	
     var swaggerSpecification = service.ToJson();
 
-You should use [[AssemblyToSwaggerGenerator]] to generate the Swagger specification for a type in an external .NET DLL. 
+You should use [[WebApiAssemblyToSwaggerGenerator]] to generate the Swagger specification for a type in an external .NET DLL. 
 
 Supported Web API attributes: 
 
