@@ -15,7 +15,7 @@ Supported Web API attributes:
 - HttpGetAttribute, HttpPostAttribute, HttpPutAttribute, HttpDeleteAttribute, HttpOptionsAttribute
 - FromBodyAttribute on the action method parameter
 
-# Usage
+## Usage
 
 The generator is mainly used to expose a Swagger specification via an Web API action method: 
 
@@ -26,13 +26,14 @@ The generator is mainly used to expose a Swagger specification via an Web API ac
         [HttpGet]
         public HttpResponseMessage Swagger()
         {
-            var generator = new WebApiToSwaggerGenerator(Configuration.Routes.First(r => !string.IsNullOrEmpty(r.RouteTemplate)).RouteTemplate);
+            var defaultRoute = Configuration.Routes.First(r => !string.IsNullOrEmpty(r.RouteTemplate)).RouteTemplate;
+            var generator = new WebApiToSwaggerGenerator(defaultRoute);
             var service = generator.Generate(GetType(), "Swagger");
             return new HttpResponseMessage { Content = new StringContent(service.ToJson(), Encoding.UTF8) };
         }
     }
 
-# Sample
+## Sample
 
 Web API Controller: 
 
