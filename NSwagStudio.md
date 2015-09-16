@@ -1,1 +1,1 @@
-[!](NSwagStudioScreenshot01.png)
+![](NSwagStudioScreenshot01.png)
