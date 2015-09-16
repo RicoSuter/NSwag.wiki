@@ -38,7 +38,7 @@ The generator is mainly used to expose a Swagger specification via an Web API ac
         }
     }
 
-## Sample
+## Full sample Web API controller
 
 Web API Controller: 
 
