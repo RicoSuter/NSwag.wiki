@@ -1,4 +1,4 @@
-The following code generates a Swagger specification for a Web API controller type in an external .NET assembly: 
+The following code generates a Swagger specification for a Web API controller class in an external .NET assembly: 
 
     var assemblyPath = "path/to/assembly.dll";
     var defaultRoute = "api/{controller}/{action}/{id}";
