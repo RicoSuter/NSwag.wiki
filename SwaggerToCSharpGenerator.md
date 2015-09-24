@@ -1,4 +1,4 @@
-Generates C# client code and DTO classes from a given Swagger specification: 
+The following code generates the  C# client code and DTO classes from a given Swagger specification: 
 
 	var service = SwaggerService.FromJson("...");
 	

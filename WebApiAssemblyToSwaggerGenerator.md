@@ -1,6 +1,11 @@
-The following code generates a Swagger specification for a Web API controller type in an external .NET assembly: 
+The following code generates a Swagger specification for a Web API controller class in an external .NET assembly: 
 
-    var generator = new WebApiAssemblyToSwaggerGenerator("path/to/assembly.dll");
-    return generator.FromWebApiAssembly("MyWebApiControllerName", "api/{controller}/{action}/{id}").ToJson();
+    var assemblyPath = "path/to/assembly.dll";
+    var defaultRoute = "api/{controller}/{action}/{id}";
+    
+    var generator = new WebApiAssemblyToSwaggerGenerator(assemblyPath);
+    var swaggerService = generator.Generate("MyWebApiControllerName", defaultRoute); 
 
-The external assembly is loaded in a seperate AppDomain so that there are no type collisions and the assembly can be correctly unloaded.
+    var swaggerJson = swaggerService.ToJson();
+
+The external assembly is loaded in a seperate AppDomain so that there are no type collisions and the assembly can be correctly unloaded. 
