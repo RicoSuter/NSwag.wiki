@@ -48,6 +48,8 @@ Sometimes, the result type of an controller action method cannot be read using r
 		...
 	}
 
+You can use the attribute from the `System.Data.Linq.dll` or the `NSwag.Annotations` assembly. 
+
 ## Full sample Web API controller
 
 Web API Controller: 
