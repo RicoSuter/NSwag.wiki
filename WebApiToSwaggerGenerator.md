@@ -48,7 +48,14 @@ Sometimes, the result type of an controller action method cannot be read using r
 		...
 	}
 
-You can use the attribute from the `System.Data.Linq.dll` or the `NSwag.Annotations` assembly. 
+You can use the attribute from the `System.Data.Linq.dll` or the `NSwag.Annotations` assembly. If you use the latter attribute, you can define result types per HTTP status code: 
+
+	[ResultType("200", typeof(Person))]
+	[ResultType("500", typeof(PersonNotFoundException))]
+	public HttpResponseMessage Get(int id)
+	{
+		...
+	}
 
 ## Full sample Web API controller
 
