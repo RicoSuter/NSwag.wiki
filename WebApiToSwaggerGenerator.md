@@ -15,7 +15,7 @@ Supported Web API attributes:
 - HttpGetAttribute, HttpPostAttribute, HttpPutAttribute, HttpDeleteAttribute, HttpOptionsAttribute
 - FromBodyAttribute on the action method parameter
 
-## Provide Swagger specification from Web API action
+## Serve Swagger specification from Web API action
 
 The generator is mainly used to expose a Swagger specification via an Web API action method: 
 
