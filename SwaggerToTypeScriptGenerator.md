@@ -7,3 +7,10 @@ The following code generates the TypeScript client code and DTO interfaces from 
 	
 	var code = generator.GenerateFile();
 
+Options: 
+
+- Class: The client class name
+- AsyncType: 
+	- Callbacks: The generated client class uses callbacks
+	- Q: The generated client class uses the Q promises library
+- More options: [[ClientGeneratorBase]]

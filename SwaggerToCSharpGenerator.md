@@ -7,3 +7,9 @@ The following code generates the  C# client code and DTO classes from a given Sw
 	generator.Namespace = "MyNamespace";
 	
 	var code = generator.GenerateFile();
+	
+Options: 
+
+- Class: The client class name
+- Namespace: The namespace of the client and DTO classes
+- More options: [[ClientGeneratorBase]]
