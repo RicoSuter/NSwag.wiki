@@ -15,7 +15,7 @@ Supported Web API attributes:
 - HttpGetAttribute, HttpPostAttribute, HttpPutAttribute, HttpDeleteAttribute, HttpOptionsAttribute
 - FromBodyAttribute on the action method parameter
 
-## Usage
+## Serve the Swagger specification from Web API action
 
 The generator is mainly used to expose a Swagger specification via an Web API action method: 
 
@@ -37,6 +37,25 @@ The generator is mainly used to expose a Swagger specification via an Web API ac
             };
         }
     }
+
+## Specify the result type
+
+Sometimes, the result type of an controller action method cannot be read using reflection. This is the case when a method returns an HttpResponseMessage. To let the generator know the result type, you can add the ResultTypeAttribute: 
+
+	[ResultType(typeof(Person))]
+	public HttpResponseMessage Get(int id)
+	{
+		...
+	}
+
+You can use the attribute from the `System.Data.Linq.dll` or the `NSwag.Annotations` assembly. If you use the latter attribute, you can define result types per HTTP status code: 
+
+	[ResultType("200", typeof(Person))]
+	[ResultType("500", typeof(PersonNotFoundException))]
+	public HttpResponseMessage Get(int id)
+	{
+		...
+	}
 
 ## Full sample Web API controller
 
