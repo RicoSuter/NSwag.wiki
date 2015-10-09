@@ -10,6 +10,6 @@ The following code generates the  C# client code and DTO classes from a given Sw
 	
 Options: 
 
-- Class: The client class name
-- Namespace: The namespace of the client and DTO classes
+- **Class:** The client class name
+- **Namespace:** The namespace of the client and DTO classes
 - More options: [[ClientGeneratorBase]]
