@@ -7,7 +7,7 @@ The `WebApiToSwaggerGenerator` generates a Swagger specification from a Web API 
 
 You should use [[WebApiAssemblyToSwaggerGenerator]] to generate the Swagger specification for a type in an external .NET DLL. 
 
-Supported Web API attributes: 
+**Supported ASP.NET Web API attributes**:
 
 - `RouteAttribute` and `ActionNameAttribute` on the action method, with support for Route constraints (e.g. `[Route("users/{id:int}"]`)
 - `RoutePrefixAttribute` on the controller class
