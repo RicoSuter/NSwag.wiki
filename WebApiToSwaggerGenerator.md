@@ -9,11 +9,11 @@ You should use [[WebApiAssemblyToSwaggerGenerator]] to generate the Swagger spec
 
 Supported Web API attributes: 
 
-- RouteAttribute and ActionNameAttribute on the action method, with support for Route constraints (e.g. `[Route("users/{id:int}"]`)
-- RoutePrefixAttribute on the controller class
-- DescriptionAttribute on the action method
-- HttpGetAttribute, HttpPostAttribute, HttpPutAttribute, HttpDeleteAttribute, HttpOptionsAttribute, AcceptVerbsAttribute
-- FromBodyAttribute on the action method parameter
+- `RouteAttribute` and `ActionNameAttribute` on the action method, with support for Route constraints (e.g. `[Route("users/{id:int}"]`)
+- `RoutePrefixAttribute` on the controller class
+- `DescriptionAttribute` on the action method
+- `HttpGetAttribute`, `HttpPostAttribute`, `HttpPutAttribute`, `HttpDeleteAttribute`, `HttpOptionsAttribute`, `AcceptVerbsAttribute`
+- `FromBodyAttribute` on the action method parameter
 
 ## Serve the Swagger specification from Web API action
 
