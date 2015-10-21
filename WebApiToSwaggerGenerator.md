@@ -57,6 +57,8 @@ You can use the attribute from the `System.Data.Linq.dll` or the `NSwag.Annotati
 		...
 	}
 
+The `ResultTypeAttribute` with the HTTP status code parameter can be found in the [`NSwag.Annotations` NuGet package](https://www.nuget.org/packages/NSwag.Annotations/), or implemented in your own project (it just needs the same class name and properties). 
+
 ## Full sample Web API controller
 
 Web API Controller: 
