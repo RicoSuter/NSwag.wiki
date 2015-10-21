@@ -10,4 +10,6 @@ The following code generates a Swagger specification for a Web API controller cl
 
 The external assembly is loaded in a seperate AppDomain so that there are no type collisions and the assembly can be correctly unloaded. 
 
-The generator uses [[WebApiToSwaggerGenerator]] to generate the Swagger specification.
+The generator uses the [[WebApiToSwaggerGenerator]] generator to produce the Swagger specification.
+
+Also check out the page [[T4]] which describes how to generate client code with Visual Studio T4 templates. 
