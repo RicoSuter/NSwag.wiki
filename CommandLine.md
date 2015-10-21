@@ -10,7 +10,7 @@ Generate Swagger specification from a Web API controller in a .NET assembly, see
 
 Generate TypeScript client code from a Swagger specifiation, see [[SwaggerToTypeScriptGenerator]]:
 
-    nswag typescript /input:MyWebService.swagger /output:MyClass.ts
+    nswag typescript /input:MyWebService.swagger /output:MyModule.ts
 
 Generate C# client code from a Swagger specifiation, see [[SwaggerToCSharpGenerator]]:
 
