@@ -14,4 +14,4 @@ Generate TypeScript client code from a Swagger specifiation, see [[SwaggerToType
 
 Generate C# client code from a Swagger specifiation, see [[SwaggerToCSharpGenerator]]:
 
-    nswag csharp /input:MyWebService.swagger /output:MyClass.cs /class:MyServiceClient /namespace:MyNamespace
+    nswag csharp /input:MyWebService.swagger /output:MyServiceClient.cs /class:MyServiceClient /namespace:MyNamespace
