@@ -37,26 +37,26 @@ The generator is mainly used to expose a Swagger specification via an Web API ac
         }
     }
 
-## Specify the result type
+## Specify the response type
 
-Sometimes, the result type of an controller action method cannot be read using reflection. This is the case when a method returns an HttpResponseMessage. To let the generator know the result type, you can add the ResultTypeAttribute: 
+Sometimes, the response type of an controller action method cannot be read using reflection. This is the case when a method returns an HttpResponseMessage. To let the generator know the response type, you can add the ResponseTypeAttribute: 
 
-	[ResultType(typeof(Person))]
+	[ResponseType(typeof(Person))]
 	public HttpResponseMessage Get(int id)
 	{
 		...
 	}
 
-You can use the attribute from the `System.Data.Linq.dll` or the `NSwag.Annotations` assembly. If you use the latter attribute, you can define result types per HTTP status code: 
+You can use the attribute from the `System.Web.Http.Description` namespace or the `NSwag.Annotations` assembly. If you use the latter attribute, you can define result types per HTTP status code: 
 
-	[ResultType("200", typeof(Person))]
-	[ResultType("500", typeof(PersonNotFoundException))]
+	[ResponseType("200", typeof(Person))]
+	[ResponseType("500", typeof(PersonNotFoundException))]
 	public HttpResponseMessage Get(int id)
 	{
 		...
 	}
 
-The `ResultTypeAttribute` with the HTTP status code parameter can be found in the [`NSwag.Annotations` NuGet package](https://www.nuget.org/packages/NSwag.Annotations/), or implemented in your own project (it just needs the same class name and properties). 
+The `ResponseTypeTypeAttribute` with the HTTP status code parameter can be found in the [`NSwag.Annotations` NuGet package](https://www.nuget.org/packages/NSwag.Annotations/), or implemented in your own project (it just needs the same class name and properties). 
 
 ## Full sample Web API controller
 
