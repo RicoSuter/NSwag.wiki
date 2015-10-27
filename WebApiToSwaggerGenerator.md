@@ -39,7 +39,7 @@ The generator is mainly used to expose a Swagger specification via an Web API ac
 
 ## Specify the response type
 
-Sometimes, the response type of an controller action method cannot be read using reflection. This is the case when a method returns an HttpResponseMessage. To let the generator know the response type, you can add the ResponseTypeAttribute: 
+Sometimes, the response type of an action method cannot be read using reflection. As an example, this is the case when a method returns an `HttpResponseMessage`. To let the Swagger generator know the response type, you can add the `ResponseTypeAttribute` to the action method: 
 
 	[ResponseType(typeof(Person))]
 	public HttpResponseMessage Get(int id)
@@ -47,7 +47,7 @@ Sometimes, the response type of an controller action method cannot be read using
 		...
 	}
 
-You can use the attribute from the `System.Web.Http.Description` namespace or the `NSwag.Annotations` assembly. If you use the latter attribute, you can define result types per HTTP status code: 
+You can use the attribute from the `System.Web.Http.Description` namespace or the `NSwag.Annotations` assembly. If you use the latter attribute, you can also define result types per HTTP status code: 
 
 	[ResponseType("200", typeof(Person))]
 	[ResponseType("500", typeof(PersonNotFoundException))]
