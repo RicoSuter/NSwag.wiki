@@ -13,5 +13,5 @@
 **Usage** 
 
 - [[CommandLine]]
-- [[T4 Templates|T4]]
+- [[T4 templates|T4]]
 - [[NSwagStudio]]
