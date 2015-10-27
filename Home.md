@@ -9,3 +9,9 @@
 
 - TypeScript, [[SwaggerToTypeScriptGenerator]]
 - CSharp, [[SwaggerToCSharpGenerator]]
+
+**Usage** 
+
+- [[CommandLine]]
+- [[T4]]
+- [[NSwagStudio]]
