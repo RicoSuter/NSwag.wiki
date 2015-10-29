@@ -21,3 +21,15 @@ Generate C# client code from a Swagger specifiation, see [[SwaggerToCSharpGenera
                          /output:MyServiceClient.cs
                          /class:MyServiceClient 
                          /namespace:MyNamespace
+
+## JSON Schema converters
+
+Generate C# classes from a JSON Schema: 
+
+    nswag jsonschema2csharp /input:JsonSchema.json 
+                            /output:MyClasses.cs
+
+Generate TypeScript interfaces from a JSON Schema: 
+
+    nswag jsonschema2typescript /input:JsonSchema.json 
+                                /output:MyInterfaces.ts
