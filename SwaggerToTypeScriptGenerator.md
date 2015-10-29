@@ -13,6 +13,6 @@ Options:
 
 - **Class:** The client class name
 - **AsyncType:** 
-	- **Callbacks:** The generated client class uses callbacks
-	- **Q:** The generated client class uses the Q promises library
+	- **Callbacks:** The generated client class uses callbacks and JQuery for HTTP calls
+	- **Q:** The generated client class uses the Q promises library and JQuery for HTTP calls
 - More options: [[ClientGeneratorBase]]
