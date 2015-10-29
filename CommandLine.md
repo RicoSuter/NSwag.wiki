@@ -1,4 +1,4 @@
-To see all available command line commands and parameters, start the command line application **"NSwag.exe"** without parameters and enter "help" as command.
+To see all available command line commands and parameters, start the command line application **"NSwag.exe"** without parameters and enter "help" as command. All "input" parameter accept file paths, URLs and JSON data. 
 
 ## Swagger Generators
 
