@@ -8,6 +8,11 @@ Generate Swagger specification from a Web API controller in a .NET assembly, see
                          /controller:MyNamespace.MyController 
                          /output:MyWebService.json
 
+To generate a single Swagger specification for all controllers in the assembly, just call the command without the `controller` parameter:
+
+    nswag webapi2swagger /assembly:MyWebApiAssembly.dll 
+                         /output:MyWebService.json
+
 ## Client Generators
 
 Generate TypeScript client code from a Swagger specifiation, see [[SwaggerToTypeScriptGenerator]]:
