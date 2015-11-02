@@ -17,7 +17,7 @@ You should use [[WebApiAssemblyToSwaggerGenerator]] to generate the Swagger spec
     - `HttpGetAttribute`, `HttpPostAttribute`, `HttpPutAttribute`, `HttpDeleteAttribute`, `HttpOptionsAttribute`, `AcceptVerbsAttribute`
 - Action method parameters: 
     - `FromBodyAttribute` on the action method parameter
-    - `ModelBinderAttribute` is currently NOT supported
+    - `ModelBinderAttribute` is currently **NOT** supported
 
 ## Serve the Swagger specification from Web API action
 
