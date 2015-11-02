@@ -8,11 +8,16 @@ You should use [[WebApiAssemblyToSwaggerGenerator]] to generate the Swagger spec
 
 **Supported ASP.NET Web API attributes**:
 
-- `RouteAttribute` and `ActionNameAttribute` on the action method, with support for Route constraints (e.g. `[Route("users/{id:int}"]`)
-- `RoutePrefixAttribute` on the controller class
-- `DescriptionAttribute` on the action method
-- `HttpGetAttribute`, `HttpPostAttribute`, `HttpPutAttribute`, `HttpDeleteAttribute`, `HttpOptionsAttribute`, `AcceptVerbsAttribute`
-- `FromBodyAttribute` on the action method parameter
+- Controller classes
+    - `RoutePrefixAttribute` on the controller class
+    - `DescriptionAttribute` on the controller class (used as Swagger 'Summary')
+- Action methods
+    - `RouteAttribute` and `ActionNameAttribute` on the action method, with support for Route constraints (e.g. `[Route("users/{id:int}"]`)
+    - `DescriptionAttribute` on the action method (used as Swagger operation 'Description')
+    - `HttpGetAttribute`, `HttpPostAttribute`, `HttpPutAttribute`, `HttpDeleteAttribute`, `HttpOptionsAttribute`, `AcceptVerbsAttribute`
+- Action method parameters: 
+    - `FromBodyAttribute` on the action method parameter
+    - `ModelBinderAttribute` is currently NOT supported
 
 ## Serve the Swagger specification from Web API action
 
