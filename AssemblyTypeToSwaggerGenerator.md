@@ -1,7 +1,12 @@
 The following code generates a Swagger specification for the given type and no operations. The intention is to generate DTO classes for other programming platforms from this specification. 
 
-    var generator = new AssemblyTypeToSwaggerGenerator("path/to/assembly.dll");
-    var service = generator.Generate("FullTypeName");
+	var settings = new AssemblyTypeToSwaggerGenerator
+	{
+		AssemblyPath = "path/to/assembly.dll"
+	};
+	
+    var generator = new AssemblyTypeToSwaggerGenerator(settings);
+    var service = generator.Generate(new string[] { "FullTypeName" });
     
     var swaggerSpecification = service.ToJson();
     

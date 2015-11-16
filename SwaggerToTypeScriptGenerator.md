@@ -4,15 +4,18 @@ The following code generates the TypeScript client code and DTO interfaces from 
 
 	var service = SwaggerService.FromJson("...");
 	
-	var generator = new SwaggerToTypeScriptGenerator(service);
-	generator.Class = "MyClass";
+	var settings = new SwaggerToTypeScriptGeneratorSettings
+	{
+		ClassName = "MyClass";
+	};
 	
+	var generator = new SwaggerToTypeScriptGenerator(service, settings);
 	var code = generator.GenerateFile();
 
-Options: 
+Settings (SwaggerToTypeScriptGeneratorSettings): 
 
-- **Class:** The client class name
+- **ClassName:** The client class name
 - **AsyncType:** 
 	- **Callbacks:** The generated client class uses callbacks and JQuery for HTTP calls
 	- **Q:** The generated client class uses the Q promises library and JQuery for HTTP calls
-- More options: [[ClientGeneratorBase]]
+- More settings: [[ClientGeneratorBase]]

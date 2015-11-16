@@ -23,7 +23,7 @@ Generate TypeScript client code from a Swagger specifiation, see [[SwaggerToType
 Generate C# client code from a Swagger specifiation, see [[SwaggerToCSharpGenerator]]:
 
     nswag swagger2csharp /input:MyWebService.json 
-                         /class:MyServiceClient 
+                         /classname:MyServiceClient 
                          /namespace:MyNamespace
                          /output:MyServiceClient.cs
 
