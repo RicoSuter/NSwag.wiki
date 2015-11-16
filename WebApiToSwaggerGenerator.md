@@ -1,6 +1,10 @@
 The `WebApiToSwaggerGenerator` generates a Swagger specification from a Web API controller type: 
 
-    var generator = new WebApiToSwaggerGenerator("api/{controller}/{action}/{id}");
+    var settings = new WebApiToSwaggerGeneratorSettings 
+    { 
+        DefaultUrlTemplate = "api/{controller}/{action}/{id}" 
+    };
+    var generator = new WebApiToSwaggerGenerator(settings);
     var service = generator.Generate<PersonsController>();
     var swaggerSpecification = service.ToJson();
 
