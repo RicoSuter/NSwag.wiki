@@ -15,7 +15,9 @@ The following code generates the TypeScript client code and DTO interfaces from 
 Settings (SwaggerToTypeScriptGeneratorSettings): 
 
 - **ClassName:** The client class name
-- **AsyncType:** 
-	- **Callbacks:** The generated client class uses callbacks and JQuery for HTTP calls
-	- **Q:** The generated client class uses the Q promises library and JQuery for HTTP calls
+- **ModuleName:** The TypeScript module name or empty for no module declaration
+- **Template:** 
+	- **JQueryCallbacks:** The generated client class uses callbacks and JQuery for HTTP calls
+	- **JQueryQPromises:** The generated client class uses the Q promises library and JQuery for HTTP calls
+	- **AngularJS:** The generated client class uses the $http service from AngularJS
 - More settings: [[ClientGeneratorBase]]
