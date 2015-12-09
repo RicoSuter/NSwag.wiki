@@ -3,7 +3,7 @@
 - ASP.NET Web API
     - [[WebApiToSwaggerGenerator]]
     - [[WebApiAssemblyToSwaggerGenerator]]
-- Types from .NET assemblies, [[AssemblyToSwaggerGenerator]]
+- Types from .NET assemblies, [[AssemblyTypeToSwaggerGenerator]]
 
 **Client Generators:** 
 
