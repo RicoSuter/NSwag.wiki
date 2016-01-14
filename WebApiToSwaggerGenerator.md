@@ -8,7 +8,7 @@ The `WebApiToSwaggerGenerator` generates a Swagger specification from a Web API 
     var service = generator.Generate<PersonsController>();
     var swaggerSpecification = service.ToJson();
 
-You should use [[WebApiAssemblyToSwaggerGenerator]] to generate the Swagger specification for a type in an external .NET DLL. 
+You should use [[WebApiAssemblyToSwaggerGenerator]] to generate the Swagger specification for a type in an external .NET DLL. The generator uses [the NJsonSchema JsonSchemaGenerator](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schema for the .NET types.
 
 **Supported ASP.NET Web API attributes**:
 
