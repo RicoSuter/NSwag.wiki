@@ -1,7 +1,7 @@
 Base class of: 
 
-- [[SwaggerToCSharpGenerator]]
-- [[SwaggerToTypeScriptGenerator]]
+- [[SwaggerToCSharpClientGenerator]]
+- [[SwaggerToTypeScriptClientGenerator]]
 
 Settings for all implementations (ClientGeneratorBaseSettings): 
 
