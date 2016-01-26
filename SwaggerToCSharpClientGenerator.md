@@ -13,7 +13,7 @@ The following code generates the C# client code and DTO classes from a given Swa
 	var generator = new SwaggerToCSharpGenerator(service, settings);	
 	var code = generator.GenerateFile();
 	
-Settings (SwaggerToCSharpClientGeneratorSettings): 
+Settings ([[SwaggerToCSharpClientGeneratorSettings]]): 
 
 - **ClassName:** The client class name
 - **Namespace:** The namespace of the client and DTO classes

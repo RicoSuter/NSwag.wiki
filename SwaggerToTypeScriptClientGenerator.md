@@ -12,7 +12,7 @@ The following code generates the TypeScript client code and DTO interfaces from 
 	var generator = new SwaggerToTypeScriptGenerator(service, settings);
 	var code = generator.GenerateFile();
 
-Settings (SwaggerToTypeScriptClientGeneratorSettings): 
+Settings ([[SwaggerToTypeScriptClientGeneratorSettings]]): 
 
 - **ClassName:** The client class name
 - **ModuleName:** The TypeScript module name or empty for no module declaration
