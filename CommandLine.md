@@ -15,12 +15,12 @@ To generate a single Swagger specification for all controllers in the assembly, 
 
 ## Client Generators
 
-Generate TypeScript client code from a Swagger specifiation, see [[SwaggerToTypeScriptGenerator]]:
+Generate TypeScript client code from a Swagger specifiation, see [[SwaggerToTypeScriptClientGenerator]]:
 
     nswag swagger2typescript /input:MyWebService.json 
                              /output:MyModule.ts
 
-Generate C# client code from a Swagger specifiation, see [[SwaggerToCSharpGenerator]]:
+Generate C# client code from a Swagger specifiation, see [[SwaggerToCSharpClientGenerator]]:
 
     nswag swagger2csharp /input:MyWebService.json 
                          /classname:MyServiceClient 

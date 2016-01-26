@@ -7,8 +7,8 @@
 
 **Code Generators:** 
 
-- TypeScript, [[SwaggerToTypeScriptGenerator]]
-- CSharp, [[SwaggerToCSharpGenerator]]
+- TypeScript, [[SwaggerToTypeScriptClientGenerator]]
+- CSharp, [[SwaggerToCSharpClientGenerator]]
 
 **Usage** 
 
