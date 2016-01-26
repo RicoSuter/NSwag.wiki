@@ -5,7 +5,7 @@
     - [[WebApiAssemblyToSwaggerGenerator]]
 - Types from .NET assemblies, [[AssemblyTypeToSwaggerGenerator]]
 
-**Client Generators:** 
+**Code Generators:** 
 
 - TypeScript, [[SwaggerToTypeScriptGenerator]]
 - CSharp, [[SwaggerToCSharpGenerator]]
