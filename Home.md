@@ -1,14 +1,16 @@
 **Swagger Generators:**
 
-- ASP.NET Web API
+- ASP.NET Web API: 
     - [[WebApiToSwaggerGenerator]]
     - [[WebApiAssemblyToSwaggerGenerator]]
-- Types from .NET assemblies, [[AssemblyTypeToSwaggerGenerator]]
+- Types from .NET assemblies: [[AssemblyTypeToSwaggerGenerator]]
 
 **Code Generators:** 
 
-- TypeScript, [[SwaggerToTypeScriptClientGenerator]]
-- CSharp, [[SwaggerToCSharpClientGenerator]]
+- TypeScript client: [[SwaggerToTypeScriptClientGenerator]]
+- CSharp client: [[SwaggerToCSharpClientGenerator]]
+- CSharp Web API Controllers: [[SwaggerToCSharpControllerGenerator]]
+    - Used when doing API first development
 
 **Usage** 
 
