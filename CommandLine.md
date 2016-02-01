@@ -17,24 +17,24 @@ To generate a single Swagger specification for all controllers in the assembly, 
 
 Generate TypeScript client code from a Swagger specifiation, see [[SwaggerToTypeScriptClientGenerator]]:
 
-    nswag swagger2typescript /input:MyWebService.json 
-                             /output:MyModule.ts
+    nswag swagger2tsclient /input:MyWebService.json 
+                           /output:MyModule.ts
 
 Generate C# client code from a Swagger specifiation, see [[SwaggerToCSharpClientGenerator]]:
 
-    nswag swagger2csharp /input:MyWebService.json 
-                         /classname:MyServiceClient 
-                         /namespace:MyNamespace
-                         /output:MyServiceClient.cs
+    nswag swagger2csclient /input:MyWebService.json 
+                           /classname:MyServiceClient 
+                           /namespace:MyNamespace
+                           /output:MyServiceClient.cs
 
 ## JSON Schema converters
 
 Generate C# classes from a JSON Schema: 
 
-    nswag jsonschema2csharp /input:JsonSchema.json 
-                            /output:MyClasses.cs
+    nswag jsonschema2csclient /input:JsonSchema.json 
+                              /output:MyClasses.cs
 
 Generate TypeScript interfaces from a JSON Schema: 
 
-    nswag jsonschema2typescript /input:JsonSchema.json 
-                                /output:MyInterfaces.ts
+    nswag jsonschema2tsclient /input:JsonSchema.json 
+                              /output:MyInterfaces.ts
