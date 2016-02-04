@@ -36,9 +36,15 @@ The generator is mainly used to expose a Swagger specification via an Web API ac
         {
             var defaultRoute = Configuration.Routes
                 .First(r => !string.IsNullOrEmpty(r.RouteTemplate)).RouteTemplate;
+
+            var settings = new WebApiToSwaggerGeneratorSettings 
+            {
+                DefaultUrlTemplate = defaultRoute
+            }
 				
-            var generator = new WebApiToSwaggerGenerator(defaultRoute);
+            var generator = new WebApiToSwaggerGenerator(settings);
             var service = generator.Generate(GetType(), "Swagger");
+
             return new HttpResponseMessage 
             { 
                 Content = new StringContent(service.ToJson(), Encoding.UTF8) 
