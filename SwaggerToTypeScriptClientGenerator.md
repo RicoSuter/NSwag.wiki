@@ -21,4 +21,20 @@ Settings ([[SwaggerToTypeScriptClientGeneratorSettings]]):
 	- **JQueryPromises:** The generated client class uses the promises (Q or ES polyfilled) and JQuery for HTTP calls
 	- **Angular:** The generated client class uses the $http service from AngularJS
 	- **Angular2:** The generated client class uses the http service from Angular 2
+
+		import {DataClient} from 'serviceClients';
+
+		@Component({
+			...
+			providers: [
+				provide(DataClient, { useClass: DataClient })
+			]
+		})
+		export class MyComponent {
+			constructor( @Inject(DataClient) public client: DataClient) {
+
+			}
+			
+			...
+
 - More settings: [[ClientGeneratorBase]]
