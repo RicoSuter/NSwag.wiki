@@ -23,7 +23,7 @@ Settings ([[SwaggerToTypeScriptClientGeneratorSettings]]):
 	- **Angular2:** The generated client class uses the http service from Angular 2
 
 		import {DataClient} from 'serviceClients';
-
+    
 		@Component({
 			...
 			providers: [
