@@ -27,11 +27,13 @@ Settings ([[SwaggerToTypeScriptClientGeneratorSettings]]):
 ## Templates
 ### Angular2 
 
-Usage of the Angular2 client
+The **Angular2** template generates an Angular 2 service to access your backend. 
 
 * Sample client class name: DataClient
 * Sample TypeScript file name: serviceClients.ts
  
+Usage in an Angular 2 component via reflection: 
+
 	import {DataClient} from 'serviceClients';
 	
 	@Component({
