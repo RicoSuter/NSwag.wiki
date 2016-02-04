@@ -7,7 +7,7 @@ The following code generates a Swagger specification for a Web API controller cl
 	};
     
     var generator = new WebApiAssemblyToSwaggerGenerator(settings);
-    var swaggerService = generator.GenerateForSingleController("MyWebApiControllerName"); 
+    var swaggerService = generator.GenerateForController("MyWebApiControllerName"); 
 
     var swaggerJson = swaggerService.ToJson();
 
