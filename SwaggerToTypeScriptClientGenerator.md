@@ -27,7 +27,10 @@ Settings ([[SwaggerToTypeScriptClientGeneratorSettings]]):
 ## Templates
 ### Angular2 
 
-Usage of the Angular2 client:
+Usage of the Angular2 client
+
+* Sample client class name: DataClient
+* Sample TypeScript file name: serviceClients.ts
  
 	import {DataClient} from 'serviceClients';
 	
