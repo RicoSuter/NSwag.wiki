@@ -71,7 +71,7 @@ You can use the attribute from the `System.Web.Http.Description` namespace or th
 		...
 	}
 
-The `ResponseTypeTypeAttribute` with the HTTP status code parameter can be found in the [`NSwag.Annotations` NuGet package](https://www.nuget.org/packages/NSwag.Annotations/), or implemented in your own project (it just needs the same class name and properties). The implementation can be copied [here](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/ResponseTypeAttribute.cs) (the namespace can be changed).
+The `ResponseTypeAttribute` with the HTTP status code parameter can be found in the [`NSwag.Annotations` NuGet package](https://www.nuget.org/packages/NSwag.Annotations/), or implemented in your own project (it just needs the same class name and properties). The implementation can be copied [here](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/ResponseTypeAttribute.cs) (the namespace can be changed).
 
 ## Full sample Web API controller
 
