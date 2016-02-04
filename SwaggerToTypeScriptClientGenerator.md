@@ -19,5 +19,6 @@ Settings ([[SwaggerToTypeScriptClientGeneratorSettings]]):
 - **Template:** 
 	- **JQueryCallbacks:** The generated client class uses callbacks and JQuery for HTTP calls
 	- **JQueryPromises:** The generated client class uses the promises (Q or ES polyfilled) and JQuery for HTTP calls
-	- **AngularJS:** The generated client class uses the $http service from AngularJS
+	- **Angular:** The generated client class uses the $http service from AngularJS
+	- **Angular2:** The generated client class uses the http service from Angular 2
 - More settings: [[ClientGeneratorBase]]
