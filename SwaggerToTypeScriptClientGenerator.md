@@ -22,19 +22,18 @@ Settings ([[SwaggerToTypeScriptClientGeneratorSettings]]):
 	- **Angular:** The generated client class uses the $http service from AngularJS
 	- **Angular2:** The generated client class uses the http service from Angular 2
 
-		import {DataClient} from 'serviceClients';
-    
-		@Component({
-			...
-			providers: [
-				provide(DataClient, { useClass: DataClient })
-			]
-		})
-		export class MyComponent {
-			constructor( @Inject(DataClient) public client: DataClient) {
-
-			}
-			
-			...
-
+        import {DataClient} from 'serviceClients';
+        
+        @Component({
+            ...
+            providers: [
+                provide(DataClient, { useClass: DataClient })
+            ]
+        })
+        export class MyComponent {
+            constructor( @Inject(DataClient) public client: DataClient) {
+            
+            }
+            
+            ...
 - More settings: [[ClientGeneratorBase]]
