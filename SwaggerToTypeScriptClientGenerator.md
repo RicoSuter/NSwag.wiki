@@ -24,8 +24,8 @@ Settings ([[SwaggerToTypeScriptClientGeneratorSettings]]):
 
 - More settings: [[ClientGeneratorBase]]
 
-** Templates
-*** Angular2 
+## Templates
+### Angular2 
 
 Usage of the Angular2 client:
  
