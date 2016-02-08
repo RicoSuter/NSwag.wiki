@@ -73,14 +73,22 @@ You can use the attribute from the `System.Web.Http.Description` namespace or th
 
 The `ResponseTypeAttribute` with the HTTP status code parameter can be found in the [`NSwag.Annotations` NuGet package](https://www.nuget.org/packages/NSwag.Annotations/), or implemented in your own project (it just needs the same class name and properties). The implementation can be copied [here](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/ResponseTypeAttribute.cs) (the namespace can be changed).
 
-### Specify an empty response (HTTP 204)
-
-To mark an operation with no response content, use the same attribute as before: 
+To define an operation without response (i.e. HTTP 204), use the `ResponseTypeAttribute` attribute and `typeof(void)`: 
 
 	[ResponseType(typeof(void))]
 	public HttpResponseMessage Save(Person person)
 	{
 		...
+	}
+
+If the response type cannot be determined, the generated response will be of type `file`: 
+
+	"responses": {
+	  "200": {
+		"schema": {
+		  "type": "file"
+		}
+	  }
 	}
 
 ## Full sample Web API controller
