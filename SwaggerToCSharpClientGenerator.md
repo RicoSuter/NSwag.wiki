@@ -21,3 +21,52 @@ Settings ([[SwaggerToCSharpClientGeneratorSettings]]):
 - **UseHttpClientCreationMethod**
 - **AdditionalNamespaceUsages**
 - More settings: [[ClientGeneratorBase]]
+
+## Customize the generated client class
+
+### Extend the generated partial class
+
+If you generate a C# client class, then it is marked as partial: 
+
+**Services.cs**:
+
+    public partial class MyClient
+    {
+        partial void PrepareRequest(HttpClient request, ref string url);
+
+        partial void ProcessResponse(HttpClient request, HttpResponseMessage response);
+
+        ...
+    }
+
+This way you can extend the class in another file: 
+
+**Services.Extensions.cs**:
+
+    public partial class MyClient
+    {
+        public void MyAdditionalMethod() 
+        {
+            ...
+        }
+
+        partial void PrepareRequest(HttpClient request, ref string url)
+        {
+            // TODO: Prepare the request and modify the URL if needed
+        }
+
+        partial void ProcessResponse(HttpClient request, HttpResponseMessage response);
+        {
+            // TODO: Post-process the response
+        }
+    }
+
+### Implement a base class
+
+If the `ClientBaseClass` setting is set, then the generated client inherits from the class: 
+
+    public partial class MyClient : MyBaseClass
+    {
+        ...
+    }
+
