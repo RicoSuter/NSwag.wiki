@@ -70,3 +70,29 @@ If the `ClientBaseClass` setting is set, then the generated client inherits from
         ...
     }
 
+If you need to control how the `HttpClient` is instantiated (or need another HTTP client class), you can also enable the `UseHttpClientCreationMethod` setting. This way the HTTP client class is created by the `CreateHttpClientAsync` method of the base class: 
+
+    public partial class MyClient : MyBaseClass
+    {
+        public Task MyOperationAsync() 
+        {
+            ...
+            var client = await CreateHttpClientAsync(cancellationToken).ConfigureAwait(false);
+            ...
+        }
+    }
+
+The `MyBaseClass` class would look like this: 
+
+    public class MyBaseClass
+    {
+        protected async Task<HttpClient> CreateHttpClientAsync(CancellationToken cancellationToken)
+        {
+            var client = new HttpClient();
+            // TODO: Customize HTTP client
+            return client; 
+        }
+    }
+
+
+
