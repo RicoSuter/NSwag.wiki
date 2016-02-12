@@ -34,15 +34,14 @@ The **Angular2** template generates an Angular 2 service to access your backend.
  
 Usage in an Angular 2 component via reflection: 
 
-	import {DataClient} from 'serviceClients';
 	import {HTTP_PROVIDERS} from 'angular2/http';
+	import {DataClient} from 'serviceClients';
 
 	@Component({
-		...
 		providers: [HTTP_PROVIDERS, DataClient]
 	})
 	export class MyComponent {
 		constructor(private client: DataClient) {
-                     ...
-                }
-        }
+			...
+		}
+	}
