@@ -17,7 +17,7 @@ The generator uses the [[WebApiToSwaggerGenerator]] generator to produce the Swa
 
 Also check out the page [[T4]] which describes how to generate client code with Visual Studio T4 templates. 
 
-## Generate Swagger for .NET Core assembly (DNX)
+## Load Web API controller from a .NET Core assembly (DNX)
 
 To generate the Swagger specification from a .NET Core assembly just follow these steps: 
 
