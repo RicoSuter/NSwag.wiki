@@ -91,17 +91,6 @@ If the response type cannot be determined, the generated response will be of typ
 	  }
 	}
     
-## Generate Swagger for .NET Core ASP.NET project
-
-To generate the Swagger specification from a .NET Core assembly just follow these steps: 
-
-1. Open project projerties and enable `Produce outputs on build` in the "Build" tab
-2. Compile your project so that the outputs are available
-3. Right-click your project and select "Publish..." and publish your project to the file system.
-4. In the NSwag Studio or the command line tools use the following settings: 
-    - `ReferencePaths`: `MyApplication\Debug\PublishOutput\approot\packages`
-    - `AssemblyPath`: `MyApplication\Debug\dnxcore50\MyApplication.dll`
-
 ## Full sample Web API controller
 
 Web API Controller: 
