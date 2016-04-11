@@ -16,3 +16,14 @@ The external assembly is loaded in a seperate AppDomain so that there are no typ
 The generator uses the [[WebApiToSwaggerGenerator]] generator to produce the Swagger specification.
 
 Also check out the page [[T4]] which describes how to generate client code with Visual Studio T4 templates. 
+
+## Generate Swagger for .NET Core ASP.NET project
+
+To generate the Swagger specification from a .NET Core assembly just follow these steps: 
+
+1. Open project projerties and enable `Produce outputs on build` in the "Build" tab
+2. Compile your project so that the outputs are available
+3. Right-click your project and select "Publish..." and publish your project to the file system.
+4. In the NSwag Studio or the command line tools use the following settings: 
+    - `ReferencePaths`: `MyApplication\Debug\PublishOutput\approot\packages`
+    - `AssemblyPath`: `MyApplication\Debug\dnxcore50\MyApplication.dll`
