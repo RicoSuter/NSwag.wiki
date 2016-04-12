@@ -1,3 +1,5 @@
+**Package:** NSwag.CodeGeneration
+
 The following code generates a Swagger specification for a Web API controller class in an external .NET assembly: 
 	
 	var settings = new WebApiAssemblyToSwaggerGeneratorSettings
