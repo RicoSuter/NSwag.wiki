@@ -1,3 +1,5 @@
+**Package:** NSwag.CodeGeneration
+
 The following code generates a Swagger specification for the given type and no operations. The intention is to generate DTO classes for other programming platforms from via a Swagger specification. 
 
 	var settings = new AssemblyTypeToSwaggerGenerator
