@@ -1,3 +1,5 @@
+**Package:** NSwag.Core
+
 The `WebApiToSwaggerGenerator` generates a Swagger specification from a Web API controller type: 
 
     var settings = new WebApiToSwaggerGeneratorSettings 
