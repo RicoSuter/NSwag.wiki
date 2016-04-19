@@ -4,25 +4,30 @@ Inherits from [[ClientGeneratorBase]]
 
 The following code generates the C# client code and DTO classes from a given Swagger specification: 
 
-	var service = SwaggerService.FromJson("...");
-	
-	var settings = new SwaggerToCSharpGeneratorSettings
-	{
-		ClassName = "MyClass", 
-		Namespace = "MyNamespace"
-	};
-	
-	var generator = new SwaggerToCSharpGenerator(service, settings);	
-	var code = generator.GenerateFile();
-	
-Settings ([[SwaggerToCSharpClientGeneratorSettings]]): 
+```cs
+var service = SwaggerService.FromJson("...");
+
+var settings = new SwaggerToCSharpGeneratorSettings
+{
+    ClassName = "MyClass", 
+    Namespace = "MyNamespace"
+};
+
+var generator = new SwaggerToCSharpGenerator(service, settings);	
+var code = generator.GenerateFile();
+```
+
+## Settings 
+
+Base settings: [[ClientGeneratorBase]]
 
 - **ClassName:** The client class name
 - **Namespace:** The namespace of the client and DTO classes
 - **ClientBaseClass**
 - **UseHttpClientCreationMethod**
 - **AdditionalNamespaceUsages**
-- More settings: [[ClientGeneratorBase]]
+
+More information: [SwaggerToCSharpGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpGeneratorSettings.cs)
 
 ## Customize the generated client class
 
@@ -32,69 +37,76 @@ If you generate a C# client class, then it is marked as partial:
 
 **Services.cs**:
 
-    public partial class MyClient
-    {
-        partial void PrepareRequest(HttpClient request, ref string url);
+```cs
+public partial class MyClient
+{
+    partial void PrepareRequest(HttpClient request, ref string url);
 
-        partial void ProcessResponse(HttpClient request, HttpResponseMessage response);
+    partial void ProcessResponse(HttpClient request, HttpResponseMessage response);
 
-        ...
-    }
+    ...
+}
+```
 
 This way you can extend the class in another file: 
 
 **Services.Extensions.cs**:
 
-    public partial class MyClient
+```cs
+public partial class MyClient
+{
+    public void MyAdditionalMethod() 
     {
-        public void MyAdditionalMethod() 
-        {
-            ...
-        }
-
-        partial void PrepareRequest(HttpClient request, ref string url)
-        {
-            // TODO: Prepare the request and modify the URL if needed
-        }
-
-        partial void ProcessResponse(HttpClient request, HttpResponseMessage response);
-        {
-            // TODO: Post-process the response
-        }
+        ...
     }
+
+    partial void PrepareRequest(HttpClient request, ref string url)
+    {
+        // TODO: Prepare the request and modify the URL if needed
+    }
+
+    partial void ProcessResponse(HttpClient request, HttpResponseMessage response);
+    {
+        // TODO: Post-process the response
+    }
+}
+```
 
 ### Implement a base class
 
 If the `ClientBaseClass` setting is set, then the generated client inherits from the class: 
 
-    public partial class MyClient : MyBaseClass
-    {
-        ...
-    }
+```cs
+public partial class MyClient : MyBaseClass
+{
+    ...
+}
+```
 
 If you need to control how the `HttpClient` is instantiated (or need another HTTP client class), you can also enable the `UseHttpClientCreationMethod` setting. This way the HTTP client class is created by the `CreateHttpClientAsync` method of the base class: 
 
-    public partial class MyClient : MyBaseClass
+```cs
+public partial class MyClient : MyBaseClass
+{
+    public Task MyOperationAsync() 
     {
-        public Task MyOperationAsync() 
-        {
-            ...
-            var client = await CreateHttpClientAsync(cancellationToken).ConfigureAwait(false);
-            ...
-        }
+        ...
+        var client = await CreateHttpClientAsync(cancellationToken).ConfigureAwait(false);
+        ...
     }
+}
+```
 
 The `MyBaseClass` class would look like this: 
 
-    public class MyBaseClass
+```cs
+public class MyBaseClass
+{
+    protected async Task<HttpClient> CreateHttpClientAsync(CancellationToken cancellationToken)
     {
-        protected async Task<HttpClient> CreateHttpClientAsync(CancellationToken cancellationToken)
-        {
-            var client = new HttpClient();
-            // TODO: Customize HTTP client
-            return client; 
-        }
+        var client = new HttpClient();
+        // TODO: Customize HTTP client
+        return client; 
     }
-
-
-
+}
+```

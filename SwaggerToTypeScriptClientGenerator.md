@@ -4,17 +4,22 @@ Inherits from [[ClientGeneratorBase]]
 
 The following code generates the TypeScript client code and DTO interfaces from a given Swagger specification: 
 
-	var service = SwaggerService.FromJson("...");
-	
-	var settings = new SwaggerToTypeScriptGeneratorSettings
-	{
-		ClassName = "MyClass";
-	};
-	
-	var generator = new SwaggerToTypeScriptGenerator(service, settings);
-	var code = generator.GenerateFile();
+```cs
+var swaggerSpec = "{...}"; 
+var service = SwaggerService.FromJson(swaggerSpec);
 
-Settings ([[SwaggerToTypeScriptClientGeneratorSettings]]): 
+var settings = new SwaggerToTypeScriptGeneratorSettings
+{
+	ClassName = "MyClass";
+};
+
+var generator = new SwaggerToTypeScriptGenerator(service, settings);
+var code = generator.GenerateFile();
+```
+
+## Settings
+
+Base settings: [[ClientGeneratorBase]]
 
 - **ClassName:** The client class name
 - **ModuleName:** The TypeScript module name or empty for no module declaration
@@ -24,9 +29,10 @@ Settings ([[SwaggerToTypeScriptClientGeneratorSettings]]):
 	- **AngularJS:** The generated client class uses the $http service from AngularJS
 	- **Angular2:** The generated client class uses the http service from Angular 2
 
-- More settings: [[ClientGeneratorBase]]
+More information: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
 
 ## Templates
+
 ### Angular2 
 
 The **Angular2** template generates an Angular 2 service to access your backend. 
@@ -36,14 +42,16 @@ The **Angular2** template generates an Angular 2 service to access your backend.
  
 Usage in an Angular 2 component via reflection: 
 
-	import {HTTP_PROVIDERS} from 'angular2/http';
-	import {DataClient} from 'serviceClients';
+```javascript
+import {HTTP_PROVIDERS} from 'angular2/http';
+import {DataClient} from 'serviceClients';
 
-	@Component({
-		providers: [HTTP_PROVIDERS, DataClient]
-	})
-	export class MyComponent {
-		constructor(private client: DataClient) {
-			...
-		}
+@Component({
+	providers: [HTTP_PROVIDERS, DataClient]
+})
+export class MyComponent {
+	constructor(private client: DataClient) {
+		...
 	}
+}
+```

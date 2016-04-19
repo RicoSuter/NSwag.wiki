@@ -1,19 +1,30 @@
-**Swagger Generators:**
-
-- ASP.NET Web API: 
-    - [[WebApiToSwaggerGenerator]]
-    - [[WebApiAssemblyToSwaggerGenerator]]
-- Types from .NET assemblies: [[AssemblyTypeToSwaggerGenerator]]
-
-**Code Generators:** 
-
-- TypeScript client: [[SwaggerToTypeScriptClientGenerator]]
-- CSharp client: [[SwaggerToCSharpClientGenerator]]
-- CSharp Web API Controllers: [[SwaggerToCSharpControllerGenerator]]
-    - Used when doing API first development
-
-**Usage** 
+## Ways to use the toolchain
 
 - [[CommandLine]]
 - [[T4 templates|T4]]
 - [[NSwagStudio]]
+
+## Classes
+
+### Core
+
+- [[SwaggerService]]
+
+### Generators
+
+**Swagger Generators:**
+
+- ASP.NET Web API to Swagger
+    - [[WebApiToSwaggerGenerator]]
+    - [[WebApiAssemblyToSwaggerGenerator]]
+- Types from .NET assemblies
+    - [[AssemblyTypeToSwaggerGenerator]]
+
+**Code Generators:** 
+
+- **TypeScript Client**
+	- [[SwaggerToTypeScriptClientGenerator]]
+- **CSharp Client**
+	- [[SwaggerToCSharpClientGenerator]]
+- **CSharp WebAPI Controllers** (contract first/schema first development)
+	- [[SwaggerToCSharpControllerGenerator]]
