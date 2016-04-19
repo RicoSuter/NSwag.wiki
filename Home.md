@@ -6,6 +6,8 @@
 
 ## Classes
 
+**Core:**
+
 - [[SwaggerService]]
 
 **Swagger Generators:**
