@@ -8,8 +8,6 @@
 
 - [[SwaggerService]]
 
-**Generators**
-
 **Swagger Generators:**
 
 - ASP.NET Web API to Swagger
