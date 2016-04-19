@@ -6,11 +6,11 @@
 
 ## Classes
 
-### Core
+### NSwag.Core
 
 - [[SwaggerService]]
 
-### Generators
+### NSwag.CodeGeneration
 
 **Swagger Generators:**
 
