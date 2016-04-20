@@ -33,7 +33,7 @@ More information: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github
 
 ## Date/time handling
 
-- All TypeScript client classes support the default Json.NET date/time in the form `\/Date(1198908717056)\/` ([read this article for more information](http://weblogs.asp.net/bleroy/dates-and-json)) which is the [default serialization output of Json.NET](http://james.newtonking.com/archive/2009/02/20/good-date-times-with-json-net)
+- All TypeScript client classes support the default Json.NET date/time in the form `\/Date(1198908717056)\/` ([more information](http://weblogs.asp.net/bleroy/dates-and-json)) which is the [default serialization output of Json.NET](http://james.newtonking.com/archive/2009/02/20/good-date-times-with-json-net)
 - **Angular 2:** In the Angular 2 template, you can pass a `JSON.parse` reviver function to the client which can convert date/time strings into a `Date` instance
 
 ## Templates
