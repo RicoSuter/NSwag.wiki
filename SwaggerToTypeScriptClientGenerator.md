@@ -31,6 +31,10 @@ Base settings: [[ClientGeneratorBase]]
 
 More information: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
 
+## Date/time handling
+
+TODO
+
 ## Templates
 
 ### Angular2 
