@@ -5,7 +5,7 @@ The `WebApiToSwaggerGenerator` generates a Swagger specification from a Web API 
 ```cs
 var settings = new WebApiToSwaggerGeneratorSettings 
 { 
-		DefaultUrlTemplate = "api/{controller}/{action}/{id}" 
+	DefaultUrlTemplate = "api/{controller}/{action}/{id}" 
 };
 var generator = new WebApiToSwaggerGenerator(settings);
 var service = generator.GenerateForController<PersonsController>();
@@ -36,27 +36,27 @@ The generator is mainly used to expose a Swagger specification via an Web API ac
 ```cs
 public class MyWebApiController : ApiController
 {
-		// TODO: Add action methods here
+	// TODO: Add action methods here
 
-		[HttpGet]
-		public HttpResponseMessage Swagger()
+	[HttpGet]
+	public HttpResponseMessage Swagger()
+	{
+		var defaultRoute = Configuration.Routes
+			.First(r => !string.IsNullOrEmpty(r.RouteTemplate)).RouteTemplate;
+
+		var settings = new WebApiToSwaggerGeneratorSettings 
 		{
-				var defaultRoute = Configuration.Routes
-						.First(r => !string.IsNullOrEmpty(r.RouteTemplate)).RouteTemplate;
-
-				var settings = new WebApiToSwaggerGeneratorSettings 
-				{
-						DefaultUrlTemplate = defaultRoute
-				}
-		
-				var generator = new WebApiToSwaggerGenerator(settings);
-				var service = generator.Generate(GetType(), "Swagger");
-
-				return new HttpResponseMessage 
-				{ 
-						Content = new StringContent(service.ToJson(), Encoding.UTF8) 
-				};
+			DefaultUrlTemplate = defaultRoute
 		}
+
+		var generator = new WebApiToSwaggerGenerator(settings);
+		var service = generator.Generate(GetType(), "Swagger");
+
+		return new HttpResponseMessage 
+		{ 
+			Content = new StringContent(service.ToJson(), Encoding.UTF8) 
+		};
+	}
 }
 ```
 
@@ -114,44 +114,44 @@ Web API Controller:
 ```cs
 public class PersonsController : ApiController
 {
-		// GET: api/Person
-		public IEnumerable<Person> Get()
+	// GET: api/Person
+	public IEnumerable<Person> Get()
+	{
+		return new Person[]
 		{
-				return new Person[]
-				{
-						new Person { FirstName = "Foo", LastName = "Bar"},
-						new Person { FirstName = "Rico", LastName = "Suter"},
-				};
-		}
+			new Person { FirstName = "Foo", LastName = "Bar"},
+			new Person { FirstName = "Rico", LastName = "Suter"},
+		};
+	}
 
-		// GET: api/Person/5
-		public Person Get(int id)
-		{
-				return new Person { FirstName = "Rico", LastName = "Suter" };
-		}
+	// GET: api/Person/5
+	public Person Get(int id)
+	{
+		return new Person { FirstName = "Rico", LastName = "Suter" };
+	}
 
-		// POST: api/Person
-		public void Post([FromBody]Person value)
-		{
-		}
+	// POST: api/Person
+	public void Post([FromBody]Person value)
+	{
+	}
 
-		// PUT: api/Person/5
-		public void Put(int id, [FromBody]Person value)
-		{
-		}
+	// PUT: api/Person/5
+	public void Put(int id, [FromBody]Person value)
+	{
+	}
 
-		// DELETE: api/Person/5
-		public void Delete(int id)
-		{
-		}
+	// DELETE: api/Person/5
+	public void Delete(int id)
+	{
+	}
 
-		[HttpGet]
-		[Route("Calculate/{a}/{b}")]
-		[Description("Calculates the sum of a, b and c.")]
-		public int Calculate(int a, int b, int c)
-		{
-				return a + b + c; 
-		}
+	[HttpGet]
+	[Route("Calculate/{a}/{b}")]
+	[Description("Calculates the sum of a, b and c.")]
+	public int Calculate(int a, int b, int c)
+	{
+		return a + b + c; 
+	}
 }
 ```
 
@@ -161,265 +161,263 @@ Generated Swagger specification:
 {
 	"swagger": "2.0",
 	"info": {
-	"title": "",
-	"version": ""
+		"title": "",
+		"version": ""
 	},
 	"schemes": [],
 	"paths": {
-	"api/Persons/Get": {
-		"get": {
-		"tags": [],
-		"operationId": "GetAllAll",
-		"parameters": [],
-		"responses": {
-			"200": {
-			"schema": {
-				"items": {
-				"type": "object",
-				"$ref": "#/definitions/Person"
+		"api/Persons/Get": {
+			"get": {
+				"tags": [],
+				"operationId": "GetAllAll",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"schema": {
+							"items": {
+								"type": "object",
+								"$ref": "#/definitions/Person"
+							},
+							"type": "array"
+						}
+					}
+				}
+			},
+			"post": {
+				"tags": [],
+				"operationId": "GetAllAll",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"schema": {
+							"items": {
+								"type": "object",
+								"$ref": "#/definitions/Person"
+							},
+							"type": "array"
+						}
+					}
+				}
+			}
+		},
+		"api/Persons/Get/{id}": {
+			"get": {
+				"tags": [],
+				"operationId": "Get",
+				"parameters": [{
+					"name": "id",
+					"in": "path",
+					"type": "integer"
+				}],
+				"responses": {
+					"200": {
+						"schema": {
+							"type": "object",
+							"$ref": "#/definitions/Person"
+						}
+					}
+				}
+			},
+			"post": {
+				"tags": [],
+				"operationId": "Get",
+				"parameters": [{
+					"name": "id",
+					"in": "path",
+					"type": "integer"
+				}],
+				"responses": {
+					"200": {
+						"schema": {
+							"type": "object",
+							"$ref": "#/definitions/Person"
+						}
+					}
+				}
+			}
+		},
+		"api/Persons/Post": {
+			"post": {
+				"tags": [],
+				"operationId": "Post",
+				"parameters": [{
+					"name": "request",
+					"in": "body",
+					"schema": {
+						"type": "object",
+						"$ref": "#/definitions/Person"
+					}
+				}],
+				"responses": {
+					"200": {
+						
+					}
+				}
+			}
+		},
+		"api/Persons/Put/{id}": {
+			"put": {
+				"tags": [],
+				"operationId": "Put",
+				"parameters": [{
+					"name": "id",
+					"in": "path",
+					"type": "integer"
 				},
-				"type": "array"
-			}
-			}
-		}
-		},
-		"post": {
-		"tags": [],
-		"operationId": "GetAllAll",
-		"parameters": [],
-		"responses": {
-			"200": {
-			"schema": {
-				"items": {
-				"type": "object",
-				"$ref": "#/definitions/Person"
+				{
+					"name": "request",
+					"in": "body",
+					"schema": {
+						"type": "object",
+						"$ref": "#/definitions/Person"
+					}
+				}],
+				"responses": {
+					"200": {
+						
+					}
+				}
+			},
+			"post": {
+				"tags": [],
+				"operationId": "Put",
+				"parameters": [{
+					"name": "id",
+					"in": "path",
+					"type": "integer"
 				},
-				"type": "array"
+				{
+					"name": "request",
+					"in": "body",
+					"schema": {
+						"type": "object",
+						"$ref": "#/definitions/Person"
+					}
+				}],
+				"responses": {
+					"200": {
+						
+					}
+				}
 			}
-			}
-		}
-		}
-	},
-	"api/Persons/Get/{id}": {
-		"get": {
-		"tags": [],
-		"operationId": "Get",
-		"parameters": [
-			{
-			"name": "id",
-			"in": "path",
-			"type": "integer"
-			}
-		],
-		"responses": {
-			"200": {
-			"schema": {
-				"type": "object",
-				"$ref": "#/definitions/Person"
-			}
-			}
-		}
 		},
-		"post": {
-		"tags": [],
-		"operationId": "Get",
-		"parameters": [
-			{
-			"name": "id",
-			"in": "path",
-			"type": "integer"
-			}
-		],
-		"responses": {
-			"200": {
-			"schema": {
-				"type": "object",
-				"$ref": "#/definitions/Person"
-			}
-			}
-		}
-		}
-	},
-	"api/Persons/Post": {
-		"post": {
-		"tags": [],
-		"operationId": "Post",
-		"parameters": [
-			{
-			"name": "request",
-			"in": "body",
-			"schema": {
-				"type": "object",
-				"$ref": "#/definitions/Person"
-			}
-			}
-		],
-		"responses": {
-			"200": {}
-		}
-		}
-	},
-	"api/Persons/Put/{id}": {
-		"put": {
-		"tags": [],
-		"operationId": "Put",
-		"parameters": [
-			{
-			"name": "id",
-			"in": "path",
-			"type": "integer"
+		"api/Persons/Delete/{id}": {
+			"delete": {
+				"tags": [],
+				"operationId": "Delete",
+				"parameters": [{
+					"name": "id",
+					"in": "path",
+					"type": "integer"
+				}],
+				"responses": {
+					"200": {
+						
+					}
+				}
 			},
-			{
-			"name": "request",
-			"in": "body",
-			"schema": {
-				"type": "object",
-				"$ref": "#/definitions/Person"
+			"post": {
+				"tags": [],
+				"operationId": "Delete",
+				"parameters": [{
+					"name": "id",
+					"in": "path",
+					"type": "integer"
+				}],
+				"responses": {
+					"200": {
+						
+					}
+				}
 			}
-			}
-		],
-		"responses": {
-			"200": {}
-		}
 		},
-		"post": {
-		"tags": [],
-		"operationId": "Put",
-		"parameters": [
-			{
-			"name": "id",
-			"in": "path",
-			"type": "integer"
-			},
-			{
-			"name": "request",
-			"in": "body",
-			"schema": {
-				"type": "object",
-				"$ref": "#/definitions/Person"
-			}
-			}
-		],
-		"responses": {
-			"200": {}
-		}
-		}
-	},
-	"api/Persons/Delete/{id}": {
-		"delete": {
-		"tags": [],
-		"operationId": "Delete",
-		"parameters": [
-			{
-			"name": "id",
-			"in": "path",
-			"type": "integer"
-			}
-		],
-		"responses": {
-			"200": {}
-		}
-		},
-		"post": {
-		"tags": [],
-		"operationId": "Delete",
-		"parameters": [
-			{
-			"name": "id",
-			"in": "path",
-			"type": "integer"
-			}
-		],
-		"responses": {
-			"200": {}
-		}
-		}
-	},
-	"api/Person/Calculate/{a}/{b}": {
-		"get": {
-		"tags": [],
-		"description": "Calculates the sum of a, b and c.",
-		"operationId": "Calculate",
-		"parameters": [
-			{
-			"name": "a",
-			"in": "path",
-			"type": "integer"
-			},
-			{
-			"name": "b",
-			"in": "path",
-			"type": "integer"
-			},
-			{
-			"name": "c",
-			"in": "query",
-			"type": "integer"
-			}
-		],
-		"responses": {
-			"200": {
-			"schema": {
-				"type": "integer"
-			}
+		"api/Person/Calculate/{a}/{b}": {
+			"get": {
+				"tags": [],
+				"description": "Calculates the sum of a, b and c.",
+				"operationId": "Calculate",
+				"parameters": [{
+					"name": "a",
+					"in": "path",
+					"type": "integer"
+				},
+				{
+					"name": "b",
+					"in": "path",
+					"type": "integer"
+				},
+				{
+					"name": "c",
+					"in": "query",
+					"type": "integer"
+				}],
+				"responses": {
+					"200": {
+						"schema": {
+							"type": "integer"
+						}
+					}
+				}
 			}
 		}
-		}
-	}
 	},
 	"definitions": {
-	"SwaggerException": {
-		"typeName": "SwaggerException",
-		"properties": {
-		"ExceptionType": {
-			"type": "string"
+		"SwaggerException": {
+			"typeName": "SwaggerException",
+			"properties": {
+				"ExceptionType": {
+					"type": "string"
+				},
+				"Message": {
+					"type": "string"
+				},
+				"StackTrace": {
+					"type": "string"
+				}
+			}
 		},
-		"Message": {
-			"type": "string"
-		},
-		"StackTrace": {
-			"type": "string"
-		}
-		}
-	},
-	"Person": {
-		"typeName": "Person",
-		"additionalProperties": false,
-		"type": "object",
-		"properties": {
-		"firstName": {
-			"type": "string"
-		},
-		"LastName": {
-			"type": "string"
-		},
-		"Cars": {
-			"items": {
-			"typeName": "Car",
-			"type": "object",
-			"$ref": "#/definitions/Car"
-			},
-			"type": "array"
-		}
-		}
-	},
-	"Car": {
-		"typeName": "Car",
-		"additionalProperties": false,
-		"type": "object",
-		"properties": {
-		"Name": {
-			"type": "string"
-		},
-		"Driver": {
+		"Person": {
 			"typeName": "Person",
+			"additionalProperties": false,
 			"type": "object",
-			"$ref": "#/definitions/Person"
+			"properties": {
+				"firstName": {
+					"type": "string"
+				},
+				"LastName": {
+					"type": "string"
+				},
+				"Cars": {
+					"items": {
+						"typeName": "Car",
+						"type": "object",
+						"$ref": "#/definitions/Car"
+					},
+					"type": "array"
+				}
+			}
+		},
+		"Car": {
+			"typeName": "Car",
+			"additionalProperties": false,
+			"type": "object",
+			"properties": {
+				"Name": {
+					"type": "string"
+				},
+				"Driver": {
+					"typeName": "Person",
+					"type": "object",
+					"$ref": "#/definitions/Person"
+				}
+			}
 		}
-		}
-	}
 	},
-	"responses": {},
-	"securityDefinitions": {}
+	"responses": {
+		
+	},
+	"securityDefinitions": {
+		
+	}
 }
 ```
