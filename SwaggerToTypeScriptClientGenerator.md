@@ -28,6 +28,7 @@ Base settings: [[ClientGeneratorBase]]
 	- **JQueryPromises:** The generated client class uses the promises (Q or ES polyfilled) and JQuery for HTTP calls
 	- **AngularJS:** The generated client class uses the $http service from AngularJS
 	- **Angular2:** The generated client class uses the http service from Angular 2
+- **[TypeScriptGeneratorSettings.cs](https://github.com/NJsonSchema/NJsonSchema/blob/master/src/NJsonSchema.CodeGeneration/TypeScript/TypeScriptGeneratorSettings.cs)**
 
 More information: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
 
