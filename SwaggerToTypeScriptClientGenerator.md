@@ -5,7 +5,7 @@ Inherits from [[ClientGeneratorBase]]
 The following code generates the TypeScript client code and DTO interfaces from a given Swagger specification: 
 
 ```cs
-var swaggerSpec = "{...}"; 
+var swaggerSpec = "{}"; 
 var service = SwaggerService.FromJson(swaggerSpec);
 
 var settings = new SwaggerToTypeScriptGeneratorSettings
