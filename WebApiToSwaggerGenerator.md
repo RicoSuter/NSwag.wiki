@@ -34,7 +34,7 @@ More information: [WebApiToSwaggerGeneratorSettings.cs](https://github.com/NSwag
         - `AcceptVerbsAttribute`
         - `HttpGetAttribute`
         - `HttpPostAttribute`
-        - `HttpPutAttribute
+        - `HttpPutAttribute`
         - `HttpDeleteAttribute`
         - `HttpOptionsAttribute`
 - Action method parameters: 
