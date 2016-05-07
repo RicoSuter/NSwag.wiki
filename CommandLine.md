@@ -2,7 +2,7 @@ To see all available command line commands and parameters, start the command lin
 
 ## Swagger Generators
 
-Generate Swagger specification from a Web API controller in a .NET assembly, see [[WebApiToSwaggerGenerator]]:
+Generate Swagger specification from a Web API controller in a .NET assembly, see [[WebApiToSwaggerGenerator]] for more information:
 
     nswag webapi2swagger /assembly:MyWebApiAssembly.dll 
                          /controller:MyNamespace.MyController 
@@ -15,7 +15,7 @@ To generate a single Swagger specification for all controllers in the assembly, 
 
 ## Client Generators
 
-Generate TypeScript client code from a Swagger specifiation, see [[SwaggerToTypeScriptClientGenerator]]:
+Generate TypeScript client code from a Swagger specifiation, see [[SwaggerToTypeScriptClientGenerator]] for more information:
 
     nswag swagger2tsclient /input:MyWebService.json 
                            /output:MyModule.ts
