@@ -23,10 +23,10 @@ Base settings: [[ClientGeneratorBase]]
 
 - **[CSharpGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/CSharpGenerator)**: The C# DTO class generator settings (implemented in NJsonSchema)
 - **ClassName:** The client class name
+- **AdditionalNamespaceUsages**
 - **Namespace:** The namespace of the client and DTO classes
 - **ClientBaseClass:** Full name of the base class
 - **UseHttpClientCreationMethod:** Indicates whether to call CreateHttpClientAsync on the base class to create a new HttpClient instance.
-- **AdditionalNamespaceUsages**
 
 More information: 
 - [SwaggerToCSharpGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpGeneratorSettings.cs) 
