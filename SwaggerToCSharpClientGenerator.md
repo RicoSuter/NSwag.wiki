@@ -19,7 +19,7 @@ var code = generator.GenerateFile();
 
 ## Settings 
 
-Base settings: [SwaggerToCSharpGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpGeneratorSettings.cs) and [[ClientGeneratorBase]]
+Base settings: [[ClientGeneratorBase]]
 
 - **ClassName:** The client class name
 - **Namespace:** The namespace of the client and DTO classes
@@ -28,7 +28,7 @@ Base settings: [SwaggerToCSharpGeneratorSettings.cs](https://github.com/NSwag/NS
 - **AdditionalNamespaceUsages**
 - **[CSharpGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/CSharpGenerator)**: The C# DTO class generator settings (implemented in NJsonSchema)
 
-More information: [SwaggerToCSharpClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpClientGeneratorSettings.cs)
+More information: [SwaggerToCSharpGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpGeneratorSettings.cs) and [SwaggerToCSharpClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpClientGeneratorSettings.cs)
 
 ## Customize the generated client class
 
