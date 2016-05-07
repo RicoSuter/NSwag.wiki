@@ -33,5 +33,5 @@ To generate the Swagger specification from a .NET Core assembly just follow thes
 2. Compile your project so that the outputs are available
 3. Right-click your project and select "Publish..." and publish your project to the file system.
 4. In the NSwag Studio or the command line tools use the following settings: 
-    - `ReferencePaths`: `MyApplication\Debug\PublishOutput\approot\packages`
-    - `AssemblyPath`: `MyApplication\Debug\dnxcore50\MyApplication.dll`
+    - **ReferencePaths:** `MyApplication\Debug\PublishOutput\approot\packages`
+    - **AssemblyPath:** `MyApplication\Debug\dnxcore50\MyApplication.dll`
