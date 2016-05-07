@@ -19,8 +19,7 @@ var code = generator.GenerateFile();
 
 ## Settings
 
-Base settings: [[ClientGeneratorBase]]
-
+- Base settings: [[ClientGeneratorBase]]
 - **[TypeScriptGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator)**: The TypeScript DTO interface/class generator settings (implemented in NJsonSchema)
 - **ClassName:** The client class name
 - **Template:** 
