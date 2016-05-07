@@ -24,10 +24,10 @@ More information: [WebApiToSwaggerGeneratorSettings.cs](https://github.com/NSwag
 
 ## Supported ASP.NET Web API attributes
 
-- Controller classes
+- Controller classes:
     - `RoutePrefixAttribute` on the controller class
     - `DescriptionAttribute` on the controller class (used to fill the Swagger 'Summary')
-- Action methods
+- Action methods:
     - `RouteAttribute` and `ActionNameAttribute` on the action method, with support for Route constraints (e.g. `[Route("users/{id:int}"]`)
     - `DescriptionAttribute` on the action method (used as Swagger operation 'Description')
     - HTTP verb attributes: 
