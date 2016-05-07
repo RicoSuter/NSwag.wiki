@@ -1,7 +1,7 @@
 [Download latest **NSwagStudio MSI installer**](http://rsuter.com/Projects/NSwagStudio/installer.php) (Windows Desktop application)
 
-[![](NSwagStudioScreenshot01.png)](NSwagStudioScreenshot01.png)
+[![](01_WebAPI_Swagger.png)](https://raw.githubusercontent.com/NSwag/NSwag/master/assets/screenshots/01_WebAPI_Swagger.png)
 
-[![](NSwagStudioScreenshot02.png)](NSwagStudioScreenshot02.png)
+[![](02_WebAPI_TypeScript.png)](https://raw.githubusercontent.com/NSwag/NSwag/master/assets/screenshots/02_WebAPI_TypeScript.png)
 
-[![](NSwagStudioScreenshot03.png)](NSwagStudioScreenshot03.png)
+[![](03_WebAPI_CSharp.png)](https://raw.githubusercontent.com/NSwag/NSwag/master/assets/screenshots/03_WebAPI_CSharp.png)
