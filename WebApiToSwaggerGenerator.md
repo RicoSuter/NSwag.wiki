@@ -18,7 +18,6 @@ You should use the [[WebApiAssemblyToSwaggerGenerator]] class to generate the Sw
 
 - Base settings: [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGeneratorSettings) (NJsonSchema package)
 - **DefaultUrlTemplate** (default: `api/\{controller\}/\{action\}/\{id\}`)
-- 
 
 ## Supported ASP.NET Web API attributes
 
