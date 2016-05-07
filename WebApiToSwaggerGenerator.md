@@ -14,7 +14,13 @@ var swaggerSpecification = service.ToJson();
 
 You should use the [[WebApiAssemblyToSwaggerGenerator]] class to generate the Swagger specification for a type in an external .NET DLL. The generator uses [the NJsonSchema JsonSchemaGenerator](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schema for the .NET types.
 
-**Supported ASP.NET Web API attributes**:
+## Settings
+
+- Base settings: [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGeneratorSettings) (NJsonSchema package)
+- **DefaultUrlTemplate** (default: `api/{controller}/{action}/{id}`)
+- 
+
+## Supported ASP.NET Web API attributes
 
 - Controller classes
     - `RoutePrefixAttribute` on the controller class
