@@ -22,9 +22,9 @@ var code = generator.GenerateFile();
 Base settings: [[ClientGeneratorBase]]
 
 - **[CSharpGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/CSharpGenerator)**: The C# DTO class generator settings (implemented in NJsonSchema)
+    - **Namespace:** The namespace of the client and DTO classes
 - **ClassName:** The client class name
 - **AdditionalNamespaceUsages**
-- **Namespace:** The namespace of the client and DTO classes
 - **ClientBaseClass:** Full name of the base class
 - **UseHttpClientCreationMethod:** Indicates whether to call CreateHttpClientAsync on the base class to create a new HttpClient instance.
 
