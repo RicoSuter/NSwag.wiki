@@ -30,7 +30,7 @@ More information: [WebApiToSwaggerGeneratorSettings.cs](https://github.com/NSwag
 - Action methods
     - `RouteAttribute` and `ActionNameAttribute` on the action method, with support for Route constraints (e.g. `[Route("users/{id:int}"]`)
     - `DescriptionAttribute` on the action method (used as Swagger operation 'Description')
-    - HTTP Verb attributes: 
+    - HTTP verb attributes: 
         - `AcceptVerbsAttribute`
         - `HttpGetAttribute`
         - `HttpPostAttribute`
