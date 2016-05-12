@@ -1,4 +1,4 @@
-**Package:** NSwag.CodeGeneration
+**Package:** NSwag.AssemblyLoader
 
 The following code generates a Swagger specification for a Web API controller class in an external .NET assembly: 
 	
