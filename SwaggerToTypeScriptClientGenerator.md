@@ -59,5 +59,13 @@ export class MyComponent {
 	constructor(public client: DataClient) {
 		...
 	}
+
+	getData() {
+		this.client.getData().subscribe(data => {
+			// process data
+		}, error => {
+			// process error
+		});
+	}
 }
 ```
