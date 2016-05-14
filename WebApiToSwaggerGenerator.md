@@ -1,5 +1,7 @@
 **Package:** NSwag.CodeGeneration
 
+Settings: [[WebApiToSwaggerGeneratorSettings]]
+
 The `WebApiToSwaggerGenerator` generates a Swagger specification from a Web API controller type: 
 
 ```cs
@@ -13,14 +15,6 @@ var swaggerSpecification = service.ToJson();
 ```
 
 You should use the [[WebApiAssemblyToSwaggerGenerator]] class to generate the Swagger specification for a type in an external .NET DLL. The generator uses [the NJsonSchema JsonSchemaGenerator](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schema for the .NET types.
-
-## Settings
-
-Base settings: [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGeneratorSettings) (NJsonSchema package)
-
-- **DefaultUrlTemplate** (default: `api/{controller}/{action}/{id}`)
-
-More information: [WebApiToSwaggerGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Core/CodeGeneration/SwaggerGenerators/WebApi/WebApiToSwaggerGeneratorSettings.cs)
 
 ## Supported ASP.NET Web API attributes
 
