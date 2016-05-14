@@ -1,3 +1,4 @@
+Settings for [[WebApiToSwaggerGenerator]]
 Base settings: [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGeneratorSettings) (NJsonSchema package)
 
 - **DefaultUrlTemplate** (default: `api/{controller}/{action}/{id}`)
