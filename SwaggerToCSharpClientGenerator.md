@@ -20,7 +20,7 @@ var code = generator.GenerateFile();
 ## Settings 
 
 Class: [SwaggerToCSharpGeneratorSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpGeneratorSettings.cs) inherits [SwaggerToCSharpGeneratorSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpGeneratorSettings.cs) 
- and [[ClientGeneratorSettings|ClientGeneratorBase]]
+ and [[CodeGeneratorBaseSettings|ClientGeneratorBase]]
 
 Properties:
 
