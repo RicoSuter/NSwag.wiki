@@ -6,9 +6,11 @@
 
 ## Classes
 
-**Core:**
+Package: **NSwag.Core**
 
 - [[SwaggerService]]
+
+Package: **NSwag.CodeGeneration**
 
 **Swagger Generators:**
 
