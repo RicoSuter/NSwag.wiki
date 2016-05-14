@@ -7,6 +7,8 @@ Base class of:
 
 Class: [CodeGeneratorBaseSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CodeGeneratorBaseSettings.cs)
 
+Properties: 
+
 - **GenerateClientClasses**
 - **GenerateClientInterfaces**
 - **GenerateDtoTypes**
