@@ -18,4 +18,4 @@ The external assembly is loaded in a seperate AppDomain so that there are no typ
 
 ## Settings
 
-More information: [AssemblyTypeToSwaggerGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/AssemblyTypeToSwaggerGeneratorSettings.cs)
+More information: [AssemblyTypeToSwaggerGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.AssemblyLoader/SwaggerGenerators/AssemblyTypeToSwaggerGeneratorSettings.cs)
