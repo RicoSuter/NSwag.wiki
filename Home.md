@@ -12,9 +12,10 @@ Package: **NSwag.Core**
 
 Package: **NSwag.CodeGeneration**
 
-- **Swagger Generators:**
-    - ASP.NET Web API to Swagger
-        - [[WebApiToSwaggerGenerator]]
+Swagger Generators:
+
+- ASP.NET Web API to Swagger
+    - [[WebApiToSwaggerGenerator]]
 
 - **Code Generators:**
     - **TypeScript Client**
