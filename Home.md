@@ -24,7 +24,6 @@ Package: **NSwag.CodeGeneration**
 
 Package: **NSwag.AssemblyLoader**
 
-**Swagger Generators:**
-
-- [[WebApiAssemblyToSwaggerGenerator]]: ASP.NET Web API to Swagger
-- [[AssemblyTypeToSwaggerGenerator]]: Types from .NET assemblies
+- **Swagger Generators:**
+    - [[WebApiAssemblyToSwaggerGenerator]]: ASP.NET Web API to Swagger
+    - [[AssemblyTypeToSwaggerGenerator]]: Types from .NET assemblies
