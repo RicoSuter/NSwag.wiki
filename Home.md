@@ -14,16 +14,13 @@ Package: **NSwag.CodeGeneration**
 
 Swagger Generators:
 
-- ASP.NET Web API to Swagger
-    - [[WebApiToSwaggerGenerator]]
+- [[WebApiToSwaggerGenerator]]: ASP.NET Web API to Swagger
 
-- **Code Generators:**
-    - **TypeScript Client**
-        - [[SwaggerToTypeScriptClientGenerator]]
-    - **CSharp Client**
-        - [[SwaggerToCSharpClientGenerator]]
-    - **CSharp WebAPI Controllers** (contract first/schema first development)
-        - [[SwaggerToCSharpControllerGenerator]]
+Code Generators:
+
+- [[SwaggerToTypeScriptClientGenerator]]: TypeScript Client
+- [[SwaggerToCSharpClientGenerator]]: CSharp Client
+- [[SwaggerToCSharpControllerGenerator]]: CSharp WebAPI Controllers (contract first/schema first development)
 
 Package: **NSwag.AssemblyLoader**
 
