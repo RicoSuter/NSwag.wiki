@@ -5,7 +5,7 @@ Base class of:
 
 ## Settings 
 
-Class: [CodeGeneratorBaseSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CodeGeneratorBaseSettings.cs)
+Class: [ClientGeneratorBaseSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/ClientGeneratorBaseSettings.cs)
 
 Properties: 
 
