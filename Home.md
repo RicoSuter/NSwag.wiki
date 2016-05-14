@@ -6,11 +6,11 @@
 
 ## Classes
 
-#### Package: **NSwag.Core**
+##### Package: **NSwag.Core**
 
 - [[SwaggerService]]
 
-#### Package: **NSwag.CodeGeneration**
+##### Package: **NSwag.CodeGeneration**
 
 - **Swagger Generators:**
     - ASP.NET Web API to Swagger
@@ -24,7 +24,7 @@
     - **CSharp WebAPI Controllers** (contract first/schema first development)
         - [[SwaggerToCSharpControllerGenerator]]
 
-#### Package: **NSwag.AssemblyLoader**
+##### Package: **NSwag.AssemblyLoader**
 
 - **Swagger Generators:**
     - ASP.NET Web API to Swagger
