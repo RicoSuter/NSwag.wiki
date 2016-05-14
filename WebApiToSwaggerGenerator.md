@@ -1,6 +1,6 @@
 **Package:** NSwag.CodeGeneration
 
-Settings: [[WebApiToSwaggerGeneratorSettings]]
+**Settings: [[WebApiToSwaggerGeneratorSettings]]**
 
 The `WebApiToSwaggerGenerator` generates a Swagger specification from a Web API controller type: 
 
