@@ -19,7 +19,7 @@ var code = generator.GenerateFile();
 
 ## Settings 
 
-Base settings: [[ClientGeneratorBase]]
+**SwaggerToCSharpClientGeneratorSettings** inherits from [[ClientGeneratorBase]]
 
 - **[CSharpGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/CSharpGenerator)**: The C# DTO class generator settings (implemented in NJsonSchema)
     - **Namespace:** The namespace of the client and DTO classes
