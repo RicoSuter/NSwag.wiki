@@ -22,6 +22,8 @@ var code = generator.GenerateFile();
 Class: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
  inherits [[CodeGeneratorBaseSettings|ClientGeneratorBase]]
 
+Available options: 
+
 - **[TypeScriptGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator)**: The TypeScript DTO interface/class generator settings (implemented in NJsonSchema)
 - **ClassName:** The client class name
 - **Template:** 
