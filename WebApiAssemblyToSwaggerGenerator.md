@@ -23,7 +23,7 @@ Also check out the page [[T4]] which describes how to generate client code with 
 
 ## Settings
 
-More information: [WebApiAssemblyToSwaggerGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/WebApiAssemblyToSwaggerGeneratorSettings.cs)
+More information: [WebApiAssemblyToSwaggerGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.AssemblyLoader/SwaggerGenerators/WebApi/WebApiAssemblyToSwaggerGeneratorSettings.cs)
 
 ## Load Web API controller from a .NET Core assembly (DNX)
 
