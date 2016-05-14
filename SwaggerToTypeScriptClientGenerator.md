@@ -37,36 +37,9 @@ More information: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github
 - When generating classes instead of interfaces, datetime values are automatically converted to a `Date` object. 
 - **Angular 2:** In the Angular 2 template, you can pass a `JSON.parse` reviver function to the client which can convert datetime strings into a `Date` instance. 
 
-## Class mappings and additional code (experimenal)
+## Class mappings and additional code
 
-Generated TypeScript classes can be extended with class mappings (same functionality as partial classes in C#). A class mapping generates a module import and all instantiations of the class are replaced with the target class. A configuration may look like this: 
-
-	[
-		{
-			"Class": "Person",
-			"TargetClass": "MyPerson"
-		},
-		{
-			"Class": "Car",
-			"TargetClass": "MyCar"
-		}
-	]
-	
-Now both the classes can be implemented in an additional file which must be appended to the generated code using the `AdditionalCode` configuration: 
-
-	import generated = require("myclasses");
-
-	export class MyPerson extends generated.Person {
-		get name() {
-			return this.firstName + " " + this.lastName;
-		}
-	}
-	
-	export class MyCar extends generated.Car {
-			
-	}
-	
-The `generated` import is automatically removed before the code is appended. 
+Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#class-mappings-and-additional-code) to see how you can extend your generated TypeScript classes.
 
 ## Templates
 
