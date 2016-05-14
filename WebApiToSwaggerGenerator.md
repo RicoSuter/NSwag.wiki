@@ -16,9 +16,9 @@ You should use the [[WebApiAssemblyToSwaggerGenerator]] class to generate the Sw
 
 ## Settings
 
-Class: [WebApiToSwaggerGeneratorSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Core/CodeGeneration/SwaggerGenerators/WebApi/WebApiToSwaggerGeneratorSettings.cs) inherits [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGeneratorSettings) (NJsonSchema package)
+Class: [WebApiToSwaggerGeneratorSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/WebApiToSwaggerGeneratorSettings.cs) inherits [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGeneratorSettings) (NJsonSchema package)
 
-Base settings: 
+Properties: 
 - **DefaultUrlTemplate** (default: `api/{controller}/{action}/{id}`)
 
 ## Supported ASP.NET Web API attributes
