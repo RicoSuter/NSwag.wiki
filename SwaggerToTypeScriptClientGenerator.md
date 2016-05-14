@@ -19,7 +19,7 @@ var code = generator.GenerateFile();
 
 ## Settings
 
-Class: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
+Class: [SwaggerToTypeScriptClientGeneratorSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
  inherits [[ClientGeneratorBaseSettings|ClientGeneratorBase]]
 
 Properties: 
