@@ -19,7 +19,8 @@ var code = generator.GenerateFile();
 
 ## Settings
 
-Class: **SwaggerToTypeScriptClientGeneratorSettings** inherits [[CodeGeneratorBaseSettings|ClientGeneratorBase]]
+Class: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
+ inherits [[CodeGeneratorBaseSettings|ClientGeneratorBase]]
 
 - **[TypeScriptGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator)**: The TypeScript DTO interface/class generator settings (implemented in NJsonSchema)
 - **ClassName:** The client class name
@@ -29,8 +30,6 @@ Class: **SwaggerToTypeScriptClientGeneratorSettings** inherits [[CodeGeneratorBa
 	- **AngularJS:** The generated client class uses the $http service from AngularJS
 	- **Angular2:** The generated client class uses the http service from Angular 2
 - **ModuleName:** The TypeScript module name or empty for no module declaration
-
-More information: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
 
 ## Datetime handling
 
