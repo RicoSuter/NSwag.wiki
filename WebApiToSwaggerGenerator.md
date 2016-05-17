@@ -165,7 +165,7 @@ public class PersonsController : ApiController
 }
 ```
 
-Generated Swagger specification: 
+Generated Swagger specification (TODO: Regenerate swagger, this one is outdated): 
 
 ```json
 {
