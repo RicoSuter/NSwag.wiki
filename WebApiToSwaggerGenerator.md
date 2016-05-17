@@ -51,19 +51,16 @@ public class MyWebApiController : ApiController
 {
 	// TODO: Add action methods here
 
-	[HttpGet]
+	[HttpGet, Route("swagger/docs/v1")]
 	public HttpResponseMessage Swagger()
 	{
-		var defaultRoute = Configuration.Routes
-			.First(r => !string.IsNullOrEmpty(r.RouteTemplate)).RouteTemplate;
-
 		var settings = new WebApiToSwaggerGeneratorSettings 
 		{
-			DefaultUrlTemplate = defaultRoute
+			DefaultUrlTemplate = "api/{controller}/{action}/{id}"
 		}
 
 		var generator = new WebApiToSwaggerGenerator(settings);
-		var service = generator.Generate(GetType(), "Swagger");
+		var service = generator.GenerateForController(GetType(), excludedMethodName: "Swagger");
 
 		return new HttpResponseMessage 
 		{ 
