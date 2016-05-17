@@ -38,9 +38,9 @@ Properties:
 - When generating classes instead of interfaces, datetime values are automatically converted to a `Date` object. 
 - **Angular 2:** In the Angular 2 template, you can pass a `JSON.parse` reviver function to the client which can convert datetime strings into a `Date` instance. 
 
-## Class mappings and additional code
+## Extended classes and extension code
 
-Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#class-mappings-and-additional-code) to see how you can extend your generated TypeScript classes.
+Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) to see how you can extend your generated TypeScript classes.
 
 ## Templates
 
