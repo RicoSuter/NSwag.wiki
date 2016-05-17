@@ -1,6 +1,6 @@
 ## Ways to use the toolchain
 
-- [[CommandLine]]
+- [[Command Line|CommandLine]]
 - [[T4 templates|T4]]
 - [[NSwagStudio]]
 
