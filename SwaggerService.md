@@ -1,0 +1,3 @@
+Package: **NSwag.Core**
+
+TODO
