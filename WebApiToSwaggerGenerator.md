@@ -47,6 +47,7 @@ The generator also supports data annotations, check out [this page for more info
 The generator is mainly used to expose a Swagger specification via an Web API action method: 
 
 ```cs
+[RoutePrefix("api/MyWebApi")]
 public class MyWebApiController : ApiController
 {
     // TODO: Add action methods here
@@ -65,6 +66,8 @@ public class MyWebApiController : ApiController
     }
 }
 ```
+
+The Swagger spec can now be accessed via the path `host/api/MyWebApi/swagger/docs/v1`. 
 
 ## Specify the response type
 
