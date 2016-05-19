@@ -49,20 +49,20 @@ The generator is mainly used to expose a Swagger specification via an Web API ac
 ```cs
 public class MyWebApiController : ApiController
 {
-	// TODO: Add action methods here
+    // TODO: Add action methods here
 
-        [HttpGet, Route("swagger/docs/v1")]
-        public ActionResult Swagger()
+    [HttpGet, Route("swagger/docs/v1")]
+    public ActionResult Swagger()
+    {
+        var settings = new WebApiToSwaggerGeneratorSettings
         {
-            var settings = new WebApiToSwaggerGeneratorSettings
-            {
-                DefaultUrlTemplate = "api/{controller}/{action}/{id}"
-            };
+            DefaultUrlTemplate = "api/{controller}/{action}/{id}"
+        };
             
-            var generator = new WebApiToSwaggerGenerator(settings);
-            var service = generator.GenerateForController(GetType(), excludedMethodName: "Swagger");
-            return new FileContentResult(Encoding.UTF8.GetBytes(service.ToJson()), "application/json");
-        }
+        var generator = new WebApiToSwaggerGenerator(settings);
+        var service = generator.GenerateForController(GetType(), excludedMethodName: "Swagger");
+        return new FileContentResult(Encoding.UTF8.GetBytes(service.ToJson()), "application/json");
+    }
 }
 ```
 
