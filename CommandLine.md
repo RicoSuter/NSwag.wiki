@@ -13,12 +13,16 @@ To generate a single Swagger specification for all controllers in the assembly, 
     nswag webapi2swagger /assembly:MyWebApiAssembly.dll 
                          /output:MyWebService.json
 
+[WebApiToSwaggerCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag/Commands/WebApiToSwaggerCommand.cs)
+
 ## Client Generators
 
 Generate TypeScript client code from a Swagger specifiation, see [[SwaggerToTypeScriptClientGenerator]] for more information:
 
     nswag swagger2tsclient /input:MyWebService.json 
                            /output:MyModule.ts
+
+[SwaggerToTypeScriptClientCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag/Commands/SwaggerToTypeScriptClientCommand.cs)
 
 Generate C# client code from a Swagger specifiation, see [[SwaggerToCSharpClientGenerator]]:
 
@@ -27,6 +31,8 @@ Generate C# client code from a Swagger specifiation, see [[SwaggerToCSharpClient
                            /namespace:MyNamespace
                            /output:MyServiceClient.cs
 
+[SwaggerToCSharpClientCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag/Commands/SwaggerToCSharpClientCommand.cs)
+
 ## JSON Schema converters
 
 Generate C# classes from a JSON Schema: 
@@ -34,7 +40,11 @@ Generate C# classes from a JSON Schema:
     nswag jsonschema2csclient /input:JsonSchema.json 
                               /output:MyClasses.cs
 
+[JsonSchemaToCSharpCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag/Commands/JsonSchemaToCSharpCommand.cs)
+
 Generate TypeScript interfaces from a JSON Schema: 
 
     nswag jsonschema2tsclient /input:JsonSchema.json 
                               /output:MyInterfaces.ts
+
+[JsonSchemaToTypeScriptCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag/Commands/JsonSchemaToTypeScriptCommand.cs)
