@@ -79,32 +79,23 @@ The following code shows how to implemented a controller which can serve the Swa
 ```csharp
 public class SwaggerController : Controller
 {
-    private readonly object _lock = new object();
-    private byte[] _swagger = null;
+    private static readonly Lazy<byte[]> _swagger = new Lazy<byte[]>(() =>
+    {
+        var controllers = new[] { typeof(ValuesController) };
+        var settings = new WebApiToSwaggerGeneratorSettings
+        {
+            DefaultUrlTemplate = "api/{controller}/{action}/{id}"
+        };
+
+        var generator = new WebApiToSwaggerGenerator(settings);
+        var service = generator.GenerateForControllers(controllers, excludedMethodName: "Swagger");
+        return Encoding.UTF8.GetBytes(service.ToJson());
+    });
 
     [HttpGet, Route("/api/swagger/docs/v1")]
     public ActionResult Swagger()
     {
-        if (_swagger == null)
-        {
-            lock (_lock)
-            {
-                if (_swagger == null)
-                {
-                    var controllers = new[] { typeof(ValuesController) };
-                    var settings = new WebApiToSwaggerGeneratorSettings
-                    {
-                        DefaultUrlTemplate = "api/{controller}/{action}/{id}"
-                    };
-
-                    var generator = new WebApiToSwaggerGenerator(settings);
-                    var service = generator.GenerateForControllers(controllers, excludedMethodName: "Swagger");
-                    _swagger = Encoding.UTF8.GetBytes(service.ToJson());
-                }
-            }
-        }
-
-        return new FileContentResult(_swagger, "application/json");
+        return new FileContentResult(_swagger.Value, "application/json");
     }
 }
 ```
