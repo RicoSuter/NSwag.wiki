@@ -4,8 +4,8 @@ After installing the `NSwag.MSBuild` NuGet package, you can use the variable `$(
 
 ```xml
 <Target Name="AfterBuild">
-	<Exec Command="$(NSwagPath) webapi2swagger /assembly:$(OutDir)/MyWebAssembly.dll /controllers:MyNamespace.MyController /output:swagger.json" />
-	<Exec Command="$(NSwagPath) swagger2tsclient /input:swagger.json /output:Scripts/MyController.ts" />
+	<Exec Command="$(NSwagExe) webapi2swagger /assembly:$(OutDir)/MyWebAssembly.dll /controllers:MyNamespace.MyController /output:swagger.json" />
+	<Exec Command="$(NSwagExe) swagger2tsclient /input:swagger.json /output:Scripts/MyController.ts" />
 </Target>
 ```
 
