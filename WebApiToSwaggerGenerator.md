@@ -60,7 +60,7 @@ public class MyWebApiController : ApiController
         };
 
         var generator = new WebApiToSwaggerGenerator(settings);
-        var service = generator.GenerateForController(typeof(ValuesController), excludedMethodName: "Swagger");
+        var service = generator.GenerateForController(typeof(MyWebApiController), excludedMethodName: "Swagger");
         return Encoding.UTF8.GetBytes(service.ToJson());
     });
 
@@ -81,7 +81,7 @@ public class SwaggerController : Controller
 {
     private static readonly Lazy<byte[]> _swagger = new Lazy<byte[]>(() =>
     {
-        var controllers = new[] { typeof(ValuesController) };
+        var controllers = new[] { typeof(FooController), typeof(BarController) };
         var settings = new WebApiToSwaggerGeneratorSettings
         {
             DefaultUrlTemplate = "api/{controller}/{action}/{id}"
