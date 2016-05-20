@@ -3,6 +3,7 @@
 - [[Command Line|CommandLine]]
 - [[T4 templates|T4]]
 - [[NSwagStudio]]
+- [[MSBuild]]
 
 ## Classes
 
