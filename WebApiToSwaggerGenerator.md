@@ -69,7 +69,7 @@ public class MyWebApiController : ApiController
 
 The Swagger specification can now be accessed via the path `host/api/MyWebApi/swagger/docs/v1`. 
 
-The following code shows how to implemented a controller which can serve the Swagger specification for multiple controller and which caches the generated output: 
+The following code shows how to implemented a controller which can serve the Swagger specification for multiple controllers and which caches the generated output: 
 
 ```csharp
 public class SwaggerController : Controller
