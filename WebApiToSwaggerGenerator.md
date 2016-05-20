@@ -52,17 +52,22 @@ public class MyWebApiController : ApiController
 {
     // TODO: Add action methods here
 
-    [HttpGet, Route("swagger/docs/v1")]
-    public ActionResult Swagger()
+    private static readonly Lazy<byte[]> _swagger = new Lazy<byte[]>(() =>
     {
         var settings = new WebApiToSwaggerGeneratorSettings
         {
             DefaultUrlTemplate = "api/{controller}/{action}/{id}"
         };
-            
+
         var generator = new WebApiToSwaggerGenerator(settings);
-        var service = generator.GenerateForController(GetType(), excludedMethodName: "Swagger");
-        return new FileContentResult(Encoding.UTF8.GetBytes(service.ToJson()), "application/json");
+        var service = generator.GenerateForController(typeof(ValuesController), excludedMethodName: "Swagger");
+        return Encoding.UTF8.GetBytes(service.ToJson());
+    });
+
+    [HttpGet, Route("swagger/docs/v1")]
+    public ActionResult Swagger()
+    {
+        return new FileContentResult(_swagger.Value, "application/json");
     }
 }
 ```
