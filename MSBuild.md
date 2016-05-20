@@ -9,4 +9,6 @@ After installing the `NSwag.MSBuild` NuGet package into your project, you can us
 </Target>
 ```
 
+See [[Command Line|CommandLine]] for more information.
+
 (Experimental)
