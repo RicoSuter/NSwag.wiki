@@ -8,3 +8,5 @@ After installing the `NSwag.MSBuild` NuGet package, you can use the variable `$(
 	<Exec Command="$(NSwagPath) swagger2tsclient /input:swagger.json /output:Scripts/MyController.ts" />
 </Target>
 ```
+
+(Experimental)
