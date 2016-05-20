@@ -69,6 +69,41 @@ public class MyWebApiController : ApiController
 
 The Swagger specification can now be accessed via the path `host/api/MyWebApi/swagger/docs/v1`. 
 
+The following code shows how to implemented a controller which can serve the Swagger specification for multiple controller and which caches the generated output: 
+
+```csharp
+public class SwaggerController : Controller
+{
+    private readonly object _lock = new object();
+    private byte[] _swagger = null;
+
+    [HttpGet, Route("/api/swagger/docs/v1")]
+    public ActionResult Swagger()
+    {
+        if (_swagger == null)
+        {
+            lock (_lock)
+            {
+                if (_swagger == null)
+                {
+                    var controllers = new[] { typeof(ValuesController) };
+                    var settings = new WebApiToSwaggerGeneratorSettings
+                    {
+                        DefaultUrlTemplate = "api/{controller}/{action}/{id}"
+                    };
+
+                    var generator = new WebApiToSwaggerGenerator(settings);
+                    var service = generator.GenerateForControllers(controllers, excludedMethodName: "Swagger");
+                    _swagger = Encoding.UTF8.GetBytes(service.ToJson());
+                }
+            }
+        }
+
+        return new FileContentResult(_swagger, "application/json");
+    }
+}
+```
+
 ## Specify the response type
 
 Sometimes, the response type of an action method cannot be read using reflection. As an example, this is the case when a method returns an `HttpResponseMessage`. To let the Swagger generator know the response type, you can add the `ResponseTypeAttribute` to the action method: 
