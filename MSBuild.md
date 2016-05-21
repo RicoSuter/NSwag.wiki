@@ -1,6 +1,6 @@
 Package: **NSwag.MSBuild**
 
-After installing the `NSwag.MSBuild` NuGet package into your project, you can use the variable `$(NSwagPath)` in your `.csproj` file to run the NSwag command line tool in an MSBuild target: 
+After installing the `NSwag.MSBuild` NuGet package into your project, you can use the variable `$(NSwagPath)` in your `.csproj` file to run the NSwag command line tool in an MSBuild target. This way the tools can easily be updated via NuGet. 
 
 ```xml
 <Target Name="AfterBuild">
@@ -10,5 +10,3 @@ After installing the `NSwag.MSBuild` NuGet package into your project, you can us
 ```
 
 See [[Command Line|CommandLine]] for more information.
-
-(Experimental)
