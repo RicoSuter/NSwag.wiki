@@ -35,7 +35,7 @@ Properties:
 
 ## Datetime handling
 
-- When generating classes instead of interfaces, datetime values are automatically converted to a `Date` object. 
+- When generating DTO classes instead of interfaces, datetime values are automatically converted into a `Date` object. 
 - **Angular 2:** In the Angular 2 template, you can pass a `JSON.parse` reviver function to the client which can convert datetime strings into a `Date` instance. 
 
 ## Extended classes and extension code
