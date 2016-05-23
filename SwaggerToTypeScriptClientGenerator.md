@@ -45,11 +45,11 @@ Settings:
 - TypeScriptGeneratorSettings.ExtendedClasses
 - TypeScriptGeneratorSettings.ExtensionCode
 
-You can extend the generated classes with additional code (like partial classes). Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) to see how you can extend the generated TypeScript classes.
+You can extend the generated classes with additional code (like partial classes). Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) for more information.
 
 ### Extension code variables
 
-In the `ExtensionCode` you can use the `{clientClasses}` variable which generates a mapping dictionary for all generated client classes. The output will looks like: 
+In the `ExtensionCode` you can use the `{clientClasses}` variable which generates a mapping dictionary for all generated client classes. The output will look like: 
 
     {"PersonController": PersonController, "CompanyController": CompanyController}
 
@@ -100,7 +100,7 @@ class PersonsClientBase {
 }
 ```
 
-In the extesion class `PersonsClient`, you can now transform the options and change the processing of the HTTP results if required (appended via the `ExtensionCode` setting): 
+In the extension class `PersonsClient`, you can now transform the options and change the processing of the HTTP results if required. The following code is defined in the `ExtensionCode` setting: 
 
 ```JavaScript
 class PersonsClient extends generated.PersonsClientBase {
@@ -118,7 +118,7 @@ class PersonsClient extends generated.PersonsClientBase {
 }
 ```
 
-The type of the `options` and `response` parameters depend on the selected template (used framework/library). 
+The type of the `options` and `response` parameters depend on the selected template (i.e. the used framework/library). 
 
 ## Templates
 
