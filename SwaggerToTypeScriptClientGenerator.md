@@ -42,7 +42,7 @@ Properties:
 
 You can generate classes so that you can write your own classes which extend the generated classes. Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) to see how you can extend your generated TypeScript DTO classes.
 
-Of course, it is also possible to extend your client classes. If you do so, the following two methods are generated which can be overridden: 
+Of course, it is also possible to extend your client classes. If you do so, the two methods `transformOptions` and `processResponse` are generated which can then be overridden: 
 
 ```JavaScript
 class PersonsClient {
@@ -76,7 +76,7 @@ class PersonsClient {
 }
 ```
 
-In the `PersonsClient`, you can now change the options and change the processing of the HTTP results: 
+In the `PersonsClient`, you can now transform the options and change the processing of the HTTP results: 
 
 ```JavaScript
 class PersonsClient extends generated.PersonsClientBase {
