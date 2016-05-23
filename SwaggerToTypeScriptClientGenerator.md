@@ -134,7 +134,7 @@ Generates client classes which use JQuery for HTTP handling and simple callbacks
 
 ### JQueryPromises
 
-Generates client classes which use JQuery for HTTP handling and JavaScript Promises to handle synchronicity. Most modern browsers only support JavaScript ES5 which does not provide a native Promise implementation. You can choose from two promise types via the `PromiseType` setting: 
+Generates client classes which use JQuery for HTTP handling and JavaScript Promises to handle asynchronicity. Most modern browsers only support JavaScript ES5 which does not provide a native Promise implementation. You can choose from two promise types via the `PromiseType` setting: 
 
 - **Promise:** Generates code which requires native Promises; use a polyfill like [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
 - **QPromise:** Generates code which requires the [Q promise library](https://github.com/kriskowal/q)
