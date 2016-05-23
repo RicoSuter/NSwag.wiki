@@ -40,7 +40,29 @@ Properties:
 
 ## Extended classes and extension code
 
-Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) to see how you can extend your generated TypeScript classes.
+You can generate classes so that you can write your own classes which extend the generated classes. Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) to see how you can extend your generated TypeScript DTO classes.
+
+Of course, it is also possible to extend your client classes. If you do so, the following two methods are generated which can be overridden: 
+
+```JavaScript
+TODO
+```
+
+In the `PersonsClient`, you can now change the options and change the processing of the HTTP results: 
+
+```JavaScript
+class PersonsClient extends generated.PersonsClientBase {
+    transformOptions(options: ) {
+        options.headers.append("myheader", "myvalue"); // when template is Angular 2
+        return options;
+    }
+
+    processResponse(url: string, response: Response) {
+        // TODO: Return result or throw exception to change default processing behavior
+        return undefined; 
+    }
+}
+```
 
 ## Templates
 
