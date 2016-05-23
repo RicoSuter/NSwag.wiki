@@ -40,15 +40,20 @@ Properties:
 
 ## Extended classes and extension code
 
-You can generate classes so that you can write your own classes which extend the generated classes. Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) to see how you can extend your generated TypeScript DTO classes.
+Settings:
+
+- TypeScriptGeneratorSettings.ExtendedClasses
+- TypeScriptGeneratorSettings.ExtensionCode
+
+You can extend the generated classes with additional code (like partial classes). Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) to see how you can extend the generated TypeScript classes.
 
 ### Extension code variables
 
-In the extension code you can use the `{clientClasses}` variable which generates a mapping dictionary for all generated client classes like: 
+In the `ExtensionCode` you can use the `{clientClasses}` variable which generates a mapping dictionary for all generated client classes. The output will looks like: 
 
-    {"PersonController": PersonController, "CompanyController": CompanyController }
+    {"PersonController": PersonController, "CompanyController": CompanyController}
 
-When using the AngularJS template you can use this variable to automatically register all generated client classes. Add the following to your extension code: 
+When using the AngularJS template you can use this variable to automatically register all generated client classes. To do so, add the following code to your `ExtensionCode`: 
 
 ```JavaScript
 var clientClasses = {clientClasses};
@@ -61,7 +66,7 @@ for (var clientClass in clientClasses) {
 
 ### Extend client classes
 
-Of course, it is also possible to extend your client classes. If you do so, the two methods `transformOptions` and `processResponse` are generated which can then be overridden: 
+It is also possible to extend your client classes to add for example specific security code, caching or additional headers. If you add a client class name to the `ExtendedClasses` setting, the generator adds the two additional methods `transformOptions` and `processResponse` to the generated client class which can then be overridden with own implementations. As a sample, look at the following generated client class with extension enabled: 
 
 ```JavaScript
 class PersonsClientBase {
@@ -95,7 +100,7 @@ class PersonsClientBase {
 }
 ```
 
-In the `PersonsClient`, you can now transform the options and change the processing of the HTTP results: 
+In the extesion class `PersonsClient`, you can now transform the options and change the processing of the HTTP results if required (appended via the `ExtensionCode` setting): 
 
 ```JavaScript
 class PersonsClient extends generated.PersonsClientBase {
