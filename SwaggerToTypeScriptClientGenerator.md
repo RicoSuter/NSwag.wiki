@@ -103,6 +103,8 @@ class PersonsClientBase {
 In the extension class `PersonsClient`, you can now transform the options and change the processing of the HTTP results if required. The following code is defined in the `ExtensionCode` setting: 
 
 ```JavaScript
+// Sample template: Angular2
+
 class PersonsClient extends generated.PersonsClientBase {
     protected transformOptions(options: RequestOptionsArgs) {
         // TODO: Change options if required, for example: 
