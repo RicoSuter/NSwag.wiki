@@ -54,7 +54,7 @@ When using the AngularJS template you can use this variable to automatically reg
 var clientClasses = {clientClasses};
 for (var clientClass in clientClasses) {
     if (clientClasses.hasOwnProperty(clientClass)) {
-        angular.module('app').service(clientClass, ['$http', clientClasses[clientClass]);
+        angular.module('app').service(clientClass, ['$http', clientClasses[clientClass]]);
     } 
 }
 ```
