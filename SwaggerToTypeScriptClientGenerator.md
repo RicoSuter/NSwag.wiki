@@ -46,10 +46,7 @@ You can generate classes so that you can write your own classes which extend the
 
 In the extension code you can use the `{clientClasses}` variable which generates a mapping dictionary for all generated client classes like: 
 
-    {
-        "PersonController": PersonController, 
-        "CompanyController", CompanyController
-    }
+    {"PersonController": PersonController, "CompanyController": CompanyController }
 
 In the AngularJS template you can use this variable to register all client classes: 
 
