@@ -113,7 +113,7 @@ class PersonsClient extends generated.PersonsClientBase {
 }
 ```
 
-The type of the `options` and `response` parameter depends on the selected template. 
+The type of the `options` and `response` parameters depend on the selected template (used framework/library). 
 
 ## Templates
 
