@@ -124,6 +124,10 @@ The type of the `options` and `response` parameters depend on the selected templ
 
 ## Templates
 
+Setting:
+
+- Template
+
 ### JQueryCallbacks
 
 Generates client classes which use JQuery for HTTP handling and simple callbacks for success and error handling. 
