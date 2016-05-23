@@ -48,7 +48,7 @@ In the extension code you can use the `{clientClasses}` variable which generates
 
     {"PersonController": PersonController, "CompanyController": CompanyController }
 
-In the AngularJS template you can use this variable to automatically register all generated client classes: 
+When using the AngularJS template you can use this variable to automatically register all generated client classes. Add the following to your extension code: 
 
 ```JavaScript
 var clientClasses = {clientClasses};
