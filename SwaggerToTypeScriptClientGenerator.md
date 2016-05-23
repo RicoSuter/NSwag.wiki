@@ -42,6 +42,28 @@ Properties:
 
 You can generate classes so that you can write your own classes which extend the generated classes. Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) to see how you can extend your generated TypeScript DTO classes.
 
+### Extension code variables
+
+In the extension code you can use the `{clientClasses}` variable which generates a mapping dictionary for all generated client classes like: 
+
+    {
+        "PersonController": PersonController, 
+        "CompanyController", CompanyController
+    }
+
+In the AngularJS template you can use this variable to register all client classes: 
+
+```JavaScript
+var clientClasses = {clientClasses};
+for (var clientClass in clientClasses) {
+    if (clientClasses.hasOwnProperty(clientClass)) {
+        angular.module('app').service(clientClass, ['$http', clientClasses[clientClass]);
+    } 
+}
+```
+
+### Extend client classes
+
 Of course, it is also possible to extend your client classes. If you do so, the two methods `transformOptions` and `processResponse` are generated which can then be overridden: 
 
 ```JavaScript
