@@ -64,7 +64,7 @@ for (var clientClass in clientClasses) {
 Of course, it is also possible to extend your client classes. If you do so, the two methods `transformOptions` and `processResponse` are generated which can then be overridden: 
 
 ```JavaScript
-class PersonsClient {
+class PersonsClientBase {
     ...
 
     protected transformOptions(options: ) {
