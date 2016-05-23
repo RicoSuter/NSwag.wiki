@@ -45,24 +45,56 @@ You can generate classes so that you can write your own classes which extend the
 Of course, it is also possible to extend your client classes. If you do so, the following two methods are generated which can be overridden: 
 
 ```JavaScript
-TODO
+class PersonsClient {
+    ...
+
+    protected transformOptions(options: ) {
+        return options;
+    }
+
+    protected processResponse(url: string, response: Response) {
+        return undefined; 
+    }
+
+    getPersons(...) {
+        ...
+    
+        return this.http.request(url, this.transformOptions({
+            ...
+        })).map((response) => {
+            return this.processGetPersons(url, response);
+        });
+    }
+    
+    private processGetPersons(...) {
+        var customResult = this.processResponse(url, response);
+        if (customResult !== undefined)
+            return customResult; 
+            
+        ...
+    }
+}
 ```
 
 In the `PersonsClient`, you can now change the options and change the processing of the HTTP results: 
 
 ```JavaScript
 class PersonsClient extends generated.PersonsClientBase {
-    transformOptions(options: ) {
+    protected transformOptions(options: RequestOptionsArgs) {
+        // TODO: Change options if required, for example: 
         options.headers.append("myheader", "myvalue"); // when template is Angular 2
         return options;
     }
 
-    processResponse(url: string, response: Response) {
-        // TODO: Return result or throw exception to change default processing behavior
+    protected processResponse(url: string, response: Response) {
+        // TODO: Return result or throw exception to change default processing behavior, 
+        // or undefined to use the generated processing logic
         return undefined; 
     }
 }
 ```
+
+The type of the `options` and `response` parameter depends on the selected template. 
 
 ## Templates
 
