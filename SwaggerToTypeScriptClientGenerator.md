@@ -150,7 +150,7 @@ The **Angular2** template generates an Angular 2 service to access your backend.
 * Sample client class name: DataClient
 * Sample TypeScript file name: serviceClients.ts
  
-Usage in an Angular 2 component via reflection: 
+Usage in an Angular 2 component via dependency injection: 
 
 ```javascript
 import {HTTP_PROVIDERS} from '@angular/http';
