@@ -141,7 +141,7 @@ Generates client classes which use JQuery for HTTP handling and JavaScript Promi
 
 ### AngularJS
 
-Generates an AngularJS which uses the AngularJS http service.
+Generates an AngularJS service class which uses the AngularJS http service.
 
 ### Angular2 
 
