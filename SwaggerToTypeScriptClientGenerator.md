@@ -66,7 +66,7 @@ for (var clientClass in clientClasses) {
 
 ### Extend client classes
 
-It is also possible to extend your client classes to add for example specific security code, caching or additional headers. If you add a client class name to the `ExtendedClasses` setting, the generator adds the two additional methods `transformOptions` and `processResponse` to the generated client class which can then be overridden with own implementations. As a sample, look at the following generated client class with extension enabled: 
+It is also possible to extend your client classes to add for example specific security code, caching or additional headers. If you add a client class name to the `ExtendedClasses` setting, the generator adds the two additional methods `transformOptions` and `transformResult` to the generated client class which can then be overridden with own implementations. As a sample, look at the following generated client class with extension enabled: 
 
 ```JavaScript
 class PersonsClientBase {
@@ -76,8 +76,8 @@ class PersonsClientBase {
         return options;
     }
 
-    protected processResponse(url: string, response: Response) {
-        return undefined; 
+    protected transformResult(url: string, response: Response, processor: (response: Response) => any) {
+        return processor(response); 
     }
 
     getPersons(...) {
@@ -112,10 +112,11 @@ class PersonsClient extends generated.PersonsClientBase {
         return options;
     }
 
-    protected processResponse(url: string, response: Response) {
-        // TODO: Return result or throw exception to change default processing behavior, 
-        // or undefined to use the generated processing logic
-        return undefined; 
+    protected transformResult(url: string, response: Response, processor: (response: Response) => any) {
+        // TODO: Return own result or throw exception to change default processing behavior, 
+        // or call processor function to run the default processing logic
+        console.log("Service call: " + url);
+        return processor(); 
     }
 }
 ```
