@@ -69,6 +69,8 @@ for (var clientClass in clientClasses) {
 It is also possible to extend your client classes to add for example specific security code, caching or additional headers. If you add a client class name to the `ExtendedClasses` setting, the generator adds the two additional methods `transformOptions` and `transformResult` to the generated client class which can then be overridden with own implementations. As a sample, look at the following generated client class with extension enabled: 
 
 ```JavaScript
+// Sample template: Angular2
+
 class PersonsClientBase {
     ...
 
@@ -105,14 +107,16 @@ In the extension class `PersonsClient`, you can now transform the options and ch
 
 class PersonsClient extends generated.PersonsClientBase {
     protected transformOptions(options: RequestOptionsArgs) {
-        // TODO: Change options if required, for example: 
-        options.headers.append("myheader", "myvalue"); // when template is Angular 2
+        // TODO: Change options if required
+
+        options.headers.append("myheader", "myvalue"); 
         return options;
     }
 
     protected transformResult(url: string, response: Response, processor: (response: Response) => any) {
         // TODO: Return own result or throw exception to change default processing behavior, 
         // or call processor function to run the default processing logic
+
         console.log("Service call: " + url);
         return processor(response); 
     }
