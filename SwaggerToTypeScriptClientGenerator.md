@@ -33,6 +33,58 @@ Properties:
 	- **Angular2:** The generated client class uses the http service from Angular 2
 - **ModuleName:** The TypeScript module name or empty for no module declaration
 
+## Templates
+
+Setting:
+
+- Template
+
+### JQueryCallbacks
+
+Generates client classes which use JQuery for HTTP handling and simple callbacks for success and error handling. 
+
+### JQueryPromises
+
+Generates client classes which use JQuery for HTTP handling and JavaScript Promises to handle asynchronicity. Most modern browsers only support JavaScript ES5 which does not provide a native Promise implementation. You can choose from two promise types via the `PromiseType` setting: 
+
+- **Promise:** Generates code which requires native Promises; use a polyfill like [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
+- **QPromise:** Generates code which requires the [Q promise library](https://github.com/kriskowal/q)
+
+### AngularJS
+
+Generates an AngularJS service class which uses the AngularJS http service.
+
+### Angular2 
+
+The **Angular2** template generates an Angular 2 service to access your backend. 
+
+* Sample client class name: DataClient
+* Sample TypeScript file name: serviceClients.ts
+ 
+Usage in an Angular 2 component via dependency injection: 
+
+```javascript
+import {HTTP_PROVIDERS} from '@angular/http';
+import {DataClient} from 'serviceClients';
+
+@Component({
+	providers: [HTTP_PROVIDERS, DataClient]
+})
+export class MyComponent {
+	constructor(public client: DataClient) {
+		...
+	}
+
+	getData() {
+		this.client.getData().subscribe(data => {
+			// process data
+		}, error => {
+			// process error
+		});
+	}
+}
+```
+
 ## Datetime handling
 
 - When generating DTO classes instead of interfaces, datetime values are automatically converted into a `Date` object. 
@@ -124,55 +176,3 @@ class PersonsClient extends generated.PersonsClientBase {
 ```
 
 The type of the `options` and `response` parameters depend on the selected template (i.e. the used framework/library). 
-
-## Templates
-
-Setting:
-
-- Template
-
-### JQueryCallbacks
-
-Generates client classes which use JQuery for HTTP handling and simple callbacks for success and error handling. 
-
-### JQueryPromises
-
-Generates client classes which use JQuery for HTTP handling and JavaScript Promises to handle asynchronicity. Most modern browsers only support JavaScript ES5 which does not provide a native Promise implementation. You can choose from two promise types via the `PromiseType` setting: 
-
-- **Promise:** Generates code which requires native Promises; use a polyfill like [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
-- **QPromise:** Generates code which requires the [Q promise library](https://github.com/kriskowal/q)
-
-### AngularJS
-
-Generates an AngularJS service class which uses the AngularJS http service.
-
-### Angular2 
-
-The **Angular2** template generates an Angular 2 service to access your backend. 
-
-* Sample client class name: DataClient
-* Sample TypeScript file name: serviceClients.ts
- 
-Usage in an Angular 2 component via dependency injection: 
-
-```javascript
-import {HTTP_PROVIDERS} from '@angular/http';
-import {DataClient} from 'serviceClients';
-
-@Component({
-	providers: [HTTP_PROVIDERS, DataClient]
-})
-export class MyComponent {
-	constructor(public client: DataClient) {
-		...
-	}
-
-	getData() {
-		this.client.getData().subscribe(data => {
-			// process data
-		}, error => {
-			// process error
-		});
-	}
-}
-```
