@@ -33,28 +33,28 @@ Properties:
 	- **Angular2:** The generated client class uses the http service from Angular 2
 - **ModuleName:** The TypeScript module name or empty for no module declaration
 
-## Templates
+### Templates
 
 Setting:
 
 - Template
 
-### JQueryCallbacks
+#### JQueryCallbacks
 
 Generates client classes which use JQuery for HTTP handling and simple callbacks for success and error handling. 
 
-### JQueryPromises
+#### JQueryPromises
 
 Generates client classes which use JQuery for HTTP handling and JavaScript Promises to handle asynchronicity. Most modern browsers only support JavaScript ES5 which does not provide a native Promise implementation. You can choose from two promise types via the `PromiseType` setting: 
 
 - **Promise:** Generates code which requires native Promises; use a polyfill like [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
 - **QPromise:** Generates code which requires the [Q promise library](https://github.com/kriskowal/q)
 
-### AngularJS
+#### AngularJS
 
 Generates an AngularJS service class which uses the AngularJS http service.
 
-### Angular2 
+#### Angular2 
 
 The **Angular2** template generates an Angular 2 service to access your backend. 
 
@@ -85,12 +85,12 @@ export class MyComponent {
 }
 ```
 
-## Datetime handling
+### Datetime handling
 
 - When generating DTO classes instead of interfaces, datetime values are automatically converted into a `Date` object. 
 - **Angular 2:** In the Angular 2 template, you can pass a `JSON.parse` reviver function to the client which can convert datetime strings into a `Date` instance. 
 
-## Extended classes and extension code
+### Extended classes and extension code
 
 Settings:
 
@@ -99,7 +99,7 @@ Settings:
 
 You can extend the generated classes with additional code (like partial classes). Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) for more information.
 
-### Extension code variables
+#### Extension code variables
 
 In the `ExtensionCode` you can use the `{clientClasses}` variable which generates a mapping dictionary for all generated client classes. The output will look like: 
 
@@ -116,7 +116,7 @@ for (var clientClass in clientClasses) {
 }
 ```
 
-### Extend client classes
+#### Extend client classes
 
 It is also possible to extend your client classes to add for example specific security code, caching or additional headers. If you add a client class name to the `ExtendedClasses` setting, the generator adds the two additional methods `transformOptions` and `transformResult` to the generated client class which can then be overridden with own implementations. As a sample, look at the following generated client class with extension enabled: 
 
