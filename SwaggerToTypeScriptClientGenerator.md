@@ -86,17 +86,15 @@ class PersonsClientBase {
         return this.http.request(url, this.transformOptions({
             ...
         })).map((response) => {
-            return this.processGetPersons(url, response);
+            return this.transformResult(url, (response) => this.processGetPersons(response));
         });
     }
-    
+
     private processGetPersons(...) {
-        var customResult = this.processResponse(url, response);
-        if (customResult !== undefined)
-            return customResult; 
-            
         ...
     }
+
+    ...
 }
 ```
 
@@ -116,7 +114,7 @@ class PersonsClient extends generated.PersonsClientBase {
         // TODO: Return own result or throw exception to change default processing behavior, 
         // or call processor function to run the default processing logic
         console.log("Service call: " + url);
-        return processor(); 
+        return processor(response); 
     }
 }
 ```
