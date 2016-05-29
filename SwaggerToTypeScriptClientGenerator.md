@@ -25,7 +25,7 @@ Class: [SwaggerToTypeScriptClientGeneratorSettings](https://github.com/NSwag/NSw
 Properties: 
 
 - **[TypeScriptGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator)**: The TypeScript DTO interface/class generator settings (implemented in NJsonSchema)
-- **ClassName:** The client class name
+- **ClassName:** The client class name. If multiple classes are generated, the placeholder `{controller}` is replaced with the name of the controller. 
 - **Template:** 
 	- **JQueryCallbacks:** The generated client class uses callbacks and JQuery for HTTP calls
 	- **JQueryPromises:** The generated client class uses the promises (Q or ES polyfilled) and JQuery for HTTP calls
@@ -58,8 +58,10 @@ Generates an AngularJS service class which uses the AngularJS http service.
 
 The **Angular2** template generates an Angular 2 service to access your backend. 
 
-* Sample client class name: DataClient
-* Sample TypeScript file name: serviceClients.ts
+**Sample**
+
+* Client class name: DataClient
+* TypeScript file name: serviceClients.ts
  
 Usage in an Angular 2 component via dependency injection: 
 
@@ -88,7 +90,7 @@ export class MyComponent {
 ### Datetime handling
 
 - When generating DTO classes instead of interfaces, datetime values are automatically converted into a `Date` object. 
-- **Angular 2:** In the Angular 2 template, you can pass a `JSON.parse` reviver function to the client which can convert datetime strings into a `Date` instance. 
+- **Angular 2:** In the Angular 2 template, you can pass a `JSON.parse` reviver function to the client which can convert datetime strings into a `Date` instance. Sample reviver functions can be found on [this StackOverflow question page](http://stackoverflow.com/questions/1792865/how-to-use-json-parse-reviver-parameter-to-parse-date-string).
 
 ### Extended classes and extension code
 
@@ -97,7 +99,7 @@ Settings:
 - TypeScriptGeneratorSettings.ExtendedClasses
 - TypeScriptGeneratorSettings.ExtensionCode
 
-You can extend the generated classes with additional code (like partial classes). Check out the [NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) for more information.
+You can extend the generated classes with additional code (like partial classes). Check out [the NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) for more information.
 
 #### Extension code variables
 
@@ -105,7 +107,7 @@ In the `ExtensionCode` you can use the `{clientClasses}` variable which generate
 
     {"PersonController": PersonController, "CompanyController": CompanyController}
 
-When using the AngularJS template you can use this variable to automatically register all generated client classes. To do so, add the following code to your `ExtensionCode`: 
+When using the AngularJS template you can use this variable to register all generated client classes as Angular services. To do so, add the following code to your `ExtensionCode`: 
 
 ```JavaScript
 var clientClasses = {clientClasses};
@@ -118,7 +120,7 @@ for (var clientClass in clientClasses) {
 
 #### Extend client classes
 
-It is also possible to extend your client classes to add for example specific security code, caching or additional headers. If you add a client class name to the `ExtendedClasses` setting, the generator adds the two additional methods `transformOptions` and `transformResult` to the generated client class which can then be overridden with own implementations. As a sample, look at the following generated client class with extension enabled: 
+It is possible to extend your client classes. With this mechanism, you can add specific security code, caching or additional headers. If you add a client class name to the `ExtendedClasses` setting, the generator adds the methods `transformOptions` and `transformResult` to the generated client class which can then be overridden with own implementations. As an example, look at the following generated client class with extension enabled: 
 
 ```JavaScript
 // Sample template: Angular2

@@ -1,6 +1,6 @@
 **Package:** NSwag.CodeGeneration
 
-The `WebApiToSwaggerGenerator` generates a Swagger specification from Web API controllers: 
+The `WebApiToSwaggerGenerator` class is used to generate a Swagger specification from ASP.NET Web API controllers: 
 
 ```cs
 var settings = new WebApiToSwaggerGeneratorSettings 
@@ -12,7 +12,9 @@ var service = generator.GenerateForController<PersonsController>();
 var swaggerSpecification = service.ToJson();
 ```
 
-You should use the [[WebApiAssemblyToSwaggerGenerator]] class to generate the Swagger specification for a type in an external .NET DLL. The generator uses [the NJsonSchema JsonSchemaGenerator](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas for the .NET types.
+The generator internally uses [the JsonSchemaGenerator class (NJsonSchema project)](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas the request and response DTO types.
+
+To generate the Swagger specification for Web API controllers in an external .NET assembly, use the [[WebApiAssemblyToSwaggerGenerator]] class.
 
 ## Settings
 
@@ -44,7 +46,7 @@ The generator also supports data annotations, check out [this page for more info
 
 ## Serve the Swagger specification from a Web API action
 
-You can serve the Swagger specification with by running the Swagger generator in a Web API action method: 
+You can serve the Swagger specification by running the Swagger generator in a Web API action method: 
 
 ```cs
 [RoutePrefix("api/MyWebApi")]
@@ -72,9 +74,9 @@ public class MyWebApiController : ApiController
 }
 ```
 
-The Swagger specification can now be accessed via the path `host/api/MyWebApi/swagger/docs/v1`. 
+The Swagger specification can now be accessed via the path `http://myhost/api/MyWebApi/swagger/docs/v1`. 
 
-The following code shows how to implemented a controller which can serve the Swagger specification for multiple controllers and which caches the generated output: 
+The following code shows how to implemented a controller which serves the Swagger specification for multiple controllers: 
 
 ```csharp
 public class SwaggerController : Controller
@@ -102,7 +104,7 @@ public class SwaggerController : Controller
 
 ## Specify the response type of an action
 
-Sometimes, the response type of an action method cannot be read using reflection. As an example, this is the case when a method returns an `HttpResponseMessage`. To let the Swagger generator know the response type, you can add the `ResponseTypeAttribute` to the action method: 
+Sometimes, the response type of an action method cannot be determined using reflection. As an example, this is the case when a method returns an `HttpResponseMessage`. To define the response type for the Swagger generator, you can add the `ResponseTypeAttribute` to the action method: 
 
 ```cs
 [ResponseType(typeof(Person))]
@@ -112,7 +114,7 @@ public HttpResponseMessage Get(int id)
 }
 ```
 
-You can use the attribute from the `System.Web.Http.Description` namespace or the `NSwag.Annotations` assembly. If you use the latter attribute, you can also define result types per HTTP status code: 
+You can use the attribute from the `System.Web.Http.Description` namespace or the `NSwag.Annotations` NuGet package. If you use the latter attribute, you can also define result types per HTTP status code: 
 
 ```cs
 [ResponseType("200", typeof(Person))]
@@ -123,9 +125,9 @@ public HttpResponseMessage Get(int id)
 }
 ```
 
-The `ResponseTypeAttribute` with the HTTP status code parameter can be found in the [`NSwag.Annotations` NuGet package](https://www.nuget.org/packages/NSwag.Annotations/), or implemented in your own project (it just needs the same class name and properties). The implementation can be copied [here](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/ResponseTypeAttribute.cs) (the namespace can be changed).
+The `ResponseTypeAttribute` with the HTTP status code parameter can be found in [the `NSwag.Annotations` NuGet package](https://www.nuget.org/packages/NSwag.Annotations/), or can implemented in your own project (it just needs the same class name and properties). The implementation can be copied [here](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/ResponseTypeAttribute.cs) (the namespace can be changed).
 
-To define an operation without response (i.e. HTTP 204), use the `ResponseTypeAttribute` attribute and `typeof(void)`: 
+To define an operation without a response (i.e. HTTP 204), use the `ResponseTypeAttribute` attribute and `typeof(void)`: 
 
 ```cs
 [ResponseType(typeof(void))]
@@ -135,7 +137,7 @@ public HttpResponseMessage Save(Person person)
 }
 ```
 
-If the response type cannot be determined, the generated response will be of type `file`: 
+If the response type cannot be determined, the type of generated response will be `file`: 
 
 ```json
 "responses": {
