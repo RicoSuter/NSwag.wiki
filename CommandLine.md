@@ -1,3 +1,5 @@
+To use the command line tools, either [download the latest command line tools](http://rsuter.com/Projects/NSwagStudio/archive.php) or use the [NSwag.MSBuild NuGet package](https://github.com/NSwag/NSwag/wiki/MSBuild). 
+
 To see all available command line commands and parameters, start the command line application **"NSwag.exe"** without parameters and enter "help" as command. All "input" parameter accept file paths, URLs and JSON data. 
 
 ## Swagger Generators
