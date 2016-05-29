@@ -42,7 +42,7 @@ Properties:
 
 The generator also supports data annotations, check out [this page for more information](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator).  
 
-## Serve the Swagger specification from Web API action
+## Serve the Swagger specification from a Web API action
 
 You can serve the Swagger specification with by running the Swagger generator in a Web API action method: 
 
@@ -100,7 +100,7 @@ public class SwaggerController : Controller
 }
 ```
 
-## Specify the response type
+## Specify the response type of an action
 
 Sometimes, the response type of an action method cannot be read using reflection. As an example, this is the case when a method returns an `HttpResponseMessage`. To let the Swagger generator know the response type, you can add the `ResponseTypeAttribute` to the action method: 
 
