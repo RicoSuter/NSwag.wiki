@@ -160,6 +160,8 @@ public void MyActionMethod()
 	...
 }
 ```
+
+If the attribute is not available, the controller name is added to the list of operation tags.
     
 ## Full sample Web API controller
 
