@@ -148,6 +148,18 @@ If the response type cannot be determined, the type of generated response will b
 	}
 }
 ```
+
+## Specify the operation tags
+
+With the `SwaggerTagsAttribute` you can specify the Swagger tags for a Web API action method: 
+
+```
+[SwaggerTags("foo", "bar")]
+public void MyActionMethod() 
+{
+	...
+}
+```
     
 ## Full sample Web API controller
 
