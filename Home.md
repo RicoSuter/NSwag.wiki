@@ -4,7 +4,7 @@
 - [[T4 templates|T4]]
 - [[NSwagStudio]]
 - [[MSBuild]]
-- [[OWIN Middleware and Swagger UI|OwinMiddlewareSwaggerUi]]
+- [[Swagger or Swagger UI OWIN Middleware]]
 
 ## Classes
 
