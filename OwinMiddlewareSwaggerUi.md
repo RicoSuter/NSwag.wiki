@@ -1,6 +1,31 @@
 **Package:** NSwag.AspNet.Owin
 
-To enable Swagger or Swagger UI use the extension methods from the NuGet package in your OWIN `Startup.cs` class: 
+The NuGet package `NSwag.AspNet.Owin` provides two OWIN extension methods: 
+
+- UseSwagger: Registers the Swagger generator on a given route
+- UseSwaggerUi: Registers the Swagger generator and [Swagger UI](http://swagger.io/swagger-ui/) on the given routes
+
+## Usage
+
+Register only the Swagger generator: 
+
+```
+public class Startup
+{
+    public void Configuration(IAppBuilder app)
+    {
+        var config = new HttpConfiguration();
+
+        app.UseSwagger(typeof(Startup).Assembly, new WebApiToSwaggerGeneratorSettings());
+        app.UseWebApi(config);
+
+        config.MapHttpAttributeRoutes();
+        config.EnsureInitialized();
+    }
+}
+```
+
+Register the Swagger generator and Swagger UI: 
 
 ```
 public class Startup
@@ -17,3 +42,8 @@ public class Startup
     }
 }
 ```
+
+The default routes: 
+
+- Swagger JSON: `/swagger/v1/swagger.json`
+- Swagger UI: `/swagger/ui`
