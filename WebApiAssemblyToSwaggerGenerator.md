@@ -25,6 +25,8 @@ More information: [WebApiAssemblyToSwaggerGeneratorSettings.cs](https://github.c
 
 ## Load Web API controller from a .NET Core assembly (DNX)
 
+**Loading .NET Core RC2 libraries is currently broken, see https://github.com/NSwag/NSwag/issues/110. Use the `NSwag.AspNetCore` middleware to server the Swagger spec and load it via URL.**
+
 To generate the Swagger specification for a controller in a .NET Core assembly, follow these steps: 
 
 1. Open the project projerties and enable `Produce outputs on build` in the "Build" tab
