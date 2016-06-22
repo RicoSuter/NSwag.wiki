@@ -15,6 +15,8 @@ To generate a single Swagger specification for all controllers in the assembly, 
     nswag webapi2swagger /assembly:MyWebApiAssembly.dll 
                          /output:MyWebService.json
 
+The `assembly` parameter accepts multiple assemblies separated with a comma, e.g. `/assembly:a1.dll,a2.dll`. 
+
 [WebApiToSwaggerCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag/Commands/WebApiToSwaggerCommand.cs)
 
 ## Client Generators
