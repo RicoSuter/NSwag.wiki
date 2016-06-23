@@ -6,6 +6,10 @@
 - [[MSBuild]]
 - [[Swagger and Swagger UI OWIN Middleware|OwinMiddleware]]
 
+## Topics 
+
+- [[Inheritance]]
+
 ## Classes
 
 Package: **NSwag.Core**
