@@ -8,7 +8,7 @@
 
 ## Topics 
 
-- [[Inheritance]]
+- [Inheritance](https://github.com/NJsonSchema/NJsonSchema/wiki/Inheritance)
 
 ## Classes
 
