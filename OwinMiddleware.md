@@ -48,3 +48,23 @@ The default routes:
 
 - Swagger JSON: `/swagger/v1/swagger.json`
 - Swagger UI: `/swagger`
+
+## Transform the served Swagger spec
+
+It is possible to transform the generated Swagger specification: 
+
+```
+var settings = SwaggerOwinSettings
+{
+    SwaggerServiceTransformer = new MySwaggerServiceTransformer()
+}
+app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings());
+
+public class MySwaggerServiceTransformer : ISwaggerServiceTransformer
+{
+    void Transform(SwaggerService service)
+    {
+        service.Info.Title = "My RESTful service"; 
+    }
+}
+```
