@@ -58,7 +58,8 @@ var settings = SwaggerOwinSettings
 {
     SwaggerServiceTransformer = new MySwaggerServiceTransformer()
 }
-app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings());
+
+app.UseSwagger(typeof(Startup).Assembly, new SwaggerUiOwinSettings());
 ```
 
 The `MySwaggerServiceTransformer`: 
