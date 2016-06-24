@@ -17,7 +17,7 @@ public class Startup
     {
         var config = new HttpConfiguration();
 
-        app.UseSwagger(typeof(Startup).Assembly, new WebApiToSwaggerGeneratorSettings());
+        app.UseSwagger(typeof(Startup).Assembly, new SwaggerOwinSettings());
         app.UseWebApi(config);
 
         config.MapHttpAttributeRoutes();
@@ -35,7 +35,7 @@ public class Startup
     {
         var config = new HttpConfiguration();
 
-        app.UseSwaggerUi(typeof(Startup).Assembly, new WebApiToSwaggerGeneratorSettings());
+        app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings());
         app.UseWebApi(config);
 
         config.MapHttpAttributeRoutes();
