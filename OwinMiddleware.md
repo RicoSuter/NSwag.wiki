@@ -46,7 +46,7 @@ public class Startup
 
 The default routes: 
 
-- Swagger JSON: `/swagger/swagger.json`
+- Swagger JSON: `/swagger/v1/swagger.json`
 - Swagger UI: `/swagger`
 
 ## Transform the served Swagger spec
