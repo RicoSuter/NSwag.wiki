@@ -54,22 +54,11 @@ The default routes:
 It is possible to transform the generated Swagger specification: 
 
 ```
-var settings = SwaggerOwinSettings
-{
-    SwaggerServiceTransformer = new MySwaggerServiceTransformer()
-}
-
-app.UseSwagger(typeof(Startup).Assembly, new SwaggerUiOwinSettings());
-```
-
-The `MySwaggerServiceTransformer`: 
-
-```
-public class MySwaggerServiceTransformer : ISwaggerServiceTransformer
-{
-    void Transform(SwaggerService service)
+app.UseSwagger(typeof(Startup).Assembly, new SwaggerOwinSettings
     {
-        service.Info.Title = "My RESTful service"; 
+        PostProcess = service => {
+            service.Info.Title = "My RESTful service"; 
+        }
     }
-}
+);
 ```
