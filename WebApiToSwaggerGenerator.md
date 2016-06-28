@@ -44,6 +44,24 @@ Properties:
 
 The generator also supports data annotations, check out [this page for more information](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator).  
 
+## Supported Swagger attributes 
+
+**ResponseTypeAttribute(httpAction, type)**
+
+Defines the response type of a Web API action method and HTTP action. 
+
+**SwaggerIgnoreAttribute()**
+
+Excludes a Web API method from the Swagger specification. 
+
+**SwaggerOperationAttribute(operationId)**
+
+Defines a custom operation ID for a Web API action method.
+
+**SwaggerTagsAttribute(tags)**
+
+Defines the operation tags.  
+
 ## Serve the Swagger specification from a Web API action
 
 You can serve the Swagger specification by running the Swagger generator in a Web API action method: 
