@@ -6,6 +6,11 @@ Both NuGet packages provide two OWIN extension methods with the same parameter t
 - **UseSwagger(assembly, settings):** Registers the Swagger generator on a given route
 - **UseSwaggerUi(assembly, settings):** Registers the Swagger generator and [Swagger UI](http://swagger.io/swagger-ui/) on the given routes
 
+The default routes to access the Swagger specification or Swagger UI: 
+
+- Swagger JSON: `/swagger/v1/swagger.json`
+- Swagger UI: `/swagger`
+
 ## Usage
 
 Register only the Swagger generator (in this example: OWIN .NET 4.5+): 
@@ -43,11 +48,6 @@ public class Startup
     }
 }
 ```
-
-The default routes: 
-
-- Swagger JSON: `/swagger/v1/swagger.json`
-- Swagger UI: `/swagger`
 
 ## Transform the served Swagger spec
 
