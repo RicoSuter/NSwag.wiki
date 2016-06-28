@@ -58,7 +58,7 @@ app.UseSwagger(typeof(Startup).Assembly,
     new SwaggerOwinSettings
     {
         PostProcess = service => {
-            service.Info.Title = "My RESTful service"; 
+            service.Info.Description = "My description"; 
         }
     }
 );
