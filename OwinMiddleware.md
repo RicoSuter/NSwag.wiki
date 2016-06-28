@@ -8,8 +8,8 @@ Both NuGet packages provide two OWIN extension methods with the same parameter t
 
 The default routes to access the Swagger specification or Swagger UI: 
 
-- Swagger JSON: `/swagger/v1/swagger.json`
-- Swagger UI: `/swagger`
+- Swagger JSON: `http://yourserver/swagger/v1/swagger.json`
+- Swagger UI: `http://yourserver/swagger`
 
 ## Usage
 
