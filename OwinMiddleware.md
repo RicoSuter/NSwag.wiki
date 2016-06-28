@@ -6,9 +6,9 @@ Both NuGet packages provide two OWIN extension methods:
 - **UseSwagger(controllerTypes, settings):** Registers the Swagger generator on a given route
 - **UseSwaggerUi(controllerTypes, settings):** Registers the Swagger generator and [Swagger UI](http://swagger.io/swagger-ui/) on the given routes
 
-## Usage (OWIN .NET 4.5+)
+## Usage
 
-Register only the Swagger generator: 
+Register only the Swagger generator (in this example: OWIN .NET 4.5+): 
 
 ```
 public class Startup
