@@ -48,7 +48,7 @@ The generator also supports data annotations, check out [this page for more info
 
 **ResponseTypeAttribute(httpAction, type)**
 
-Defines the response type of a Web API action method and HTTP action. 
+Defines the response type of a Web API action method and HTTP action. See [Specify the response type of an action](https://github.com/NSwag/NSwag/wiki/WebApiToSwaggerGenerator#specify-the-response-type-of-an-action). 
 
 **SwaggerIgnoreAttribute()**
 
@@ -61,64 +61,6 @@ Defines a custom operation ID for a Web API action method.
 **SwaggerTagsAttribute(tags)**
 
 Defines the operation tags.  
-
-## Serve the Swagger specification from a Web API action
-
-You can serve the Swagger specification by running the Swagger generator in a Web API action method: 
-
-```cs
-[RoutePrefix("api/MyWebApi")]
-public class MyWebApiController : ApiController
-{
-    // TODO: Add action methods here
-
-    private static readonly Lazy<byte[]> _swagger = new Lazy<byte[]>(() =>
-    {
-        var settings = new WebApiToSwaggerGeneratorSettings
-        {
-            DefaultUrlTemplate = "api/{controller}/{action}/{id}"
-        };
-
-        var generator = new WebApiToSwaggerGenerator(settings);
-        var service = generator.GenerateForController(typeof(MyWebApiController), excludedMethodName: "Swagger");
-        return Encoding.UTF8.GetBytes(service.ToJson());
-    });
-
-    [HttpGet, Route("swagger/docs/v1")]
-    public ActionResult Swagger()
-    {
-        return new FileContentResult(_swagger.Value, "application/json");
-    }
-}
-```
-
-The Swagger specification can now be accessed via the path `http://myhost/api/MyWebApi/swagger/docs/v1`. 
-
-The following code shows how to implemented a controller which serves the Swagger specification for multiple controllers: 
-
-```csharp
-public class SwaggerController : Controller
-{
-    private static readonly Lazy<byte[]> _swagger = new Lazy<byte[]>(() =>
-    {
-        var controllers = new[] { typeof(FooController), typeof(BarController) };
-        var settings = new WebApiToSwaggerGeneratorSettings
-        {
-            DefaultUrlTemplate = "api/{controller}/{action}/{id}"
-        };
-
-        var generator = new WebApiToSwaggerGenerator(settings);
-        var service = generator.GenerateForControllers(controllers, excludedMethodName: "Swagger");
-        return Encoding.UTF8.GetBytes(service.ToJson());
-    });
-
-    [HttpGet, Route("/api/swagger/docs/v1")]
-    public ActionResult Swagger()
-    {
-        return new FileContentResult(_swagger.Value, "application/json");
-    }
-}
-```
 
 ## Specify the response type of an action
 
@@ -180,7 +122,65 @@ public void MyActionMethod()
 ```
 
 If the attribute is not available, the controller name is added to the list of operation tags.
-    
+
+## Serve the Swagger specification from a Web API action
+
+You can serve the Swagger specification by running the Swagger generator in a Web API action method: 
+
+```cs
+[RoutePrefix("api/MyWebApi")]
+public class MyWebApiController : ApiController
+{
+    // TODO: Add action methods here
+
+    private static readonly Lazy<byte[]> _swagger = new Lazy<byte[]>(() =>
+    {
+        var settings = new WebApiToSwaggerGeneratorSettings
+        {
+            DefaultUrlTemplate = "api/{controller}/{action}/{id}"
+        };
+
+        var generator = new WebApiToSwaggerGenerator(settings);
+        var service = generator.GenerateForController(typeof(MyWebApiController), excludedMethodName: "Swagger");
+        return Encoding.UTF8.GetBytes(service.ToJson());
+    });
+
+    [HttpGet, Route("swagger/docs/v1")]
+    public ActionResult Swagger()
+    {
+        return new FileContentResult(_swagger.Value, "application/json");
+    }
+}
+```
+
+The Swagger specification can now be accessed via the path `http://myhost/api/MyWebApi/swagger/docs/v1`. 
+
+The following code shows how to implemented a controller which serves the Swagger specification for multiple controllers: 
+
+```csharp
+public class SwaggerController : Controller
+{
+    private static readonly Lazy<byte[]> _swagger = new Lazy<byte[]>(() =>
+    {
+        var controllers = new[] { typeof(FooController), typeof(BarController) };
+        var settings = new WebApiToSwaggerGeneratorSettings
+        {
+            DefaultUrlTemplate = "api/{controller}/{action}/{id}"
+        };
+
+        var generator = new WebApiToSwaggerGenerator(settings);
+        var service = generator.GenerateForControllers(controllers, excludedMethodName: "Swagger");
+        return Encoding.UTF8.GetBytes(service.ToJson());
+    });
+
+    [HttpGet, Route("/api/swagger/docs/v1")]
+    public ActionResult Swagger()
+    {
+        return new FileContentResult(_swagger.Value, "application/json");
+    }
+}
+```
+
 ## Full sample Web API controller
 
 Web API Controller: 
