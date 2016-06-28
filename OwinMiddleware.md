@@ -1,7 +1,7 @@
 - **Package:** NSwag.AspNet.Owin (.NET 4.5+)
 - **Package:** NSwag.AspNetCore (.NETStandard 1.6, .NET Core)
 
-Both NuGet packages provide two OWIN extension methods with the same settings: 
+Both NuGet packages provide two OWIN extension methods with the same parameter types: 
 
 - **UseSwagger(assembly, settings):** Registers the Swagger generator on a given route
 - **UseSwaggerUi(assembly, settings):** Registers the Swagger generator and [Swagger UI](http://swagger.io/swagger-ui/) on the given routes
