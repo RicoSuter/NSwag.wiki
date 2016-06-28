@@ -22,6 +22,7 @@ Class: [WebApiToSwaggerGeneratorSettings](https://github.com/NSwag/NSwag/blob/ma
 
 Properties: 
 - **DefaultUrlTemplate** (default: `api/{controller}/{action}/{id}`)
+- More: See [class implementation](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/WebApiToSwaggerGeneratorSettings.cs)
 
 ## Supported ASP.NET Web API attributes
 
