@@ -54,7 +54,8 @@ The default routes:
 It is possible to transform the generated Swagger specification: 
 
 ```
-app.UseSwagger(typeof(Startup).Assembly, new SwaggerOwinSettings
+app.UseSwagger(typeof(Startup).Assembly, 
+    new SwaggerOwinSettings
     {
         PostProcess = service => {
             service.Info.Title = "My RESTful service"; 
