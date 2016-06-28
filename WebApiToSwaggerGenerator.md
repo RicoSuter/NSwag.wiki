@@ -60,7 +60,7 @@ Defines a custom operation ID for a Web API action method.
 
 **SwaggerTagsAttribute(tags)**
 
-Defines the operation tags.  
+Defines the operation tags. See [Specify the operation tags](https://github.com/NSwag/NSwag/wiki/WebApiToSwaggerGenerator#specify-the-operation-tags). 
 
 ## Specify the response type of an action
 
