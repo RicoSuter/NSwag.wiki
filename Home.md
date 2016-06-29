@@ -9,6 +9,7 @@
 ## Topics 
 
 - [Inheritance](https://github.com/NJsonSchema/NJsonSchema/wiki/Inheritance) (NJsonSchema)
+- [Enums](https://github.com/NJsonSchema/NJsonSchema/wiki/Enums) (NJsonSchema)
 
 ## Classes
 
