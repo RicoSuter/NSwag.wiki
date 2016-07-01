@@ -1,26 +1,26 @@
-To use the command line tools, choose one of the following methods: 
+To use the command line tool `nswag.exe`, choose one of the following methods: 
 
-- [Download latest **NSwagStudio MSI installer**](http://rsuter.com/Projects/NSwagStudio/installer.php) (Windows Desktop application): After installing the application, the path to the `nswag.exe` binary is registered and can be used in the Windows command line. 
+- [Download latest **NSwagStudio MSI installer**](http://rsuter.com/Projects/NSwagStudio/installer.php) (Windows Desktop application): After installing the application, the path to the `nswag.exe` binary is registered in the `PATH` variable and can be used in the Windows command line. 
 - [Download the latest command line tools](http://rsuter.com/Projects/NSwagStudio/archive.php): Extract the ZIP archive and use the `nswag.exe` binary in the Windows command line. 
 - [NSwag.MSBuild NuGet package](https://github.com/NSwag/NSwag/wiki/MSBuild)
 
 # The NSwag.exe command line tool
 
-To see all available command line commands and parameters, start the command line application **"NSwag.exe"** without parameters and enter "help" as command. All "input" parameter accept file paths, URLs and JSON data. 
+To see all available commands and parameters, run the command line application "nswag.exe" without parameters and enter "help" as command. All "input" parameters accept file paths, URLs and JSON data. 
 
-## Run .nswag file
+## Run .nswag configuration file
 
-You can run a `.nswag` file by using the run command: 
+You can run a `.nswag` configuration file by using the run command: 
 
     nswag run mySwaggerConfig.nswag
 
-To run all `.nswag` files in the current directory use the `run` command without parameters: 
+To run all `.nswag` configuration files in the current directory use the `run` command without parameters: 
 
     nswag run
 
 ## Swagger Generators
 
-Generate Swagger specification from a Web API controller in a .NET assembly, see [[WebApiToSwaggerGenerator]] for more information:
+To generate a Swagger specification from a Web API controller in a .NET assembly, see [[WebApiToSwaggerGenerator]] for more information:
 
     nswag webapi2swagger /assembly:MyWebApiAssembly.dll 
                          /controller:MyNamespace.MyController 
