@@ -1,4 +1,8 @@
-To use the command line tools, either [download the latest command line tools](http://rsuter.com/Projects/NSwagStudio/archive.php) or use the [NSwag.MSBuild NuGet package](https://github.com/NSwag/NSwag/wiki/MSBuild). 
+To use the command line tools, choose one of the following methods: 
+
+- [Download latest **NSwagStudio MSI installer**](http://rsuter.com/Projects/NSwagStudio/installer.php) (Windows Desktop application): After installing the application, the path to the "nswag.exe" binary is registered and can be used in the Windows command line. 
+- [Download the latest command line tools](http://rsuter.com/Projects/NSwagStudio/archive.php): Extract the ZIP archive and use the "nswag.exe" binary in the Windows command line. 
+- [NSwag.MSBuild NuGet package](https://github.com/NSwag/NSwag/wiki/MSBuild)
 
 To see all available command line commands and parameters, start the command line application **"NSwag.exe"** without parameters and enter "help" as command. All "input" parameter accept file paths, URLs and JSON data. 
 
