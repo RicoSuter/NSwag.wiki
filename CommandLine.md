@@ -12,7 +12,7 @@ To see all available commands and parameters, run the command line application "
 
 You can run a `.nswag` configuration file by using the run command: 
 
-    nswag run mySwaggerConfig.nswag
+    nswag run MySwaggerConfig.nswag
 
 To run all `.nswag` configuration files in the current directory use the `run` command without parameters: 
 
