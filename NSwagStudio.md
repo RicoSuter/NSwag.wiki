@@ -1,5 +1,8 @@
 [Download latest **NSwagStudio MSI installer**](http://rsuter.com/Projects/NSwagStudio/installer.php) (Windows Desktop application)
 
+- Registers the .nswag file extension
+- Registers the path to the nswag.exe command line tool
+
 # Screenshots
 
 [![](https://raw.githubusercontent.com/NSwag/NSwag/master/assets/screenshots/01_WebAPI_Swagger.png)](01_WebAPI_Swagger)
