@@ -11,7 +11,7 @@ The default routes to access the Swagger specification or Swagger UI:
 - Swagger JSON: `http://yourserver/swagger/v1/swagger.json`
 - Swagger UI: `http://yourserver/swagger`
 
-## Usage
+## Register the middleware
 
 Register only the Swagger generator (in this example: OWIN .NET 4.5+): 
 
