@@ -10,7 +10,7 @@
 
 - [Inheritance](https://github.com/NJsonSchema/NJsonSchema/wiki/Inheritance) (NJsonSchema)
 - [Enums](https://github.com/NJsonSchema/NJsonSchema/wiki/Enums) (NJsonSchema)
-- [XML Documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/XML-Documentation)
+- [XML Documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/XML-Documentation) (NJsonSchema)
 
 ## Classes
 
