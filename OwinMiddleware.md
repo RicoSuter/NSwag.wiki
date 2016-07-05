@@ -49,9 +49,9 @@ public class Startup
 }
 ```
 
-## Transform the served Swagger spec
+## Post process the served Swagger specification
 
-It is possible to transform the generated Swagger specification: 
+It is possible to transform the generated Swagger specification before it is served to the client: 
 
 ```
 app.UseSwagger(typeof(Startup).Assembly, 
