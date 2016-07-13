@@ -1,5 +1,5 @@
 - **Package:** NSwag.AspNet.Owin (.NET 4.5+)
-- **Package:** NSwag.AspNetCore (.NETStandard 1.6, .NET Core and .NET 4.5.1)
+- **Package:** NSwag.AspNetCore (.NETStandard 1.6+, .NET Core and .NET 4.5.1+)
 
 Both NuGet packages provide two OWIN extension methods with the same parameter types: 
 
