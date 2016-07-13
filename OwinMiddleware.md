@@ -53,12 +53,33 @@ public class Startup
 
 It is possible to transform the generated Swagger specification before it is served to the client: 
 
-```
+```CSharp
 app.UseSwagger(typeof(Startup).Assembly, 
     new SwaggerOwinSettings
     {
         PostProcess = service => {
             service.Info.Description = "My description"; 
+        }
+    }
+);
+```
+
+## Post process the Swagger operation
+
+You can register a custom `IOperationProcessor` to transform each operation and to dynamically exclude operations from the generated Swagger specification:
+
+```CSharp
+public class MyOperationProcessor : IOperationProcessor
+{
+    ....
+}
+
+app.UseSwagger(typeof(Startup).Assembly, 
+    new SwaggerOwinSettings
+    {
+        OperationProcessors = 
+        {
+            new MyOperationProcessor()
         }
     }
 );
