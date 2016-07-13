@@ -99,7 +99,7 @@ Settings:
 - TypeScriptGeneratorSettings.ExtendedClasses
 - TypeScriptGeneratorSettings.ExtensionCode
 
-You can extend the generated classes with additional code (like partial classes). Check out [the NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) for more information.
+You can extend the generated classes with additional code (like partial classes in C#). Check out [the NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) for more information.
 
 #### Extension code variables
 
