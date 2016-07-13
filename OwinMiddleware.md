@@ -64,7 +64,7 @@ app.UseSwagger(typeof(Startup).Assembly,
 );
 ```
 
-## Post process the Swagger operation
+## Post process the generated Swagger operations
 
 You can register a custom `IOperationProcessor` to transform each operation and to dynamically exclude operations from the generated Swagger specification:
 
