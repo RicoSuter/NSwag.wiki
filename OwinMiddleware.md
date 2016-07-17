@@ -126,7 +126,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
 });
 ```
 
-- OAuth2Client: Defines the settings for the OAuth2 client (i.e. the Swagger UI frontend)
+- [OAuth2Client](https://github.com/NSwag/NSwag/blob/master/src/NSwag.AspNetCore/OAuth2ClientSettings.cs): Defines the settings for the OAuth2 client (i.e. the Swagger UI frontend)
 - [SecurityDefinitionAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/Processors/SecurityDefinitionAppender.cs): Adds a security definition to the Swagger specification
 - [OperationSecurityScopeAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/Processors/OperationSecurityScopeAppender.cs): Scans the AuthorizeAttribute attributes on controllers and action methods and adds the given roles as security scopes to the Swagger specification
 
