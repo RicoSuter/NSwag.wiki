@@ -109,7 +109,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
 		{
 			Type = SwaggerSecuritySchemeType.OAuth2,
 			Description = "Foo",
-			Flow = OAuth2Flow.Implicit,
+			Flow = SwaggerOAuth2Flow.Implicit,
 			AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
 			TokenUrl = "https://localhost:44333/core/connect/token",
 			Scopes =
