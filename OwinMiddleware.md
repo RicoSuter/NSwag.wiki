@@ -84,3 +84,61 @@ app.UseSwagger(typeof(Startup).Assembly,
     }
 );
 ```
+
+# Authorization
+
+## Enable OAuth2 authorization
+
+```
+app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
+{
+	OAuth2Client = new OAuth2Settings
+	{
+		ClientId = "foo",
+		ClientSecret = "bar",
+		AppName = "my_app",
+		Realm = "my_realm",
+		AdditionalQueryStringParameters =
+		{
+			{ "foo", "bar" }
+		}
+	},
+	DocumentProcessors =
+	{
+		new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
+		{
+			Type = SwaggerSecuritySchemeType.OAuth2,
+			Description = "Foo",
+			Flow = "implicit",
+			AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
+			TokenUrl = "https://localhost:44333/core/connect/token",
+			Scopes =
+			{
+				{ "read", "Read access to protected resources" },
+				{ "write", "Write access to protected resources" }
+			}
+		})
+	},
+	OperationProcessors =
+	{
+		new OperationSecurityScopeAppender("oauth2")
+	}
+});
+```
+
+## Enable API Key authorization
+
+```
+app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
+{
+	DocumentProcessors =
+	{
+		new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
+		{
+			Type = SwaggerSecuritySchemeType.ApiKey,
+			Name = "api_key",
+			In = SwaggerSecurityApiKeyLocation.Header
+		})
+	}
+});
+```
