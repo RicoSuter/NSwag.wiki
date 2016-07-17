@@ -126,6 +126,9 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
 });
 ```
 
+- [SecurityDefinitionAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/Processors/SecurityDefinitionAppender.cs): Adds a security definition to the Swagger specification
+- [OperationSecurityScopeAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/Processors/OperationSecurityScopeAppender.cs): Scans the AuthorizeAttribute attributes on controllers and action methods and adds the given roles as security scopes to the Swagger specification
+
 ## Enable API Key authorization
 
 ```
