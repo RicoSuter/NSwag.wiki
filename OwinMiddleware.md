@@ -71,7 +71,7 @@ You can register a custom `IOperationProcessor` to transform each operation and 
 ```CSharp
 public class MyOperationProcessor : IOperationProcessor
 {
-    ....
+    ...
 }
 
 app.UseSwagger(typeof(Startup).Assembly, 
