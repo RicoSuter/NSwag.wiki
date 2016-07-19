@@ -1,11 +1,11 @@
-[Download latest **NSwagStudio MSI installer**](http://rsuter.com/Projects/NSwagStudio/installer.php) (Windows Desktop application)
-
-- Registers the .nswag file extension
-- Registers the path to the nswag.exe command line tool
+**MSI installer:** [Download latest **NSwagStudio MSI installer**](http://rsuter.com/Projects/NSwagStudio/installer.php) (Windows Desktop application)
 
 **Chocolatey package:** [NSwagStudio](https://chocolatey.org/packages/nswagstudio)
 
     choco install nswagstudio
+
+- Registers the .nswag file extension
+- Registers the path to the nswag.exe command line tool
 
 # Screenshots
 
