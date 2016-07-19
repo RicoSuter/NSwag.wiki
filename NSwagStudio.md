@@ -3,7 +3,7 @@
 - Registers the .nswag file extension
 - Registers the path to the nswag.exe command line tool
 
-Chocolatey: 
+**Chocolatey package: [NSwagStudio](https://chocolatey.org/packages/nswagstudio)**
 
     choco install nswagstudio
 
