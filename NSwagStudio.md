@@ -4,8 +4,11 @@
 
     choco install nswagstudio
 
-- Registers the .nswag file extension
-- Registers the path to the nswag.exe command line tool
+Both installers perform the following steps:
+
+- Install NSwagStudio and the NSwag command line tools
+- Register the .nswag file extension
+- Register the path to the nswag.exe command line tool
 
 # Screenshots
 
