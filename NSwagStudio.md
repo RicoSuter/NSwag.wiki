@@ -3,6 +3,10 @@
 - Registers the .nswag file extension
 - Registers the path to the nswag.exe command line tool
 
+Chocolatey: 
+
+    choco install nswagstudio
+
 # Screenshots
 
 [![](https://raw.githubusercontent.com/NSwag/NSwag/master/assets/screenshots/01_WebAPI_Swagger.png)](01_WebAPI_Swagger)
