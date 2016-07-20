@@ -6,9 +6,9 @@
 
 Both installers perform the following steps:
 
-- Install NSwagStudio and the NSwag command line tools
+- Install NSwagStudio and the NSwag command line tool
 - Register the `.nswag` file extension
-- Register the path to the `nswag.exe` command line tools
+- Register the path to the `nswag.exe` command line tool
 
 # Screenshots
 
