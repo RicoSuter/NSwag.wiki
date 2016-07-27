@@ -119,13 +119,15 @@ It is possible to specify a configuration class via the `ConfigurationClass` set
 
 The following code snippet shows the generated client class when `ClientBaseClass` and `ConfigurationClass` is set:
 
-    public partial class MyClient : MyBaseClass
+```cs
+public partial class MyClient : MyBaseClass
+{
+    public MyClient() : this("", null) { }
+  
+    public MyClient(string baseUrl) : this(baseUrl, null) { }
+    
+    public MyClient(string baseUrl, MyConfig configuration) : base(configuration)
     {
-        public MyClient() : this("", null) { }
-    
-        public MyClient(string baseUrl) : this(baseUrl, null) { }
-    
-        public MyClient(string baseUrl, MyConfig configuration) : base(configuration)
-        {
-            BaseUrl = baseUrl; 
-        }
+        BaseUrl = baseUrl; 
+    }
+```
