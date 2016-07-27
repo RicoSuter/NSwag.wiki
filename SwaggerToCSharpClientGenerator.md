@@ -112,3 +112,7 @@ public class MyBaseClass
     }
 }
 ```
+
+#### Provide configuration object
+
+It is possible to specify a configuration class via the `ConfigurationClass` setting. If the configuration class is set, then the generated client class has an additional constructor accepting on object of the given configuration class. This configuration object is then passed to the base constructor of the base class. 
