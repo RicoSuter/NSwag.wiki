@@ -31,6 +31,7 @@ Properties:
 - **ClientBaseClass:** Full name of the base class
 - **UseHttpClientCreationMethod:** Indicates whether to call CreateHttpClientAsync on the base class to create a new HttpClient instance.
 - **ConfigurationClass:** Specifies the name of the configuration class (see below, requires setting the `ClientBaseClass`)
+
 ## Customize the generated client class
 
 ### Extend the generated partial class
