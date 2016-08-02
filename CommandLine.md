@@ -61,6 +61,8 @@ Generate a Swagger specification describing only the given .NET types:
                         /classnames:MyNamespace.Person,MyNamespace.Car 
                         /output:MySwagger.json
 
+[TypesToSwaggerCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag/Commands/TypesToSwaggerCommand.cs)
+
 ## JSON Schema converters
 
 Generate C# classes from a JSON Schema: 
