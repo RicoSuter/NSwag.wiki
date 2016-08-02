@@ -53,6 +53,14 @@ Generate C# client code from a Swagger specifiation, see [[SwaggerToCSharpClient
 
 [SwaggerToCSharpClientCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag/Commands/SwaggerToCSharpClientCommand.cs)
 
+## Generate Swagger from .NET types
+
+Generate a Swagger specification describing only the given .NET types: 
+
+    nswag types2swagger /assembly:MyAssembly.dll
+                        /classnames:Person,Car 
+                        /output:MySwagger.json
+
 ## JSON Schema converters
 
 Generate C# classes from a JSON Schema: 
