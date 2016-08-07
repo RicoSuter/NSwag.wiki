@@ -92,7 +92,7 @@ app.UseSwagger(typeof(Startup).Assembly,
 ```
 app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
 {
-	OAuth2Client = new OAuth2Settings
+	OAuth2Client = new OAuth2ClientSettings
 	{
 		ClientId = "foo",
 		ClientSecret = "bar",
