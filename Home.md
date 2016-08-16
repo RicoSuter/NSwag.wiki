@@ -12,6 +12,7 @@
     - The `NSwag.AspNetCore` NuGet package automatically installs the required NuGet packages for reading XML Documentation. 
 - [Enums](https://github.com/NJsonSchema/NJsonSchema/wiki/Enums) (NJsonSchema)
 - [Inheritance](https://github.com/NJsonSchema/NJsonSchema/wiki/Inheritance) (NJsonSchema)
+- [Type Mappers](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Mappers)
 
 ## Classes
 
