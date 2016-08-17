@@ -146,3 +146,15 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
 	}
 });
 ```
+
+## Ask user for client ID and client secret
+
+To let the user enter the client ID and client secret, use the following code for now: 
+
+```
+new OAuth2ClientSettings
+{
+	ClientId = "\" + prompt('Please enter ClientId: ') + \"",
+	ClientSecret = "\" + prompt('Please enter ClientSecret: ') + \""
+}
+```
