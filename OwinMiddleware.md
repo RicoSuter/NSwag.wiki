@@ -64,6 +64,48 @@ app.UseSwagger(typeof(Startup).Assembly,
 );
 ```
 
+## Use the OWIN middleware in a Global.asax-based ASP.NET web site
+
+Install the NuGet packages: 
+
+- Microsoft.Owin.Host.SystemWeb
+- NSwag.AspNet.Owin
+
+Then open your `Web.config` and add the following app setting: 
+
+<configuration>
+    <appSettings>
+        <add key="owin:AutomaticAppStartup" value="false" />
+    </appSettings>
+	...
+	
+In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true` so that all requests are piped to ASP.NET: 
+	
+	<system.webServer>
+		...
+        <modules runAllManagedModulesForAllRequests="true">
+			...
+
+Now, open the `Global.asax.cs` and add the following call at the beginning of the `Application_Start` method: 
+
+```
+public class WebApiApplication : System.Web.HttpApplication
+{
+	protected void Application_Start()
+	{
+		RouteTable.Routes.MapOwinPath("swagger", app =>
+		{
+			app.UseSwaggerUi(typeof(WebApiApplication).Assembly, new SwaggerUiOwinSettings
+			{
+				OwinBasePath = "/swagger"
+			});
+		});
+	
+		...
+```
+
+Now, start the web project and browse to "http:/localhost:port/swagger" and the Swagger UI should be loaded.
+
 ## Post process the generated Swagger operations
 
 You can register a custom `IOperationProcessor` to transform each operation and to dynamically exclude operations from the generated Swagger specification:
