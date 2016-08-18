@@ -73,18 +73,22 @@ Install the NuGet packages:
 
 Then open your `Web.config` and add the following app setting: 
 
+```
 <configuration>
     <appSettings>
         <add key="owin:AutomaticAppStartup" value="false" />
     </appSettings>
-	...
+    ...
+```
 	
 In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true` so that all requests are piped to ASP.NET: 
 	
+```
 	<system.webServer>
-		...
+        ...
         <modules runAllManagedModulesForAllRequests="true">
-			...
+            ...
+```
 
 Now, open the `Global.asax.cs` and add the following call at the beginning of the `Application_Start` method: 
 
