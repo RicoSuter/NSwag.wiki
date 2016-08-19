@@ -5,6 +5,7 @@
 - [[NSwagStudio]]
 - [[MSBuild]]
 - [[Swagger and Swagger UI OWIN Middleware|OwinMiddleware]]
+- [[Use OWIN Middleware in Global.asax|OwinGlobalAsax]]
 
 ## JSON Schema generator
 
