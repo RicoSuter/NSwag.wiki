@@ -1,3 +1,5 @@
+This page explains how to use the NSwag OWIN middleware in your "Global.asax"-based web project. 
+
 Install the NuGet packages: 
 
 - Microsoft.Owin.Host.SystemWeb
