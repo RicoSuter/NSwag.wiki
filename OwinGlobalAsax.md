@@ -1,9 +1,13 @@
 This page explains how to use the NSwag OWIN middleware in your "Global.asax"-based web project. 
 
+**1. Install NuGet packages**
+
 Install the NuGet packages: 
 
 - Microsoft.Owin.Host.SystemWeb
 - NSwag.AspNet.Owin
+
+**2. Edit web.config**
 
 Then open your `Web.config` and add the following app setting: 
 
@@ -23,6 +27,8 @@ In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true
         <modules runAllManagedModulesForAllRequests="true">
             ...
 ```
+
+**3. Edit Global.asax.cs**
 
 Now, open the `Global.asax.cs` and add the following call at the beginning of the `Application_Start` method: 
 
