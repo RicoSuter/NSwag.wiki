@@ -1,5 +1,7 @@
 This page explains how to use the NSwag OWIN middleware in your "Global.asax"-based web project. 
 
+[Sample project](https://github.com/NSwag/Samples/tree/master/src/SampleWebApiWithSwaggerUi)
+
 **1. Install NuGet packages**
 
 Install the NuGet packages: 
