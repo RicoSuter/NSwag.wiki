@@ -6,7 +6,6 @@
 - [[MSBuild]]
 - [[Swagger and Swagger UI OWIN Middleware|OwinMiddleware]]
 - [[Use OWIN Middleware in Global.asax|OwinGlobalAsax]]
-- [[Operation and Document Processors]]
 
 ## JSON Schema generator
 
@@ -26,6 +25,7 @@ Package: **NSwag.CodeGeneration**
 
 - **Swagger Generators:**
     - [[WebApiToSwaggerGenerator]]: ASP.NET Web API to Swagger
+        - [[Operation and Document Processors]]
 
 - **Code Generators:**
     - [[SwaggerToTypeScriptClientGenerator]]: TypeScript Client
