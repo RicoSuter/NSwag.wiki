@@ -25,7 +25,6 @@ Package: **NSwag.CodeGeneration**
 
 - **Swagger Generators:**
     - [[WebApiToSwaggerGenerator]]: ASP.NET Web API to Swagger
-        - [[Operation and Document Processors]]
 
 - **Code Generators:**
     - [[SwaggerToTypeScriptClientGenerator]]: TypeScript Client
