@@ -43,7 +43,7 @@ public class WebApiApplication : System.Web.HttpApplication
 		{
 			app.UseSwaggerUi(typeof(WebApiApplication).Assembly, new SwaggerUiOwinSettings
 			{
-				OwinBasePath = "/swagger"
+				MiddlewareBasePath = "/swagger"
 			});
 		});
 	
