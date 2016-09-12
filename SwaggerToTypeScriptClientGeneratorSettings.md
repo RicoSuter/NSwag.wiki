@@ -1,7 +1,8 @@
 - **Package:** NSwag.CodeGeneration
 - **Settings for:** [[SwaggerToTypeScriptClientGenerator]]
 - **Class:** [SwaggerToTypeScriptClientGeneratorSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
- inherits [[ClientGeneratorBaseSettings|ClientGeneratorBase]]
+
+Inherits [[ClientGeneratorBaseSettings]]
 
 **Properties:** 
 
