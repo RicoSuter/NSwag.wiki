@@ -2,8 +2,7 @@
 - **Settings for:** [[WebApiToSwaggerGenerator]]
 - **Class:** [WebApiToSwaggerGeneratorSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/WebApiToSwaggerGeneratorSettings.cs) 
 
-
-Inherits [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGeneratorSettings) from the [NJsonSchema package](http://njsonschema.org)
+Inherits [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGeneratorSettings) from the [NJsonSchema package](http://njsonschema.org). 
 
 Properties: 
 - **DefaultUrlTemplate** (default: `api/{controller}/{action}/{id}`)
