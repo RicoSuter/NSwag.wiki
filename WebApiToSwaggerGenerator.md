@@ -16,17 +16,7 @@ The generator internally uses [the JsonSchemaGenerator class (NJsonSchema projec
 
 To generate the Swagger specification for Web API controllers in an external .NET assembly, use the [[WebApiAssemblyToSwaggerGenerator]] class.
 
-## Settings
-
-Class: [WebApiToSwaggerGeneratorSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/WebApiToSwaggerGeneratorSettings.cs) inherits [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGeneratorSettings) from the [NJsonSchema package](http://njsonschema.org)
-
-Properties: 
-- **DefaultUrlTemplate** (default: `api/{controller}/{action}/{id}`)
-- **Title**: The Swagger document title
-- **Description**: The Swagger document description
-- **Version**: The API version (default: `1.0.0`)
-- **OperationProcessors**: Processors to customize the Swagger generation of Web API operation (see [[Operation and Document Processors]])
-- **DocumentProcessors**: Processors to postprocess the generated Swagger specification (see [[Operation and Document Processors]])
+## Settings: [[WebApiToSwaggerGeneratorSettings]]
 
 ## Supported ASP.NET Web API attributes
 
