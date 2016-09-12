@@ -18,28 +18,28 @@ var generator = new SwaggerToTypeScriptGenerator(service, settings);
 var code = generator.GenerateFile();
 ```
 
-### Templates
+## Templates
 
 Setting:
 
 - Template
 
-#### JQueryCallbacks
+### JQueryCallbacks
 
 Generates client classes which use JQuery for HTTP handling and simple callbacks for success and error handling. 
 
-#### JQueryPromises
+### JQueryPromises
 
 Generates client classes which use JQuery for HTTP handling and JavaScript Promises to handle asynchronicity. Most modern browsers only support JavaScript ES5 which does not provide a native Promise implementation. You can choose from two promise types via the `PromiseType` setting: 
 
 - **Promise:** Generates code which requires native Promises; use a polyfill like [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
 - **QPromise:** Generates code which requires the [Q promise library](https://github.com/kriskowal/q)
 
-#### AngularJS
+### AngularJS
 
 Generates an AngularJS service class which uses the AngularJS http service.
 
-#### Angular2 
+### Angular2 
 
 The **Angular2** template generates an Angular 2 service to access your backend. 
 
