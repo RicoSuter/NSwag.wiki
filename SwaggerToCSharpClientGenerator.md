@@ -1,8 +1,6 @@
 - **Package:** NSwag.CodeGeneration
 - **Settings:** [[SwaggerToCSharpClientGeneratorSettings]]
 
-Inherits from [[ClientGeneratorBase]]
-
 The following code generates the C# client code and DTO classes from a given Swagger specification: 
 
 ```cs
