@@ -9,6 +9,6 @@ Inherits [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchem
 - **Title**: The Swagger document title
 - **Description**: The Swagger document description
 - **Version**: The API version (default: `1.0.0`)
-- **OperationProcessors**: Processors to customize the Swagger generation of Web API operation (see [[Operation and Document Processors]])
+- **OperationProcessors**: Processors to customize the Swagger generation of Web API operations (see [[Operation and Document Processors]])
 - **DocumentProcessors**: Processors to postprocess the generated Swagger specification (see [[Operation and Document Processors]])
 
