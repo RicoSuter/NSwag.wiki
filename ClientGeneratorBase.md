@@ -1,5 +1,5 @@
-**Package:** NSwag.CodeGeneration
-**Settings:** [[ClientGeneratorBaseSettings]]
+- **Package:** NSwag.CodeGeneration
+- **Settings:** [[ClientGeneratorBaseSettings]]
 
 Base class of: 
 
