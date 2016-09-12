@@ -1,4 +1,5 @@
-**Package:** NSwag.CodeGeneration
+- **Package:** NSwag.CodeGeneration
+- **Settings:** [[WebApiToSwaggerGeneratorSettings]]
 
 The `WebApiToSwaggerGenerator` class is used to generate a Swagger specification from ASP.NET Web API controllers: 
 
@@ -15,8 +16,6 @@ var swaggerSpecification = service.ToJson();
 The generator internally uses [the JsonSchemaGenerator class (NJsonSchema project)](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas the request and response DTO types.
 
 To generate the Swagger specification for Web API controllers in an external .NET assembly, use the [[WebApiAssemblyToSwaggerGenerator]] class.
-
-**Settings: [[WebApiToSwaggerGeneratorSettings]]**
 
 ## Supported ASP.NET Web API attributes
 
