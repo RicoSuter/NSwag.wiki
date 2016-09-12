@@ -20,9 +20,7 @@ var code = generator.GenerateFile();
 
 ## Templates
 
-Setting:
-
-- Template
+The used template can be set via the `Template` property of the [[SwaggerToTypeScriptClientGeneratorSettings]] class. 
 
 ### JQueryCallbacks
 
