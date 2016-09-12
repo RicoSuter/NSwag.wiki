@@ -1,5 +1,7 @@
 - **Package:** NSwag.CodeGeneration
-- **Base settings for:** [[SwaggerToTypeScriptClientGenerator]] and [[SwaggerToCSharpClientGenerator]]
+- **Base settings for:** 
+    - [[SwaggerToTypeScriptClientGenerator]] 
+    - [[SwaggerToCSharpClientGenerator]]
 - **Class:**: [ClientGeneratorBaseSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/ClientGeneratorBaseSettings.cs)
 
 **Properties**
