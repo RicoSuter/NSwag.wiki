@@ -16,7 +16,7 @@ The generator internally uses [the JsonSchemaGenerator class (NJsonSchema projec
 
 To generate the Swagger specification for Web API controllers in an external .NET assembly, use the [[WebApiAssemblyToSwaggerGenerator]] class.
 
-## Settings: [[WebApiToSwaggerGeneratorSettings]]
+**Settings: [[WebApiToSwaggerGeneratorSettings]]**
 
 ## Supported ASP.NET Web API attributes
 
