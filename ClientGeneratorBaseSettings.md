@@ -9,7 +9,7 @@
 
 - **ClassName**
 - **OperationGenerationMode:** Defines how to generate operation IDs
-    - MultipleClientsFromOperationId (default): Multiple clients from the Swagger operation ID in the form '{controller}_{action}'.
+    - MultipleClientsFromOperationId (default): Multiple clients from the Swagger operation ID in the form `{controller}_{action}`.
     - MultipleClientsFromPathSegments: From path segments (operation name = last segment, client name = second to last segment).
     - SingleClientFromOperationId: From the Swagger operation ID.
 - **GenerateDtoTypes**
