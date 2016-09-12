@@ -1,4 +1,5 @@
 **Package:** NSwag.CodeGeneration
+**Settings:** [[SwaggerToTypeScriptClientGeneratorSettings]]
 
 Inherits from [[ClientGeneratorBase]]
 
@@ -16,22 +17,6 @@ var settings = new SwaggerToTypeScriptGeneratorSettings
 var generator = new SwaggerToTypeScriptGenerator(service, settings);
 var code = generator.GenerateFile();
 ```
-
-## Settings
-
-Class: [SwaggerToTypeScriptClientGeneratorSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
- inherits [[ClientGeneratorBaseSettings|ClientGeneratorBase]]
-
-Properties: 
-
-- **[TypeScriptGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator)**: The TypeScript DTO interface/class generator settings (implemented in NJsonSchema)
-- **ClassName:** The client class name. If multiple classes are generated, the placeholder `{controller}` is replaced with the name of the controller. 
-- **Template:** 
-	- **JQueryCallbacks:** The generated client class uses callbacks and JQuery for HTTP calls
-	- **JQueryPromises:** The generated client class uses the promises (Q or ES polyfilled) and JQuery for HTTP calls
-	- **AngularJS:** The generated client class uses the $http service from AngularJS
-	- **Angular2:** The generated client class uses the http service from Angular 2
-- **ModuleName:** The TypeScript module name or empty for no module declaration
 
 ### Templates
 
