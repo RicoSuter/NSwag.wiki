@@ -14,7 +14,7 @@
 
 **Base settings for:** 
 
-- [[SwaggerToTypeScriptClientGenerator]] 
-- [[SwaggerToCSharpGenerator]]
-    - [[SwaggerToCSharpClientGenerator]]
-    - [[SwaggerToCSharpControllerGenerator]]
+- [[SwaggerToTypeScriptClientGeneratorSettings]] 
+- [[SwaggerToCSharpGeneratorSettings]]
+    - [[SwaggerToCSharpClientGeneratorSettings]]
+    - [[SwaggerToCSharpControllerGeneratorSettings]]
