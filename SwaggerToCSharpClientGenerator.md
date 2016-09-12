@@ -1,4 +1,5 @@
 **Package:** NSwag.CodeGeneration
+**Settings:** [[SwaggerToCSharpClientGeneratorSettings]]
 
 Inherits from [[ClientGeneratorBase]]
 
@@ -16,21 +17,6 @@ var settings = new SwaggerToCSharpGeneratorSettings
 var generator = new SwaggerToCSharpGenerator(service, settings);	
 var code = generator.GenerateFile();
 ```
-
-## Settings 
-
-Class: [SwaggerToCSharpGeneratorSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpGeneratorSettings.cs) inherits [SwaggerToCSharpGeneratorSettings](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpGeneratorSettings.cs) 
- and [[ClientGeneratorBaseSettings|ClientGeneratorBase]]
-
-Properties:
-
-- **[CSharpGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/CSharpGenerator)**: The C# DTO class generator settings (implemented in NJsonSchema)
-    - **Namespace:** The namespace of the client and DTO classes
-- **ClassName:** The client class name
-- **AdditionalNamespaceUsages**
-- **ClientBaseClass:** Full name of the base class
-- **UseHttpClientCreationMethod:** Indicates whether to call CreateHttpClientAsync on the base class to create a new HttpClient instance.
-- **ConfigurationClass:** Specifies the name of the configuration class (see below, requires setting the `ClientBaseClass`)
 
 ## Customize the generated client class
 
