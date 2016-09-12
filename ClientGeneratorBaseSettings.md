@@ -1,0 +1,14 @@
+- **Package:** NSwag.CodeGeneration
+- **Base settings for:** [[SwaggerToTypeScriptClientGenerator]] and [[SwaggerToCSharpClientGenerator]]
+- **Class:**: [ClientGeneratorBaseSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/ClientGeneratorBaseSettings.cs)
+
+**Properties**
+
+- **ClassName**
+- **OperationGenerationMode:** Defines how to generate operation IDs
+    - MultipleClientsFromOperationId (default): Multiple clients from the Swagger operation ID in the form '{controller}_{action}'.
+    - MultipleClientsFromPathSegments: From path segments (operation name = last segment, client name = second to last segment).
+    - SingleClientFromOperationId: From the Swagger operation ID.
+- **GenerateDtoTypes**
+- **GenerateClientInterfaces**
+- **GenerateClientClasses**
