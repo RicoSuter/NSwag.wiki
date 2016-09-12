@@ -5,7 +5,7 @@
 Inherits [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGeneratorSettings) from the [NJsonSchema package](http://njsonschema.org). 
 
 **Properties:** 
-- **DefaultUrlTemplate** (default: `api/{controller}/{action}/{id}`)
+- **DefaultUrlTemplate** (default: `api/{controller}/{id}`)
 - **Title**: The Swagger document title
 - **Description**: The Swagger document description
 - **Version**: The API version (default: `1.0.0`)
