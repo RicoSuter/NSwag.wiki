@@ -1,6 +1,8 @@
 - **Package:** NSwag.CodeGeneration
 - **Class:** [ClientGeneratorBaseSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/ClientGeneratorBaseSettings.cs)
 
+Common settings for all client code generators. 
+
 **Properties**
 
 - **ClassName**
