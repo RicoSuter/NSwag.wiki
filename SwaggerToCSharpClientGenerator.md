@@ -1,5 +1,5 @@
-**Package:** NSwag.CodeGeneration
-**Settings:** [[SwaggerToCSharpClientGeneratorSettings]]
+- **Package:** NSwag.CodeGeneration
+- **Settings:** [[SwaggerToCSharpClientGeneratorSettings]]
 
 Inherits from [[ClientGeneratorBase]]
 
