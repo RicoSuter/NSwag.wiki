@@ -70,7 +70,7 @@ public partial class MyClient : MyBaseClass
 }
 ```
 
-If you need to control how the `HttpClient` is instantiated (or need another HTTP client class), you can also enable the `UseHttpClientCreationMethod` setting. This way the HTTP client class is created by the `CreateHttpClientAsync` method of the base class: 
+If you need to control how the `HttpClient` is instantiated (or need another HTTP client class), you can also enable the `UseHttpClientCreationMethod` setting. This way the HTTP client class is created by the `CreateHttpClientAsync` method of the base class (generated): 
 
 ```cs
 public partial class MyClient : MyBaseClass
@@ -84,10 +84,10 @@ public partial class MyClient : MyBaseClass
 }
 ```
 
-The `MyBaseClass` class would look like this: 
+The `MyBaseClass` (your partial class) class would look like this: 
 
 ```cs
-public class MyBaseClass
+public partial class MyBaseClass
 {
     protected async Task<HttpClient> CreateHttpClientAsync(CancellationToken cancellationToken)
     {
