@@ -22,7 +22,7 @@ var code = generator.GenerateFile();
 
 If you generate a C# client class, then it is marked as partial: 
 
-**Services.cs**:
+**Clients.cs**:
 
 ```cs
 public partial class MyClient
@@ -37,7 +37,7 @@ public partial class MyClient
 
 This way you can extend the class in another file: 
 
-**Services.Extensions.cs**:
+**Clients.Extensions.cs**:
 
 ```cs
 public partial class MyClient
