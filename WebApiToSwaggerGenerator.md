@@ -141,6 +141,7 @@ public class MyWebApiController : ApiController
         return Encoding.UTF8.GetBytes(service.ToJson());
     });
 
+    [SwaggerIgnore]
     [HttpGet, Route("swagger/docs/v1")]
     public ActionResult Swagger()
     {
@@ -169,6 +170,7 @@ public class SwaggerController : Controller
         return Encoding.UTF8.GetBytes(service.ToJson());
     });
 
+    [SwaggerIgnore]
     [HttpGet, Route("/api/swagger/docs/v1")]
     public ActionResult Swagger()
     {
