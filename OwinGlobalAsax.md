@@ -51,3 +51,5 @@ public class WebApiApplication : System.Web.HttpApplication
 ```
 
 Now, start the web project and browse to "http:/localhost:port/swagger" and the Swagger UI should be loaded.
+
+Read more about settings and options: [[OwinMiddleware]]
