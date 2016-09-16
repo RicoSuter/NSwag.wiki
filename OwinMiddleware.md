@@ -209,7 +209,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
 });
 ```
 
-## Ask user for client ID and client secret
+## Hack: Ask user for client ID and client secret
 
 To let the user enter the client ID and client secret, use the following code for now: 
 
