@@ -1,11 +1,11 @@
 ## Ways to use the toolchain
 
 - [[Command Line|CommandLine]]
-- [[T4 templates|T4]]
 - [[NSwagStudio]]
 - [[MSBuild]]
 - [[Swagger and Swagger UI OWIN Middleware|OwinMiddleware]]
 - [[OWIN Middleware in Global.asax|OwinGlobalAsax]]
+- [[T4 templates|T4]]
 
 ## JSON Schema generator
 
