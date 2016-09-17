@@ -93,7 +93,7 @@ app.UseSwagger(typeof(Startup).Assembly,
 
 For Asp.NET Core you need to enable CamelCase JSON property name handling: 
 
-```
+```csharp
 public class Startup
 {
     ...
