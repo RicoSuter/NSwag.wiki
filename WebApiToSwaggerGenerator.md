@@ -119,7 +119,7 @@ If the attribute is not available, the controller name is added to the list of o
 
 ## Serve the Swagger specification from a Web API action
 
-**You should use the [OWIN middlewares](https://github.com/NSwag/NSwag/wiki/OwinMiddleware) to serve a Swagger specification.**
+**You should use the [OWIN middlewares](https://github.com/NSwag/NSwag/wiki/OwinMiddleware) to serve a Swagger specifications via HTTP.**
 
 You can serve the Swagger specification by running the Swagger generator in a Web API action method: 
 
