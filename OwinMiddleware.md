@@ -103,7 +103,7 @@ public class Startup
         app.UseMvc();
         app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiOwinSettings
         {
-            **DefaultPropertyNameHandling = PropertyNameHandling.CamelCase,**
+            DefaultPropertyNameHandling = PropertyNameHandling.CamelCase,
             ...
 ```
 
