@@ -12,6 +12,8 @@ The default routes to access the Swagger specification or Swagger UI:
 - Swagger JSON: `http://yourserver/swagger/v1/swagger.json`
 - Swagger UI: `http://yourserver/swagger`
 
+See also: [[OWIN Middleware in Global.asax|OwinGlobalAsax]]
+
 [Sample project](https://github.com/NSwag/Samples/tree/master/src/SampleWebApiCoreWithSwaggerUi)
 
 ## Register the middleware
