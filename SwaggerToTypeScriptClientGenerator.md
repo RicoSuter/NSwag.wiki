@@ -31,8 +31,9 @@ Generates client classes which use JQuery for HTTP handling and simple callbacks
 
 ### JQueryPromises
 
-- Library: [jQuery](https://jquery.com/)
-- Polyfill: [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
+- Libraries: 
+    - [jQuery](https://jquery.com/)
+    - [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
 - Typings: 
     - [jquery.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/jquery/jquery.d.ts)
     - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/es6-promise.d.ts)
@@ -83,8 +84,12 @@ export class MyComponent {
 
 ### Fetch
 
-- Polyfill: [window.fetch polyfill](https://github.com/github/fetch)
-- Typings: [whatwg-fetch.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/whatwg-fetch/whatwg-fetch.d.ts)
+- Polyfill: 
+    - [window.fetch polyfill](https://github.com/github/fetch)
+    - [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
+- Typings: 
+    - [whatwg-fetch.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/whatwg-fetch/whatwg-fetch.d.ts)
+    - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/es6-promise.d.ts)
 
 Template for the official window.fetch API with promises.
 
