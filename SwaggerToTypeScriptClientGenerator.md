@@ -70,6 +70,10 @@ export class MyComponent {
 }
 ```
 
+### Fetch
+
+Template for the official window.fetch API with promises. Usually needs a polyfill: https://github.com/github/fetch
+
 ## Datetime handling
 
 - When generating DTO classes instead of interfaces, datetime values are automatically converted into a `Date` object. 
