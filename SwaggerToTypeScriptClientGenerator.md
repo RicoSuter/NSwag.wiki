@@ -24,9 +24,18 @@ The used template can be set via the `Template` property of the [[SwaggerToTypeS
 
 ### JQueryCallbacks
 
+- Library: [jQuery](https://jquery.com/)
+- Typings: [jquery.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/jquery/jquery.d.ts)
+
 Generates client classes which use JQuery for HTTP handling and simple callbacks for success and error handling. 
 
 ### JQueryPromises
+
+- Library: [jQuery](https://jquery.com/)
+- Polyfill: [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
+- Typings: 
+    - [jquery.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/jquery/jquery.d.ts)
+    - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/es6-promise.d.ts)
 
 Generates client classes which use JQuery for HTTP handling and JavaScript Promises to handle asynchronicity. Most modern browsers only support JavaScript ES5 which does not provide a native Promise implementation. You can choose from two promise types via the `PromiseType` setting: 
 
@@ -34,6 +43,8 @@ Generates client classes which use JQuery for HTTP handling and JavaScript Promi
 - **QPromise:** Generates code which requires the [Q promise library](https://github.com/kriskowal/q)
 
 ### AngularJS
+
+- Typings: [angular.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/angularjs/angular.d.ts)
 
 Generates an AngularJS service class which uses the AngularJS http service.
 
@@ -72,7 +83,10 @@ export class MyComponent {
 
 ### Fetch
 
-Template for the official window.fetch API with promises. Usually needs a polyfill: https://github.com/github/fetch
+- Polyfill: [window.fetch polyfill](https://github.com/github/fetch)
+- Typings: [whatwg-fetch.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/whatwg-fetch/whatwg-fetch.d.ts)
+
+Template for the official window.fetch API with promises.
 
 ## Datetime handling
 
