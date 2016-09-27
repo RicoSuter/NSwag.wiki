@@ -9,7 +9,7 @@
 
 ## JSON Schema generator
 
-NSwag uses the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project. 
+The NSwag Swagger generator uses the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project. 
 
 - [XML Documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/XML-Documentation) (NJsonSchema)
     - The `NSwag.AspNetCore` NuGet package automatically installs the required NuGet packages for reading XML Documentation. 
