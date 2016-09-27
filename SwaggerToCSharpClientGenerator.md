@@ -16,6 +16,20 @@ var generator = new SwaggerToCSharpGenerator(service, settings);
 var code = generator.GenerateFile();
 ```
 
+## Required dependencies for the client
+
+**Library targeting the full .NET**
+
+- [Newstonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json) (NuGet)
+- System.Runtime.Serialization (GAC)
+- System.ComponentModel.DataAnnotations (GAC)
+
+**Library targeting PCL 259 (Portable Class Library)**
+
+- Microsoft.Net.Http (NuGet)
+- [Newstonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json) (NuGet)
+- Portable.DataAnnotations (NuGet)
+
 ## Customize the generated client class
 
 ### Extend the generated partial class
