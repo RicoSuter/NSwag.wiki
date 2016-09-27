@@ -16,6 +16,8 @@ var generator = new SwaggerToCSharpGenerator(service, settings);
 var code = generator.GenerateFile();
 ```
 
+# Output
+
 ## Required dependencies for the client
 
 **Library targeting the full .NET**
