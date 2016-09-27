@@ -18,7 +18,9 @@ var generator = new SwaggerToTypeScriptGenerator(service, settings);
 var code = generator.GenerateFile();
 ```
 
-## Templates
+# Output
+
+## Available framework/library templates
 
 The used template can be set via the `Template` property of the [[SwaggerToTypeScriptClientGeneratorSettings]] class. 
 
