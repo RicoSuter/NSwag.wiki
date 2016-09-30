@@ -18,7 +18,19 @@ See also: [[OWIN Middleware in Global.asax|OwinGlobalAsax]]
 
 # Integration
 
-## Register the middleware
+## 1. Install required NuGet packages
+
+First, you need to install the required NSwag NuGet packages. 
+
+**OWIN Middleware: Full .NET 4.5+ Framework**: 
+
+- Swag.AspNet.Owin
+
+**ASP.NET Core Middleware: .NETStandard 1.6+, .NET Core and .NET 4.5.1+:** 
+
+- NSwag.AspNetCore
+
+## 2. Register the middleware
 
 Register only the Swagger generator (in this example: OWIN .NET 4.5+): 
 
