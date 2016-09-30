@@ -139,7 +139,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
 - [SecurityDefinitionAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/Processors/SecurityDefinitionAppender.cs): Adds a security definition to the Swagger specification
 - [OperationSecurityScopeAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/Processors/OperationSecurityScopeAppender.cs): Scans the AuthorizeAttribute attributes on controllers and action methods and adds the given roles as security scopes to the Swagger specification
 
-## Enable API Key authorization
+### Enable API Key authorization
 
 ```
 app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
@@ -156,7 +156,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
 });
 ```
 
-## Hack: Ask user for client ID and client secret
+### Hack: Ask user for client ID and client secret
 
 To let the user enter the client ID and client secret, use the following code for now: 
 
@@ -170,7 +170,7 @@ new OAuth2ClientSettings
 
 # Platforms
 
-# Asp.NET Core
+## Integrate into Asp.NET Core
 
 For Asp.NET Core you need to enable CamelCase JSON property name handling: 
 
