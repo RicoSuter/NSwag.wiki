@@ -93,27 +93,10 @@ app.UseSwagger(typeof(Startup).Assembly,
     }
 );
 ```
-# Asp.NET Core
 
-For Asp.NET Core you need to enable CamelCase JSON property name handling: 
+## Enable authorization in generator and Swagger UI
 
-```csharp
-public class Startup
-{
-    ...
-
-    public void Configure(IApplicationBuilder app)
-    {
-        app.UseMvc();
-        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiOwinSettings
-        {
-            DefaultPropertyNameHandling = PropertyNameHandling.CamelCase,
-            ...
-```
-
-# Authorization
-
-## Enable OAuth2 authorization
+### Enable OAuth2 authorization
 
 ```
 app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
@@ -183,4 +166,24 @@ new OAuth2ClientSettings
 	ClientId = "\" + prompt('Please enter ClientId: ') + \"",
 	ClientSecret = "\" + prompt('Please enter ClientSecret: ') + \""
 }
+```
+
+# Platforms
+
+# Asp.NET Core
+
+For Asp.NET Core you need to enable CamelCase JSON property name handling: 
+
+```csharp
+public class Startup
+{
+    ...
+
+    public void Configure(IApplicationBuilder app)
+    {
+        app.UseMvc();
+        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiOwinSettings
+        {
+            DefaultPropertyNameHandling = PropertyNameHandling.CamelCase,
+            ...
 ```
