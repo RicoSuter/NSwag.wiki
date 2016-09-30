@@ -4,7 +4,7 @@
 - [[NSwagStudio]]
 - [[MSBuild]]
 - [[Swagger and Swagger UI OWIN and ASP.NET Core Middlewares|Middlewares]]
-- [[OWIN Middleware in Global.asax|OwinGlobalAsax]]
+- [[How to use the OWIN Middlewares in Global.asax|OwinGlobalAsax]]
 - [[T4 templates|T4]]
 
 ## JSON Schema generator
