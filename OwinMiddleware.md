@@ -16,6 +16,8 @@ See also: [[OWIN Middleware in Global.asax|OwinGlobalAsax]]
 
 [Sample project](https://github.com/NSwag/Samples/tree/master/src/SampleWebApiCoreWithSwaggerUi)
 
+# Integration
+
 ## Register the middleware
 
 Register only the Swagger generator (in this example: OWIN .NET 4.5+): 
@@ -53,6 +55,8 @@ public class Startup
     }
 }
 ```
+
+# Customization
 
 ## Post process the served Swagger specification
 
