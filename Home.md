@@ -2,9 +2,11 @@
 
 - [[Command Line|CommandLine]]
 - [[NSwagStudio]]
+- Middlewares
+    - [[Swagger and Swagger UI OWIN and ASP.NET Core Middlewares|Middlewares]]
+    - [[How to use the OWIN Middlewares in Global.asax|OwinGlobalAsax]]
+    - [[Enable full exception serialization|JsonExceptionFilterAttribute]]
 - [[MSBuild]]
-- [[Swagger and Swagger UI OWIN and ASP.NET Core Middlewares|Middlewares]]
-- [[How to use the OWIN Middlewares in Global.asax|OwinGlobalAsax]]
 - [[T4 templates|T4]]
 
 ## JSON Schema generator
