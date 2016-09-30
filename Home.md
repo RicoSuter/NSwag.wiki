@@ -3,7 +3,7 @@
 - [[Command Line|CommandLine]]
 - [[NSwagStudio]]
 - [[MSBuild]]
-- [[Swagger and Swagger UI OWIN Middleware|OwinMiddleware]]
+- [[Swagger and Swagger UI OWIN and ASP.NET Core Middlewares|Middlewares]]
 - [[OWIN Middleware in Global.asax|OwinGlobalAsax]]
 - [[T4 templates|T4]]
 
