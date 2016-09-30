@@ -2,7 +2,7 @@
 
 - [[Command Line|CommandLine]]
 - [[NSwagStudio]]
-    - Swagger specification via URL or from an .NET assembly (no running web app needed)
+    - Swagger specification via URL or from a .NET assembly (no running web app needed)
 - Middlewares
     - [[Swagger and Swagger UI OWIN and ASP.NET Core Middlewares|Middlewares]]
     - [[How to use the OWIN Middlewares in Global.asax|OwinGlobalAsax]]
