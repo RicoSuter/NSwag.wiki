@@ -2,6 +2,14 @@
 
 Usually, Web API does not fully serialize thrown exceptions (the inheritance hierarchy, stack trace and inner exceptions are missing). This is why this project provides a Web API filter which takes over the serialization process of exceptions. 
 
+## Add filter to a single controller
+
+    [JsonExceptionFilter]
+    public class PersonController : ApiController
+    {
+
+## Register globally
+
 Just register the filter in your Web API project. The following sample shows how to register the filter for all Web API actions. 
 
 **Global.asax and OWIN**
