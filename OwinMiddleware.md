@@ -170,7 +170,7 @@ new OAuth2ClientSettings
 
 # Platforms
 
-## Integrate into Asp.NET Core
+## Integrate with Asp.NET Core
 
 For Asp.NET Core you need to enable CamelCase JSON property name handling: 
 
