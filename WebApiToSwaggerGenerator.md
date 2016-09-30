@@ -40,6 +40,8 @@ The generator also supports data annotations, check out [this page for more info
 
 ## Supported Swagger attributes 
 
+- **Package:** NSwag.Annotations
+
 **ResponseTypeAttribute(httpAction, type)**
 
 Defines the response type of a Web API action method and HTTP action. See [Specify the response type of an action](https://github.com/NSwag/NSwag/wiki/WebApiToSwaggerGenerator#specify-the-response-type-of-an-action). 
