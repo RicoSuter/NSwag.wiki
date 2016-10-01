@@ -96,8 +96,7 @@ Template for the official window.fetch API with promises.
 
 ## Datetime handling
 
-- When generating DTO classes instead of interfaces, datetime values are automatically converted into a `Date` object. 
-- **Angular 2 (usage not recommended):** In the Angular 2 template, you can pass a `JSON.parse` reviver function to the client which can convert datetime strings into a `Date` instance. Sample reviver functions can be found on [this StackOverflow question page](http://stackoverflow.com/questions/1792865/how-to-use-json-parse-reviver-parameter-to-parse-date-string).
+- When generating DTO classes instead of interfaces, datetime values are automatically converted into a `Date` or MomentJS `moment` object. 
 
 ## Extended classes and extension code
 
