@@ -31,3 +31,10 @@ To generate the Swagger specification for a controller in a .NET Core assembly, 
 2. In the NSwagStudio or the command line tools use the following settings: 
     - **AssemblyPath:** `MyApplication\bin\Release\PublishOutput\MyApplication.dll`
     - **Web.config:** `MyApplication\bin\Release\PublishOutput\web.config`
+3. If you want to use the debug build version (so that you don't have to publish every time you want to generate), use the following settings: 
+    - **AssemblyPath:** `MyApplication\bin\Debug\MyApplication.dll`
+    - **ReferencePaths:** `MyApplication\bin\Release\PublishOutput`
+    - **Web.config:** `MyApplication\web.config`
+
+
+ 
