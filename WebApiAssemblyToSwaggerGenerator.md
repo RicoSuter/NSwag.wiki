@@ -23,7 +23,7 @@ The generator uses the [[WebApiToSwaggerGenerator]] generator to produce the Swa
 
 More information: [WebApiAssemblyToSwaggerGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.AssemblyLoader/SwaggerGenerators/WebApi/WebApiAssemblyToSwaggerGeneratorSettings.cs)
 
-## Load Web API controller from a .NET Core assembly (DNX)
+## .NET Core: Load Web API controller from a .NET Core assembly
 
 To generate the Swagger specification for a controller in a .NET Core assembly, follow these steps: 
 
