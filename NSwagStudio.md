@@ -10,6 +10,10 @@ Both installers perform the following steps:
 - Register the `.nswag` file extension
 - Register the path to the `nswag.exe` command line tool
 
+More information:
+
+- [How to use NSwagStudio with .NET Core assemblies](https://github.com/NSwag/NSwag/wiki/WebApiAssemblyToSwaggerGenerator#net-core)
+
 # Screenshots
 
 [![](https://raw.githubusercontent.com/NSwag/NSwag/master/assets/screenshots/01_WebAPI_Swagger.png)](01_WebAPI_Swagger)
