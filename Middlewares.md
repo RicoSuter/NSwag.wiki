@@ -26,7 +26,7 @@ First, you need to install the required NSwag NuGet packages.
 
 **OWIN Middleware: Full .NET 4.5+ Framework**: 
 
-- Swag.AspNet.Owin
+- NSwag.AspNet.Owin
 
 **ASP.NET Core Middleware: .NETStandard 1.6+, .NET Core and .NET 4.5.1+:** 
 
