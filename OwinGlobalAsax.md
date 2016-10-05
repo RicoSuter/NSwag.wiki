@@ -22,14 +22,32 @@ Then open your `Web.config` and add the following app setting:
     </appSettings>
     ...
 ```
-	
+
+Now we need setup the routing of the Swagger requests. There are two ways to do this: 
+
+**2.a) Pipe all request to the .NET pipeline**
+
 In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true` so that all requests are piped to ASP.NET: 
 	
 ```
-	<system.webServer>
-        ...
-        <modules runAllManagedModulesForAllRequests="true">
-            ...
+<system.webServer>
+...
+<modules runAllManagedModulesForAllRequests="true">
+    ...
+```
+
+**2.b) Pipe only the Swagger request to the specific middlewares**
+
+Important: The routes defined in the `web.config` and the `UseSwagger/UseSwaggerUi` methods must be the same: 
+
+```
+<system.webServer>
+     ...
+    <handlers>
+       ...
+      <add name="SwaggerIndex" path="swagger/index.html" verb="*" type="NSwag.AspNet.Owin.SwaggerUiIndexMiddleware" />
+      <add name="SwaggerGenerator" path="swagger/v1/swagger.json" verb="*" type="NSwag.AspNet.Owin.SwaggerMiddleware" />
+      <add name="SwaggerRedirect" path="swagger" verb="*" type="NSwag.AspNet.Owin.RedirectMiddleware" />
 ```
 
 **3. Edit Global.asax.cs**
