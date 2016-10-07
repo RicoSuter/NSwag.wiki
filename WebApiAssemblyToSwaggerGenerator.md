@@ -37,6 +37,6 @@ To generate the Swagger specification for a controller in a .NET Core assembly, 
     - **AssemblyPath:** `MyApplication\bin\Debug\MyApplication.dll`
     - **ReferencePaths:** `MyApplication\bin\Release\PublishOutput`
     - **Web.config:** `MyApplication\web.config`
-
+4. Set `IsAspNetCore` setting in command line or UI to true
 
  
