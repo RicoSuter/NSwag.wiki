@@ -12,7 +12,7 @@ Usually, Web API does not fully serialize thrown exceptions (the inheritance hie
 
 Just register the filter in your Web API project. The following sample shows how to register the filter for all Web API actions. 
 
-**Global.asax and OWIN**
+**OWIN and Global.asax**
 
 Add the custom filter to the HttpConfiguration object in your `Startup.cs`... 
 
