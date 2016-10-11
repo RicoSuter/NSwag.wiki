@@ -44,4 +44,4 @@ To generate the Swagger specification for a controller in a .NET Core assembly, 
     - **Web.config:** `MyApplication\web.config`
 4. Set `IsAspNetCore` setting in command line or UI to true
 
- 
+![](WebApiAssemblyToSwaggerGenerator_ConfigNetCore.png)
