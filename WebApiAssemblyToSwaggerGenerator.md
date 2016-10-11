@@ -33,18 +33,14 @@ More information: [WebApiAssemblyToSwaggerGeneratorSettings.cs](https://github.c
 
 To generate the Swagger specification for a controller in a .NET Core assembly, follow these steps: 
 
-1. Right-click your project and select "Publish..." to publish your project to the file system (publishes all necessary .dll to your file system).
-2. In the NSwagStudio or the command line tools use the following settings: 
-    - **AssemblyPath:** `MyApplication\bin\Release\PublishOutput\MyApplication.dll`
-    - **ReferencePaths:** `C:\Program Files\dotnet\shared\Microsoft.NETCore.App\1.0.0` (use correct .NET Core FW version)
-    - **Web.config:** `MyApplication\bin\Release\PublishOutput\web.config`
-3. If you want to use the debug assembly version (so that you don't have to publish every time you want to generate), use the following settings: 
+1. Right-click your project and select "Publish..." to publish your project to the file system (publishes all necessary .dll to your file system). 
+2. Conigure NSwag (the Web API assembly input settings):  
     - **AssemblyPath:** `MyApplication\bin\Debug\MyApplication.dll`
     - **ReferencePaths:** 
         - `C:\Program Files\dotnet\shared\Microsoft.NETCore.App\1.0.0` (use correct .NET Core FW version)
         - `MyApplication\bin\Release\PublishOutput`
-    - **Web.config:** `MyApplication\web.config`
-4. Set `IsAspNetCore` setting in command line or UI to true
+    - **ConfigurationPath (path to Web.config):** `MyApplication\web.config`
+    - Set `IsAspNetCore` setting to true
 
 **Sample configuration in NSwagStudio for a .NET Core Web API:**
 
