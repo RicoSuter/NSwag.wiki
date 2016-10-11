@@ -29,6 +29,8 @@ More information: [WebApiAssemblyToSwaggerGeneratorSettings.cs](https://github.c
 
 **Generating Swagger specifications for .NET Core via assembly reflection is still experimental. Some assemblies cannot be loaded in a full .NET Framework host. We recommend to [use the NSwag .NET Core middlewares](https://github.com/NSwag/NSwag/wiki/Middlewares).**
 
+**Important:** In order to make this work, you need to run NSwagStudio or NSwag.exe in x64-mode (see NSwagStudio window title or NSwag.exe header)
+
 To generate the Swagger specification for a controller in a .NET Core assembly, follow these steps: 
 
 1. Right-click your project and select "Publish..." to publish your project to the file system (publishes all necessary .dll to your file system).
