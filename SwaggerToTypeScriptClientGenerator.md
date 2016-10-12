@@ -10,7 +10,7 @@ var service = SwaggerService.FromUrl(swaggerSpecUrl);
 
 var settings = new SwaggerToTypeScriptClientGeneratorSettings
 {
-	ClassName = "MyClass";
+	ClassName = "{controller}Client";
 };
 
 var generator = new SwaggerToTypeScriptClientGenerator(service, settings);
