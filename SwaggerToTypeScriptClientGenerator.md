@@ -8,12 +8,12 @@ The following code generates the TypeScript client code and DTO interfaces from 
 ```cs
 var service = SwaggerService.FromUrl(swaggerSpecUrl);
 
-var settings = new SwaggerToTypeScriptGeneratorSettings
+var settings = new SwaggerToTypeScriptClientGeneratorSettings
 {
 	ClassName = "MyClass";
 };
 
-var generator = new SwaggerToTypeScriptGenerator(service, settings);
+var generator = new SwaggerToTypeScriptClientGenerator(service, settings);
 var code = generator.GenerateFile();
 ```
 
