@@ -25,6 +25,10 @@ The NSwag Swagger generator uses the JSON Schema generator from the [NJsonSchema
 - [Inheritance](https://github.com/NJsonSchema/NJsonSchema/wiki/Inheritance) (NJsonSchema): Add custom properties to the generated JSON objects (e.g. "x-documentation-link").
 - [Type Mappers](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Mappers) (NJsonSchema): Type mappers allow you to generate a custom JSON Schema for a given .NET type. 
 
+## Code generators
+
+- [Type Name Generator](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Name-Generators)
+
 ## Classes
 
 Package: **NSwag.Core**
