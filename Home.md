@@ -27,7 +27,7 @@ The NSwag Swagger generator uses the JSON Schema generator from the [NJsonSchema
 
 ## Code generators
 
-- [Type Name Generator](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Name-Generators)
+- [Type Name Generators](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Name-Generators)
 
 ## Classes
 
