@@ -94,6 +94,14 @@ export class MyComponent {
 
 Template for the official window.fetch API with promises.
 
+### Aurelia (based on Fetch)
+
+- Dependencies: 
+    - [aurelia-framework](https://github.com/aurelia/framework)
+    - [aurelia-fetch-client](https://github.com/aurelia/fetch-client)
+
+Template for Aurelia using the `HttpClient` from `aurelia-fetch-client`. By using the `HttpClient` via dependency injection you can add global interceptors and other global configurations. 
+
 ## Datetime handling
 
 - When generating DTO classes instead of interfaces, datetime values are automatically converted into a `Date` or MomentJS `moment` object. 
