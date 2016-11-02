@@ -107,7 +107,7 @@ Settings:
 
 You can extend the generated classes with additional code (like partial classes in C#). Check out [the NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) for more information.
 
-#### Extension code variables
+### Extension code variables
 
 In the `ExtensionCode` you can use the `{clientClasses}` variable which generates a mapping dictionary for all generated client classes. The output will look like: 
 
@@ -184,3 +184,19 @@ class PersonsClient extends generated.PersonsClientBase {
 ```
 
 The type of the `options` and `response` parameters depend on the selected template (i.e. the used framework/library). 
+
+### Add a custom JSON.parse() reviver function
+
+The `Angular2`, `Fetch` and `Aurelia` templates generate a protected `jsonParseReviver` field which is passed to all [JSON.parse()](https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) calls. This reviver field can only be set with an extension class. To do so, add your client class to the `ExtensionClasses` array setting and implement the following `ExtensionCode` (sample for the `Fetch` template): 
+
+```ts
+class GeoClient extends generated.GeoClientBase {
+    constructor(baseUrl?: string, http?: { fetch(url: RequestInfo, init?: RequestInit): Promise<Response> }) {
+        super(baseUrl, http);
+
+        this.jsonParseReviver = (key: string, value: any) => {
+            return value; // TODO: Transform value if necessary
+        };
+    }
+}
+```
