@@ -1,4 +1,4 @@
-To use the command line tool `nswag.exe`, choose one of the following methods: 
+To use the command line tool `nswag.exe`/`nswag.dll`, choose one of the following methods: 
 
 - [Download latest **NSwagStudio MSI installer**](http://rsuter.com/Projects/NSwagStudio/installer.php) or install package `NSwagStudio` via [Chocolatey](https://chocolatey.org/): After installing the application, the path to the `nswag.exe` binary is registered in the `PATH` variable so that the tool can be used in the Windows command line. 
 - [Download the latest command line tools](http://rsuter.com/Projects/NSwagStudio/archive.php): Extract the ZIP archive and use the `nswag.exe` binary in the Windows command line. 
