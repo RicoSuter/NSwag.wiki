@@ -150,8 +150,8 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
 ```
 
 - [OAuth2Client](https://github.com/NSwag/NSwag/blob/master/src/NSwag.AspNetCore/OAuth2ClientSettings.cs): Defines the settings for the OAuth2 client (i.e. the Swagger UI frontend)
-- [DocumentSecurityDefinitionProcessor](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/Processors/DocumentSecurityDefinitionProcessor.cs): Adds a security definition to the Swagger specification
-- [OperationSecurityScopeAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/Processors/OperationSecurityScopeProcessor.cs): Scans the AuthorizeAttribute attributes on controllers and action methods and adds the given roles as security scopes to the Swagger specification
+- [DocumentSecurityDefinitionProcessor](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/Processors/Security/DocumentSecurityDefinitionProcessor.cs): Adds a security definition to the Swagger specification
+- [OperationSecurityScopeAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/Processors/Security/OperationSecurityScopeProcessor.cs): Scans the AuthorizeAttribute attributes on controllers and action methods and adds the given roles as security scopes to the Swagger specification
 
 ### Enable API Key authorization
 
