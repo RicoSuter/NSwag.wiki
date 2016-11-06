@@ -128,7 +128,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
 	},
 	DocumentProcessors =
 	{
-		new DocumentSecurityDefinitionProcessor("oauth2", new SwaggerSecurityScheme
+		new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
 		{
 			Type = SwaggerSecuritySchemeType.OAuth2,
 			Description = "Foo",
