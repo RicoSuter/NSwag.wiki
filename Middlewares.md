@@ -80,8 +80,8 @@ It is possible to transform the generated Swagger specification before it is ser
 app.UseSwagger(typeof(Startup).Assembly, 
     new SwaggerOwinSettings
     {
-        PostProcess = service => {
-            service.Info.Description = "My description"; 
+        PostProcess = document => {
+            document.Info.Description = "My description"; 
         }
     }
 );

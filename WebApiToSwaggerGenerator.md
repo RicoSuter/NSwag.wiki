@@ -9,8 +9,8 @@ var settings = new WebApiToSwaggerGeneratorSettings
 	DefaultUrlTemplate = "api/{controller}/{action}/{id}" 
 };
 var generator = new WebApiToSwaggerGenerator(settings);
-var service = generator.GenerateForController<PersonsController>();
-var swaggerSpecification = service.ToJson();
+var document = generator.GenerateForController<PersonsController>();
+var swaggerSpecification = document.ToJson();
 ```
 
 The generator internally uses [the JsonSchemaGenerator class (NJsonSchema project)](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas the request and response DTO types.
@@ -139,8 +139,8 @@ public class MyWebApiController : ApiController
         };
 
         var generator = new WebApiToSwaggerGenerator(settings);
-        var service = generator.GenerateForController(typeof(MyWebApiController), excludedMethodName: "Swagger");
-        return Encoding.UTF8.GetBytes(service.ToJson());
+        var document = generator.GenerateForController(typeof(MyWebApiController), excludedMethodName: "Swagger");
+        return Encoding.UTF8.GetBytes(document.ToJson());
     });
 
     [SwaggerIgnore]
@@ -168,8 +168,8 @@ public class SwaggerController : Controller
         };
 
         var generator = new WebApiToSwaggerGenerator(settings);
-        var service = generator.GenerateForControllers(controllers, excludedMethodName: "Swagger");
-        return Encoding.UTF8.GetBytes(service.ToJson());
+        var document = generator.GenerateForControllers(controllers, excludedMethodName: "Swagger");
+        return Encoding.UTF8.GetBytes(document.ToJson());
     });
 
     [HttpGet, Route("/api/swagger/docs/v1")]

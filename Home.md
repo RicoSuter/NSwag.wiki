@@ -33,7 +33,7 @@ The NSwag Swagger generator uses the JSON Schema generator from the [NJsonSchema
 
 Package: **NSwag.Core**
 
-- [[SwaggerService]]
+- [[SwaggerDocument]]
 
 Package: **NSwag.CodeGeneration**
 

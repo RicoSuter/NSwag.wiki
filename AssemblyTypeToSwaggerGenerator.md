@@ -9,9 +9,9 @@ var settings = new AssemblyTypeToSwaggerGenerator
 };
 
 var generator = new AssemblyTypeToSwaggerGenerator(settings);
-var service = generator.Generate(new string[] { "FullTypeName" });
+var document = generator.Generate(new string[] { "FullTypeName" });
 
-var swaggerSpecification = service.ToJson();
+var swaggerSpecification = document.ToJson();
 ```
 
 The external assembly is loaded in a seperate AppDomain so that there are no type collisions and the assembly can be correctly unloaded.

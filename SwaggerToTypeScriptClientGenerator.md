@@ -6,14 +6,14 @@ Inherits from [[ClientGeneratorBase]]
 The following code generates the TypeScript client code and DTO interfaces from a given Swagger specification: 
 
 ```cs
-var service = SwaggerService.FromUrl(swaggerSpecUrl);
+var document = SwaggerDocument.FromUrl(swaggerSpecUrl);
 
 var settings = new SwaggerToTypeScriptClientGeneratorSettings
 {
 	ClassName = "{controller}Client";
 };
 
-var generator = new SwaggerToTypeScriptClientGenerator(service, settings);
+var generator = new SwaggerToTypeScriptClientGenerator(document, settings);
 var code = generator.GenerateFile();
 ```
 

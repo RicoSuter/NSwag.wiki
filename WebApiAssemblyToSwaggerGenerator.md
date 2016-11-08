@@ -10,9 +10,9 @@ var settings = new WebApiAssemblyToSwaggerGeneratorSettings
 };
 
 var generator = new WebApiAssemblyToSwaggerGenerator(settings);
-var swaggerService = generator.GenerateForController("MyWebApiControllerName"); 
+var document = generator.GenerateForController("MyWebApiControllerName"); 
 
-var swaggerJson = swaggerService.ToJson();
+var swaggerJson = document.ToJson();
 ```
 
 The external assembly is loaded in a seperate AppDomain so that there are no type collisions and the assembly can be correctly unloaded. 
