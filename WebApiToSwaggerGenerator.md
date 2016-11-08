@@ -42,7 +42,7 @@ The generator also supports data annotations, check out [this page for more info
 
 - **Package:** NSwag.Annotations
 
-**ResponseTypeAttribute(httpAction, type)**
+**SwaggerResponseAttribute(httpAction, type)**
 
 Defines the response type of a Web API action method and HTTP action. See [Specify the response type of an action](https://github.com/NSwag/NSwag/wiki/WebApiToSwaggerGenerator#specify-the-response-type-of-an-action). 
 
@@ -60,10 +60,10 @@ Defines the operation tags. See [Specify the operation tags](https://github.com/
 
 ## Specify the response type of an action
 
-Sometimes, the response type of an action method cannot be determined using reflection. As an example, this is the case when a method returns an `HttpResponseMessage`. To define the response type for the Swagger generator, you can add the `ResponseTypeAttribute` to the action method: 
+Sometimes, the response type of an action method cannot be determined using reflection. As an example, this is the case when a method returns an `HttpResponseMessage`. To define the response type for the Swagger generator, you can add the `SwaggerResponseAttribute` to the action method: 
 
 ```cs
-[ResponseType(typeof(Person))]
+[SwaggerResponse(typeof(Person))]
 public HttpResponseMessage Get(int id)
 {
     ...
@@ -73,20 +73,20 @@ public HttpResponseMessage Get(int id)
 You can use the attribute from the `System.Web.Http.Description` namespace or the `NSwag.Annotations` NuGet package. If you use the latter attribute, you can also define result types per HTTP status code: 
 
 ```cs
-[ResponseType("200", typeof(Person))]
-[ResponseType("500", typeof(PersonNotFoundException))]
+[SwaggerResponse("200", typeof(Person))]
+[SwaggerResponse("500", typeof(PersonNotFoundException))]
 public HttpResponseMessage Get(int id)
 {
     ...
 }
 ```
 
-The `ResponseTypeAttribute` with the HTTP status code parameter can be found in [the `NSwag.Annotations` NuGet package](https://www.nuget.org/packages/NSwag.Annotations/), or can implemented in your own project (it just needs the same class name and properties). The implementation can be copied [here](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/ResponseTypeAttribute.cs) (the namespace can be changed).
+The `SwaggerResponseAttribute` with the HTTP status code parameter can be found in [the `NSwag.Annotations` NuGet package](https://www.nuget.org/packages/NSwag.Annotations/), or can implemented in your own project (it just needs the same class name and properties). The implementation can be copied [here](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/SwaggerResponseAttribute.cs) (the namespace can be changed).
 
-To define an operation without a response (i.e. HTTP 204), use the `ResponseTypeAttribute` attribute and `typeof(void)`: 
+To define an operation without a response (i.e. HTTP 204), use the `SwaggerResponseAttribute` attribute and `typeof(void)`: 
 
 ```cs
-[ResponseType(typeof(void))]
+[SwaggerResponse(typeof(void))]
 public HttpResponseMessage Save(Person person)
 {
     ...
