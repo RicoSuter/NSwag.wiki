@@ -1,4 +1,5 @@
 **Package:** NSwag.AssemblyLoader
+**Settings:** [WebApiAssemblyToSwaggerGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/WebApiAssemblyToSwaggerGeneratorSettings.cs)
 
 The `WebApiAssemblyToSwaggerGenerator` class generates a Swagger specification for a Web API controller which is loaded from an external .NET assembly: 
 	
@@ -18,10 +19,6 @@ var swaggerJson = document.ToJson();
 The external assembly is loaded in a seperate AppDomain so that there are no type collisions and the assembly can be correctly unloaded. 
 
 The generator uses the [[WebApiToSwaggerGenerator]] generator to produce the Swagger specification.
-
-## Settings
-
-More information: [WebApiAssemblyToSwaggerGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.AssemblyLoader/SwaggerGenerators/WebApi/WebApiAssemblyToSwaggerGeneratorSettings.cs)
 
 # .NET Core
 
