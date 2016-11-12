@@ -5,13 +5,11 @@ To use the command line tool `nswag.exe` (.NET 4.6+) / `dotnet-nswag.dll` (.NET 
 - [NSwag.MSBuild NuGet package](https://github.com/NSwag/NSwag/wiki/MSBuild)
 - [NSwag NPM Module](https://www.npmjs.com/package/nswag): Bindings for the .NET 4.6+ and .NET Core command line tools (depending on installed framework/OS platform)
 
-# The NSwag command line tool
-
 To see all available commands and parameters, run the command line application "nswag.exe" without parameters and enter "help" as command. All "input" parameters accept file paths, URLs and JSON data. 
 
 ## Run .nswag configuration file
 
-You can run a `.nswag` configuration file by using the run command: 
+You can run an `.nswag` configuration file by using the run command: 
 
     nswag run MySwaggerConfig.nswag
 
