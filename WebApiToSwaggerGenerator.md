@@ -34,7 +34,7 @@ To generate the Swagger specification for Web API controllers in an external .NE
         - `HttpOptionsAttribute`
 - Action method parameters: 
     - `FromBodyAttribute` on the action method parameter
-    - `ModelBinderAttribute` is currently **NOT** supported
+    - `ModelBinderAttribute`
 
 The generator also supports data annotations, check out [this page for more information](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator).  
 
