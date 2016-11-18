@@ -15,4 +15,4 @@ A .nswag configuration document describes one Swagger generator/reader (input), 
 }
 ```
 
-The available settings of the input and outputs are the same as the [[CommandLine|command line commands]].  
+The available settings of the input and outputs are the same as the [[command line commands|CommandLine]].  
