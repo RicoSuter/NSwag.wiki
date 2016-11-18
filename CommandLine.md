@@ -7,7 +7,7 @@ To use the command line tool `nswag.exe` (.NET 4.6+) / `dotnet-nswag.dll` (.NET 
 
 To see all available commands and parameters, run the command line application "nswag.exe" without parameters and enter "help" as command. All "input" parameters accept file paths, URLs and JSON data. 
 
-## Run .nswag configuration file
+## Execute .nswag configuration file
 
 You can run an `.nswag` configuration file by using the run command: 
 
