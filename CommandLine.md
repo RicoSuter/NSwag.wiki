@@ -9,11 +9,15 @@ To see all available commands and parameters, run the command line application "
 
 ## Execute .nswag configuration file
 
-You can run an `.nswag` configuration file by using the run command: 
+An `.nswag` configuration file contains the instructions to generate/read a Swagger specification and generate code from it. The configuration file can be created with the [[NSwagStudio]] or manually by editing its JSON contents. To create a new `nswag.json` file in the current directory, use the `new` command: 
+
+    nswag new
+
+You can execute an `.nswag` configuration file by using the `run` command: 
 
     nswag run MySwaggerConfig.nswag
 
-To run all `.nswag` configuration files (`*.nsag` and `nswag.json`) in the current directory use the `run` command without parameters: 
+To run all `.nswag` configuration files (`*.nswag` and `nswag.json`) in the current directory use the `run` command without parameters: 
 
     nswag run
 
