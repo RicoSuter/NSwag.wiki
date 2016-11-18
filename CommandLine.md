@@ -7,17 +7,17 @@ To use the command line tool `nswag.exe` (.NET 4.6+) / `dotnet-nswag.dll` (.NET 
 
 To see all available commands and parameters, run the command line application "nswag.exe" without parameters and enter "help" as command. All "input" parameters accept file paths, URLs and JSON data. 
 
-## Execute .nswag configuration file
+## Execute .nswag configuration document
 
-An [[`.nswag` configuration file|NSwag Document]] contains the instructions to generate/read a Swagger specification and generate code from it. The configuration file can be created with the [[NSwagStudio]] or manually by editing its JSON contents. To create a new `nswag.json` file in the current directory, use the `new` command: 
+An [[.nswag configuration document|NSwag Configuration Document]] contains the instructions to generate/read a Swagger specification and generate code from it. The configuration document can be created with the [[NSwagStudio]] or manually by editing its JSON contents. To create a new `nswag.json` document in the current directory, use the `new` command: 
 
     nswag new
 
-You can execute an `.nswag` configuration file by using the `run` command: 
+You can execute an `.nswag` configuration document by using the `run` command: 
 
     nswag run MySwaggerConfig.nswag
 
-To run all `.nswag` configuration files (`*.nswag` and `nswag.json`) in the current directory use the `run` command without parameters: 
+To run all `.nswag` configuration documents (`*.nswag` and `nswag.json`) in the current directory use the `run` command without parameters: 
 
     nswag run
 
