@@ -13,7 +13,7 @@ You can run an `.nswag` configuration file by using the run command:
 
     nswag run MySwaggerConfig.nswag
 
-To run all `.nswag` configuration files in the current directory use the `run` command without parameters: 
+To run all `.nswag` configuration files (`*.nsag` and `nswag.json`) in the current directory use the `run` command without parameters: 
 
     nswag run
 
