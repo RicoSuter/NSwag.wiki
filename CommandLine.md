@@ -9,7 +9,7 @@ To see all available commands and parameters, run the command line application "
 
 ## Execute .nswag configuration file
 
-An `.nswag` configuration file contains the instructions to generate/read a Swagger specification and generate code from it. The configuration file can be created with the [[NSwagStudio]] or manually by editing its JSON contents. To create a new `nswag.json` file in the current directory, use the `new` command: 
+An [[`.nswag` configuration file|NSwag Document]] contains the instructions to generate/read a Swagger specification and generate code from it. The configuration file can be created with the [[NSwagStudio]] or manually by editing its JSON contents. To create a new `nswag.json` file in the current directory, use the `new` command: 
 
     nswag new
 
