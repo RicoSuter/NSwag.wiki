@@ -21,6 +21,8 @@ To run all `.nswag` configuration documents (`*.nswag` and `nswag.json`) in the 
 
     nswag run
 
+Keep in mind that code generators are only executed when the `output` path is set. 
+
 ## Swagger Generators
 
 To generate a Swagger specification from a Web API controller in a .NET assembly, see [[WebApiToSwaggerGenerator]] for more information:
