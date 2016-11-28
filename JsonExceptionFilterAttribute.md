@@ -4,9 +4,11 @@ Usually, Web API does not fully serialize thrown exceptions (the inheritance hie
 
 ## Add filter to a single controller
 
-    [JsonExceptionFilter]
-    public class PersonController : ApiController
-    {
+```csharp
+[JsonExceptionFilter]
+public class PersonController : ApiController
+{
+```
 
 ## Register globally
 
@@ -16,26 +18,32 @@ Just register the filter in your Web API project. The following sample shows how
 
 Add the custom filter to the HttpConfiguration object in your `Startup.cs`... 
 
-    public void Configuration(IAppBuilder app)
-    {
-        var config = new HttpConfiguration();
-        config.Filters.Add(new JsonExceptionFilterAttribute());
+```csharp
+public void Configuration(IAppBuilder app)
+{
+    var config = new HttpConfiguration();
+    config.Filters.Add(new JsonExceptionFilterAttribute());
+```
 
 ... or `Application_Start()` method: 
 
-    protected void Application_Start()
-    {
-        GlobalConfiguration.Configuration.Filters.Add(new JsonExceptionFilterAttribute());
-        ...
+```csharp
+protected void Application_Start()
+{
+    GlobalConfiguration.Configuration.Filters.Add(new JsonExceptionFilterAttribute());
+    ...
+```
 
 **ASP.NET Core**
 
-    public class Startup
+```csharp
+public class Startup
+{
+    public void ConfigureServices(IServiceCollection services)
     {
-        public void ConfigureServices(IServiceCollection services)
+        services.AddMvc(options =>
         {
-            services.AddMvc(options =>
-            {
-                options.Filters.Add(new JsonExceptionFilterAttribute());
-            });
-        }
+            options.Filters.Add(new JsonExceptionFilterAttribute());
+        });
+    }
+```
