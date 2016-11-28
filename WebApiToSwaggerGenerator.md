@@ -109,7 +109,7 @@ If the response type cannot be determined, the type of generated response will b
 
 We recommend to catch exceptions and return them with a custom HTTP status code. Sample Web API action: 
 
-```
+```csharp
 [HttpPost]
 [SwaggerResponse(200, typeof(int))]
 [SwaggerResponse(500, typeof(LocationNotFoundException))]
@@ -133,7 +133,7 @@ public async Task<ActionResult> Create([FromBody]Person person)
 
 In order to correctly serialize the custom exception, just add the `[JsonExceptionConverter](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/Converters/JsonExceptionConverter.cs)` from the **NSwag.Annotations** NuGet package: 
 
-```
+```csharp
 [JsonConverter(typeof(JsonExceptionConverter))]
 public class LocationNotFoundException : Exception
 {
