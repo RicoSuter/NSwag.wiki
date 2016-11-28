@@ -152,7 +152,7 @@ public class LocationNotFoundException : Exception
 
 With the `SwaggerTagsAttribute` you can specify the Swagger tags for a Web API action method: 
 
-```
+```csharp
 [SwaggerTags("foo", "bar")]
 public void MyActionMethod() 
 {
