@@ -15,3 +15,4 @@ Inherits [[ClientGeneratorBaseSettings]]
 	- **Angular2:** The generated client class uses the http service from Angular 2
 	- **Fetch:** Uses the window.fetch API and ES6 promises
 - **ModuleName:** The TypeScript module name or empty for no module declaration
+- **WrapDtoExceptions:** Specifies whether DTO exceptions are wrapped in a SwaggerError instance or thrown directly (default: false). 
