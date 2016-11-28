@@ -105,6 +105,49 @@ If the response type cannot be determined, the type of generated response will b
 }
 ```
 
+## Working with HTTP status codes and exceptions
+
+We recommend to catch exceptions and return them with a custom HTTP status code. Sample Web API action: 
+
+```
+[HttpPost]
+[SwaggerResponse(200, typeof(int))]
+[SwaggerResponse(500, typeof(LocationNotFoundException))]
+public async Task<ActionResult> Create([FromBody]Person person)
+{
+    try
+    {
+        var location = await _geoService.FindLocationAsync(person.Location);
+        person.LocationLatitude = location.Latitude;
+        person.LocationLongitude = location.Longitude;
+    }
+    catch (LocationNotFoundException locationNotFoundException)
+    {
+        return StatusCode(500, locationNotFoundException);
+    }
+
+    await _dataContext.SaveChangesAsync();
+    return Ok(person.Id);
+}
+```
+
+In order to correctly serialize the custom exception, just add the `[JsonExceptionConverter](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/Converters/JsonExceptionConverter.cs)` from the **NSwag.Annotations** NuGet package: 
+
+```
+[JsonConverter(typeof(JsonExceptionConverter))]
+public class LocationNotFoundException : Exception
+{
+    [JsonProperty("location")]
+    public string Location { get;  }
+
+    public LocationNotFoundException(string location, Exception exception)
+        : base("The location could not be found.", exception)
+    {
+        Location = location;
+    }
+}
+```
+
 ## Specify the operation tags
 
 With the `SwaggerTagsAttribute` you can specify the Swagger tags for a Web API action method: 
