@@ -182,7 +182,7 @@ public class MyWebApiController : ApiController
         };
 
         var generator = new WebApiToSwaggerGenerator(settings);
-        var document = generator.GenerateForController(typeof(MyWebApiController), excludedMethodName: "Swagger");
+        var document = generator.GenerateForController(typeof(MyWebApiController));
         return Encoding.UTF8.GetBytes(document.ToJson());
     });
 
@@ -211,11 +211,11 @@ public class SwaggerController : Controller
         };
 
         var generator = new WebApiToSwaggerGenerator(settings);
-        var document = generator.GenerateForControllers(controllers, excludedMethodName: "Swagger");
+        var document = generator.GenerateForControllers(controllers);
         return Encoding.UTF8.GetBytes(document.ToJson());
     });
 
-    [HttpGet, Route("/api/swagger/docs/v1")]
+    [HttpGet, Route("api/swagger/docs/v1")]
     public ActionResult Swagger()
     {
         return new FileContentResult(_swagger.Value, "application/json");
