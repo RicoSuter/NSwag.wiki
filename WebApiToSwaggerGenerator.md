@@ -182,7 +182,7 @@ public class MyWebApiController : ApiController
         };
 
         var generator = new WebApiToSwaggerGenerator(settings);
-        var document = generator.GenerateForController(typeof(MyWebApiController));
+        var document = generator.GenerateForControllerAsync(typeof(MyWebApiController)).GetAwaiter().GetResult();
         return Encoding.UTF8.GetBytes(document.ToJson());
     });
 
@@ -211,7 +211,7 @@ public class SwaggerController : Controller
         };
 
         var generator = new WebApiToSwaggerGenerator(settings);
-        var document = generator.GenerateForControllers(controllers);
+        var document = generator.GenerateForControllersAsync(controllers).GetAwaiter().GetResult();
         return Encoding.UTF8.GetBytes(document.ToJson());
     });
 
