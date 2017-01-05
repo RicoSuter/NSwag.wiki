@@ -189,7 +189,7 @@ public class MyWebApiController : ApiController
     });
 
     [SwaggerIgnore]
-    [HttpGet, Route("api/MyWebApi/swagger/docs/v1")]
+    [HttpGet, Route("swagger/docs/v1")]
     public HttpResponseMessage Swagger()
     {
         var response = new HttpResponseMessage();
