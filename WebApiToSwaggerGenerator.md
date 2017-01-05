@@ -174,7 +174,7 @@ public class MyWebApiController : ApiController
 {
     // TODO: Add action methods here
 
-    private static readonly Lazy<byte[]> _swagger = new Lazy<byte[]>(() =>
+    private static readonly Lazy<string> _swagger = new Lazy<string>(() =>
     {
         var settings = new WebApiToSwaggerGeneratorSettings
         {
@@ -182,15 +182,20 @@ public class MyWebApiController : ApiController
         };
 
         var generator = new WebApiToSwaggerGenerator(settings);
-        var document = generator.GenerateForControllerAsync(typeof(MyWebApiController)).GetAwaiter().GetResult();
-        return Encoding.UTF8.GetBytes(document.ToJson());
+        var document = Task.Run(async () => await generator.GenerateForControllerAsync<MyWebApiController>())
+            .GetAwaiter().GetResult();
+
+        return document.ToJson();
     });
 
     [SwaggerIgnore]
     [HttpGet, Route("swagger/docs/v1")]
-    public ActionResult Swagger()
+    public HttpResponseMessage Swagger()
     {
-        return new FileContentResult(_swagger.Value, "application/json");
+        var response = new HttpResponseMessage();
+        response.StatusCode = HttpStatusCode.OK;
+        response.Content = new StringContent(_swagger.Value, Encoding.UTF8, "application/json");
+        return response;
     }
 }
 ```
@@ -211,12 +216,14 @@ public class SwaggerController : Controller
         };
 
         var generator = new WebApiToSwaggerGenerator(settings);
-        var document = generator.GenerateForControllersAsync(controllers).GetAwaiter().GetResult();
+        var document = Task.Run(async () => await generator.GenerateForControllersAsync(controllers))
+            .GetAwaiter().GetResult();
+
         return document.ToJson();
     });
 
     [SwaggerIgnore]
-    [HttpGet, Route("swaggerdoc")]
+    [HttpGet, Route("swagger/docs/v1")]
     public HttpResponseMessage Swagger()
     {
         var response = new HttpResponseMessage();
