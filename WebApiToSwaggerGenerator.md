@@ -215,6 +215,7 @@ public class SwaggerController : Controller
         return Encoding.UTF8.GetBytes(document.ToJson());
     });
 
+    [SwaggerIgnore]
     [HttpGet, Route("api/swagger/docs/v1")]
     public ActionResult Swagger()
     {
