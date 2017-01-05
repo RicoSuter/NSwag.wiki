@@ -6,10 +6,10 @@ The `WebApiToSwaggerGenerator` class is used to generate a Swagger specification
 ```cs
 var settings = new WebApiToSwaggerGeneratorSettings 
 { 
-	DefaultUrlTemplate = "api/{controller}/{action}/{id}" 
+    DefaultUrlTemplate = "api/{controller}/{action}/{id}" 
 };
 var generator = new WebApiToSwaggerGenerator(settings);
-var document = generator.GenerateForController<PersonsController>();
+var document = await generator.GenerateForControllerAsync<PersonsController>();
 var swaggerSpecification = document.ToJson();
 ```
 
