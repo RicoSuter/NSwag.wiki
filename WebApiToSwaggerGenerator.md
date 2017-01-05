@@ -202,7 +202,7 @@ The following code shows how to implemented a controller which serves the Swagge
 ```csharp
 public class SwaggerController : Controller
 {
-    private static readonly Lazy<byte[]> _swagger = new Lazy<byte[]>(() =>
+    private static readonly Lazy<string> _swagger = new Lazy<string>(() =>
     {
         var controllers = new[] { typeof(FooController), typeof(BarController) };
         var settings = new WebApiToSwaggerGeneratorSettings
@@ -212,14 +212,17 @@ public class SwaggerController : Controller
 
         var generator = new WebApiToSwaggerGenerator(settings);
         var document = generator.GenerateForControllersAsync(controllers).GetAwaiter().GetResult();
-        return Encoding.UTF8.GetBytes(document.ToJson());
+        return document.ToJson();
     });
 
     [SwaggerIgnore]
-    [HttpGet, Route("api/swagger/docs/v1")]
-    public ActionResult Swagger()
+    [HttpGet, Route("swaggerdoc")]
+    public HttpResponseMessage Swagger()
     {
-        return new FileContentResult(_swagger.Value, "application/json");
+        var response = new HttpResponseMessage();
+        response.StatusCode = HttpStatusCode.OK;
+        response.Content = new StringContent(_swagger.Value, Encoding.UTF8, "application/json");
+        return response;
     }
 }
 ```
