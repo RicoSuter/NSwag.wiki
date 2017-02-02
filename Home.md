@@ -15,14 +15,18 @@
 - [Integrate the NSwag toolchain into your ASP.NET Web API project](https://blog.rsuter.com/nswag-tutorial-integrate-the-nswag-toolchain-into-your-asp-net-web-api-project/)
 - [Generate an Angular 2 TypeScript client from an existing ASP.NET Web API web assembly](https://blog.rsuter.com/nswag-tutorial-generate-an-angular-2-typescript-client-from-an-existing-asp-net-web-api-web-assembly/)
 
-## Swagger Core
+## Specification
 
 - [[SwaggerDocument]]: The .NET class describing a Swagger specification
 
 ## Swagger Generation
 
+**Available Swagger generators:**
+
 - [[WebApiToSwaggerGenerator]]: Generate a Swagger specification from Web API controller classes
 - [[WebApiAssemblyToSwaggerGenerator]]: Generate a Swagger specification from a Web API assembly
+
+**Customizations and extension points:**
 
 The Swagger generators use the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project: 
 
@@ -34,6 +38,8 @@ The Swagger generators use the JSON Schema generator from the [NJsonSchema](http
 - [Type Mappers](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Mappers) (NJsonSchema): Type mappers allow you to generate a custom JSON Schema for a given .NET type. 
 
 ## Code Generation
+
+**Available code generators:**
 
 - [[SwaggerToTypeScriptClientGenerator]]: Generate TypeScript clients
 - [[SwaggerToCSharpClientGenerator]]: Generate CSharp clients
