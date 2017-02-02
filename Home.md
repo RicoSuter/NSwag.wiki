@@ -15,39 +15,30 @@
 - [Integrate the NSwag toolchain into your ASP.NET Web API project](https://blog.rsuter.com/nswag-tutorial-integrate-the-nswag-toolchain-into-your-asp-net-web-api-project/)
 - [Generate an Angular 2 TypeScript client from an existing ASP.NET Web API web assembly](https://blog.rsuter.com/nswag-tutorial-generate-an-angular-2-typescript-client-from-an-existing-asp-net-web-api-web-assembly/)
 
-## JSON Schema generator
+## Swagger Core
 
-The NSwag Swagger generator uses the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project. 
+- [[SwaggerDocument]]: The .NET class describing a Swagger specification
+
+## Swagger Generation
+
+- [[WebApiToSwaggerGenerator]]: Generate a Swagger specification from Web API controller classes
+- [[WebApiAssemblyToSwaggerGenerator]]: Generate a Swagger specification from a Web API assembly
+
+The Swagger generators use the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project: 
 
 - [JsonSchemaGenerator](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) (NJsonSchema): Generates schemas from .NET classes
 - [XML Documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/XML-Documentation) (NJsonSchema)
     - The `NSwag.AspNetCore` NuGet package automatically installs the required NuGet packages for reading XML Documentation. 
 - [Enums](https://github.com/NJsonSchema/NJsonSchema/wiki/Enums) (NJsonSchema)
-- [Inheritance](https://github.com/NJsonSchema/NJsonSchema/wiki/Inheritance) (NJsonSchema): Add custom properties to the generated JSON objects (e.g. "x-documentation-link").
+- [Inheritance](https://github.com/NJsonSchema/NJsonSchema/wiki/Inheritance) (NJsonSchema): How to describe and generate inheritance of DTO classes.
 - [Type Mappers](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Mappers) (NJsonSchema): Type mappers allow you to generate a custom JSON Schema for a given .NET type. 
 
-## Code generators
+## Code Generation
+
+- [[SwaggerToTypeScriptClientGenerator]]: Generate TypeScript clients
+- [[SwaggerToCSharpClientGenerator]]: Generate CSharp clients
+- [[SwaggerToCSharpControllerGenerator]]: Generate CSharp Web API controllers (contract first/schema first development)
+
+**Extension points:**
 
 - [Type Name Generators](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Name-Generators)
-
-## Classes
-
-Package: **NSwag.Core**
-
-- [[SwaggerDocument]]
-
-Package: **NSwag.CodeGeneration**
-
-- **Swagger Generators:**
-    - [[WebApiToSwaggerGenerator]]: ASP.NET Web API to Swagger
-
-- **Code Generators:**
-    - [[SwaggerToTypeScriptClientGenerator]]: TypeScript Client
-    - [[SwaggerToCSharpClientGenerator]]: CSharp Client
-    - [[SwaggerToCSharpControllerGenerator]]: CSharp WebAPI Controllers (contract first/schema first development)
-
-Package: **NSwag.AssemblyLoader**
-
-- **Swagger Generators:**
-    - [[WebApiAssemblyToSwaggerGenerator]]: ASP.NET Web API to Swagger
-    - [[AssemblyTypeToSwaggerGenerator]]: Types from .NET assemblies
