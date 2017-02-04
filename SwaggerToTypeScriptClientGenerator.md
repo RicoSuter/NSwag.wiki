@@ -1,4 +1,4 @@
-- **Package:** NSwag.CodeGeneration
+- **Package:** NSwag.CodeGeneration.TypeScript
 - **Settings:** [[SwaggerToTypeScriptClientGeneratorSettings]]
 
 Inherits from [[ClientGeneratorBase]]
