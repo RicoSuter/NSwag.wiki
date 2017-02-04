@@ -1,4 +1,4 @@
-- **Package:** NSwag.CodeGeneration
+- **Package:** NSwag.SwaggerGeneration.WebApi
 - **Settings for:** [[WebApiToSwaggerGenerator]]
 - **Class:** [WebApiToSwaggerGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/WebApiToSwaggerGeneratorSettings.cs) 
 
