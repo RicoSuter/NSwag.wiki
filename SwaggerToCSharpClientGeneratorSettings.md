@@ -1,4 +1,4 @@
-- **Package:** NSwag.CodeGeneration.CSarp
+- **Package:** NSwag.CodeGeneration.CSharp
 - **Class:** [SwaggerToCSharpClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpClientGeneratorSettings.cs) 
 
 Inherits [[SwaggerToCSharpGeneratorSettings]]
