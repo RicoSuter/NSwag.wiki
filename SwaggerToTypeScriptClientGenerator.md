@@ -26,7 +26,7 @@ The used template can be set via the `Template` property of the [[SwaggerToTypeS
 ### JQueryCallbacks
 
 - Library: [jQuery](https://jquery.com/)
-- Typings: [jquery.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/jquery/jquery.d.ts)
+- Typings: [jquery.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/jquery/index.d.ts)
 
 Generates client classes which use JQuery for HTTP handling and simple callbacks for success and error handling. 
 
