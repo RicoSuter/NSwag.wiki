@@ -36,8 +36,8 @@ Generates client classes which use JQuery for HTTP handling and simple callbacks
     - [jQuery](https://jquery.com/)
     - [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
 - Typings: 
-    - [jquery.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/jquery/jquery.d.ts)
-    - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/es6-promise.d.ts)
+    - [jquery.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/jquery/index.d.ts)
+    - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/index.d.ts)
 
 Generates client classes which use JQuery for HTTP handling and JavaScript Promises to handle asynchronicity. Most modern browsers only support JavaScript ES5 which does not provide a native Promise implementation. You can choose from two promise types via the `PromiseType` setting: 
 
@@ -46,7 +46,7 @@ Generates client classes which use JQuery for HTTP handling and JavaScript Promi
 
 ### AngularJS
 
-- Typings: [angular.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/angularjs/angular.d.ts)
+- Typings: [angular.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/angularjs/index.d.ts)
 
 Generates an AngularJS service class which uses the AngularJS http service.
 
@@ -89,8 +89,8 @@ export class MyComponent {
     - [window.fetch polyfill](https://github.com/github/fetch)
     - [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
 - Typings: 
-    - [whatwg-fetch.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/whatwg-fetch/whatwg-fetch.d.ts)
-    - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/es6-promise.d.ts)
+    - [whatwg-fetch.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/whatwg-fetch/index.d.ts)
+    - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/index.d.ts)
 
 Template for the official window.fetch API with promises.
 
