@@ -46,7 +46,7 @@ Generates client classes which use JQuery for HTTP handling and JavaScript Promi
 
 ### AngularJS
 
-- Typings: [angular.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/angularjs/index.d.ts)
+- Typings: [angular.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/angular/index.d.ts)
 
 Generates an AngularJS service class which uses the AngularJS http service.
 
