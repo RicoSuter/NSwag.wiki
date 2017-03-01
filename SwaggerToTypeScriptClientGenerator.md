@@ -116,7 +116,7 @@ Related Settings:
 - TypeScriptGeneratorSettings.ExtendedClasses (requires extension code): The names of the extended classes
 - BaseClass (requires extension code): The base class of all generated client classes
 
-You can extend the generated classes with additional code (like partial classes in C#). Check out [the NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) for more information.
+Check out [the NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) for more information.
 
 ### Extension code variables
 
@@ -153,14 +153,17 @@ class PersonsClient extends generated.PersonsClientBase {
 
 #### Transform the options or the result
 
-You can customize the HTTP options or process each HTTP response. Use the settings "UseTransformOptionsMethod" or "UseTransformResultMethod" to enable the features. The then required "transformOptions" or "transformResult" methods can be defined per client class ("ExtendedClasses" setting) or with a base class ("BaseClass" setting). The externally defined "transformOptions(options)" method must return a promise which resolves to the transformed options (except for the JQuery templates, they require sync methods). The method parameters depend on the selected template (i.e. the used framework/library). 
+You can customize the HTTP options or process each HTTP response. Use the settings "UseTransformOptionsMethod" or "UseTransformResultMethod" to enable the features. The then required "transformOptions" or "transformResult" methods can be implemented per client class ("ExtendedClasses" setting) or as a base class for all clients ("BaseClass" setting). The externally implemented "transformOptions(options)" method must return a promise which resolves to the transformed options (except for the JQuery templates, they require sync methods). The method parameters depend on the selected generator template (i.e. the used framework/library). 
 
 A sample for Angular 2 (the "BaseClass" setting is set to "ClientBase"): 
 
 ```JavaScript
 // Sample template: Angular2
 
-class ClientBase {
+import * as generated from "./serviceClients";
+import { RequestOptionsArgs } from '@angular/http'; // ignore
+
+export class ClientBase {
     transformOptions(options: RequestOptionsArgs) {
         // TODO: Change options if required
 
