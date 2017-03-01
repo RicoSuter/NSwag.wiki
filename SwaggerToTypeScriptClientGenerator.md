@@ -108,10 +108,13 @@ Template for Aurelia using the `HttpClient` from `aurelia-fetch-client`. By usin
 
 ## Extended classes and extension code
 
+It is possible to extend the generated classes with own code. With this mechanism, you can add specific security code, caching or additional headers, new methods or properties. This works for client classes as well as the DTO classes. The external code is specified with the "ExtensionCode" setting. It accepts source code or a path to a .ts file (recommended). 
+
 Settings:
 
-- TypeScriptGeneratorSettings.ExtendedClasses
-- TypeScriptGeneratorSettings.ExtensionCode
+- TypeScriptGeneratorSettings.ExtensionCode: The external code
+- TypeScriptGeneratorSettings.ExtendedClasses (requires extension code): The customized class names
+- BaseClass (requires extension code): The base class of all generated client classes
 
 You can extend the generated classes with additional code (like partial classes in C#). Check out [the NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) for more information.
 
@@ -134,51 +137,37 @@ for (var clientClass in clientClasses) {
 
 #### Extend client classes
 
-It is possible to extend your client classes. With this mechanism, you can add specific security code, caching or additional headers. If you add a client class name to the `ExtendedClasses` setting, the generator adds the methods `transformOptions` and `transformResult` to the generated client class which can then be overridden with own implementations. As an example, look at the following generated client class with extension enabled: 
+If you add a client class name to the `ExtendedClasses` setting then the suffix "Base" is added to the class name declaration. The actual usages of the class are generated without suffix. This way you have to define the actual class yourself. The external code can be defined in the "ExtensionCode" setting (the import of the generated classes must look as follows): 
 
 ```JavaScript
 // Sample template: Angular2
 
-class PersonsClientBase {
-    ...
+import * as generated from "./apiClients";
 
-    protected transformOptions(options: ) {
-        return options;
+class PersonsClient extends generated.PersonsClientBase {
+    public myNewMethod() {
+
     }
-
-    protected transformResult(url: string, response: Response, processor: (response: Response) => any) {
-        return processor(response); 
-    }
-
-    getPersons(...) {
-        ...
-    
-        return this.http.request(url, this.transformOptions({
-            ...
-        })).map((response) => {
-            return this.transformResult(url, (response) => this.processGetPersons(response));
-        });
-    }
-
-    private processGetPersons(...) {
-        ...
-    }
-
-    ...
 }
 ```
 
-In the extension class `PersonsClient`, you can now transform the options and change the processing of the HTTP results if required. The following code is defined in the `ExtensionCode` setting: 
+#### Transform the options or the result
+
+You can customize the HTTP options or process each result. Use the settings "UseTransformOptionsMethod" or "UseTransformResultMethod" method to enable the feature. The external class code can be defined per client class "(ExtendedClasses" setting) or with a base class ("BaseClass" setting). The externally defined "transformOptions(options)" method must return a promise which resolves to the transformed options (except for the JQuery templates, they require sync methods). The method parameters depend on the selected template (i.e. the used framework/library). 
+
+A sample for Angular 2 (the "BaseClass" setting is set to "ClientBase"): 
 
 ```JavaScript
 // Sample template: Angular2
 
-class PersonsClient extends generated.PersonsClientBase {
-    protected transformOptions(options: RequestOptionsArgs) {
+class ClientBase {
+    transformOptions(options: RequestOptionsArgs) {
         // TODO: Change options if required
 
+        console.log("HTTP call, options: " + JSON.stringify(options));
+
         options.headers.append("myheader", "myvalue"); 
-        return options;
+        return Promise.resolve(options);
     }
 
     protected transformResult(url: string, response: Response, processor: (response: Response) => any) {
@@ -190,8 +179,6 @@ class PersonsClient extends generated.PersonsClientBase {
     }
 }
 ```
-
-The type of the `options` and `response` parameters depend on the selected template (i.e. the used framework/library). 
 
 ### Add a custom JSON.parse() reviver function
 
