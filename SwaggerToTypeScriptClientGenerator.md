@@ -110,10 +110,10 @@ Template for Aurelia using the `HttpClient` from `aurelia-fetch-client`. By usin
 
 It is possible to extend the generated classes with own code. With this mechanism, you can add specific security code, caching or additional headers, new methods or properties. This works for client classes as well as the DTO classes. The external code is specified with the "ExtensionCode" setting. It accepts source code or a path to a .ts file (recommended). 
 
-Settings:
+Related Settings:
 
 - TypeScriptGeneratorSettings.ExtensionCode: The external code
-- TypeScriptGeneratorSettings.ExtendedClasses (requires extension code): The customized class names
+- TypeScriptGeneratorSettings.ExtendedClasses (requires extension code): The names of the extended classes
 - BaseClass (requires extension code): The base class of all generated client classes
 
 You can extend the generated classes with additional code (like partial classes in C#). Check out [the NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator#extended-classes-and-extension-code) for more information.
@@ -124,7 +124,7 @@ In the `ExtensionCode` you can use the `{clientClasses}` variable which generate
 
     {"PersonController": PersonController, "CompanyController": CompanyController}
 
-When using the AngularJS template you can use this variable to register all generated client classes as Angular services. To do so, add the following code to your `ExtensionCode`: 
+When using the AngularJS template you can use this variable to register all generated client classes as AngularJS services. To do so, add the following code to your `ExtensionCode`: 
 
 ```JavaScript
 var clientClasses = {clientClasses};
@@ -153,7 +153,7 @@ class PersonsClient extends generated.PersonsClientBase {
 
 #### Transform the options or the result
 
-You can customize the HTTP options or process each result. Use the settings "UseTransformOptionsMethod" or "UseTransformResultMethod" method to enable the feature. The external class code can be defined per client class "(ExtendedClasses" setting) or with a base class ("BaseClass" setting). The externally defined "transformOptions(options)" method must return a promise which resolves to the transformed options (except for the JQuery templates, they require sync methods). The method parameters depend on the selected template (i.e. the used framework/library). 
+You can customize the HTTP options or process each HTTP response. Use the settings "UseTransformOptionsMethod" or "UseTransformResultMethod" to enable the features. The then required "transformOptions" or "transformResult" methods can be defined per client class ("ExtendedClasses" setting) or with a base class ("BaseClass" setting). The externally defined "transformOptions(options)" method must return a promise which resolves to the transformed options (except for the JQuery templates, they require sync methods). The method parameters depend on the selected template (i.e. the used framework/library). 
 
 A sample for Angular 2 (the "BaseClass" setting is set to "ClientBase"): 
 
