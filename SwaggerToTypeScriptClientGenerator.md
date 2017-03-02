@@ -169,7 +169,7 @@ import * as generated from "./serviceClients";
 import { RequestOptionsArgs } from '@angular/http'; // ignore
 
 export class ClientBase {
-    transformOptions(options: RequestOptionsArgs) {
+    protected transformOptions(options: RequestOptionsArgs) {
         // TODO: Change options if required
 
         console.log("HTTP call, options: " + JSON.stringify(options));
