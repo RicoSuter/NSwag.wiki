@@ -39,7 +39,7 @@ Generates client classes which use JQuery for HTTP handling and simple callbacks
     - [jquery.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/jquery/index.d.ts)
     - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/index.d.ts)
 - Polyfill: 
-    - [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
+    - [ES6 Promise polyfill](https://github.com/stefanpenner/es6-promise) ([CDN](https://cdnjs.com/libraries/es6-promise))
 
 Generates client classes which use JQuery for HTTP handling and JavaScript Promises to handle asynchronicity. Most modern browsers only support JavaScript ES5 which does not provide a native Promise implementation. You can choose from two promise types via the `PromiseType` setting: 
 
@@ -88,8 +88,8 @@ export class MyComponent {
 ### Fetch
 
 - Polyfills: 
-    - [window.fetch polyfill](https://github.com/github/fetch)
-    - [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
+    - [window.fetch polyfill](https://github.com/github/fetch) ([CDN](https://cdnjs.com/libraries/fetch))
+    - [ES6 Promise polyfill](https://github.com/stefanpenner/es6-promise) ([CDN](https://cdnjs.com/libraries/es6-promise))
 - Typings: 
     - [whatwg-fetch.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/whatwg-fetch/index.d.ts)
     - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/index.d.ts)
@@ -102,7 +102,8 @@ Template for the official window.fetch API with promises.
     - [aurelia-framework](https://github.com/aurelia/framework)
     - [aurelia-fetch-client](https://github.com/aurelia/fetch-client)
 - Polyfill: 
-    - [window.fetch polyfill](https://github.com/github/fetch)
+    - [window.fetch polyfill](https://github.com/github/fetch) ([CDN](https://cdnjs.com/libraries/fetch))
+    - [ES6 Promise polyfill](https://github.com/stefanpenner/es6-promise) ([CDN](https://cdnjs.com/libraries/es6-promise))
 
 Template for Aurelia using the `HttpClient` from `aurelia-fetch-client`. By using the `HttpClient` via dependency injection you can add global interceptors and other global configurations. 
 
