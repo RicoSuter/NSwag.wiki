@@ -34,12 +34,11 @@ Generates client classes which use JQuery for HTTP handling and simple callbacks
 
 - Libraries: 
     - [jQuery](https://jquery.com/)
-    - [ES6 Promise polyfill](https://github.com/lahmatiy/es6-promise-polyfill)
+- Polyfill: 
+    - [ES6 Promise polyfill](https://github.com/es-shims/es6-shim/) ([CDN](https://cdnjs.com/libraries/es6-shim))
 - Typings: 
     - [jquery.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/jquery/index.d.ts)
     - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/index.d.ts)
-- Polyfill: 
-    - [ES6 Promise polyfill](https://github.com/stefanpenner/es6-promise) ([CDN](https://cdnjs.com/libraries/es6-promise))
 
 Generates client classes which use JQuery for HTTP handling and JavaScript Promises to handle asynchronicity. Most modern browsers only support JavaScript ES5 which does not provide a native Promise implementation. You can choose from two promise types via the `PromiseType` setting: 
 
@@ -89,7 +88,7 @@ export class MyComponent {
 
 - Polyfills: 
     - [window.fetch polyfill](https://github.com/github/fetch) ([CDN](https://cdnjs.com/libraries/fetch))
-    - [ES6 Promise polyfill](https://github.com/stefanpenner/es6-promise) ([CDN](https://cdnjs.com/libraries/es6-promise))
+    - [ES6 Promise polyfill](https://github.com/es-shims/es6-shim/) ([CDN](https://cdnjs.com/libraries/es6-shim))
 - Typings: 
     - [whatwg-fetch.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/whatwg-fetch/index.d.ts)
     - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/index.d.ts)
@@ -103,7 +102,7 @@ Template for the official window.fetch API with promises.
     - [aurelia-fetch-client](https://github.com/aurelia/fetch-client)
 - Polyfill: 
     - [window.fetch polyfill](https://github.com/github/fetch) ([CDN](https://cdnjs.com/libraries/fetch))
-    - [ES6 Promise polyfill](https://github.com/stefanpenner/es6-promise) ([CDN](https://cdnjs.com/libraries/es6-promise))
+    - [ES6 Promise polyfill](https://github.com/es-shims/es6-shim/) ([CDN](https://cdnjs.com/libraries/es6-shim))
 
 Template for Aurelia using the `HttpClient` from `aurelia-fetch-client`. By using the `HttpClient` via dependency injection you can add global interceptors and other global configurations. 
 
