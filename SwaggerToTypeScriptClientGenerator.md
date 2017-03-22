@@ -141,14 +141,14 @@ for (var clientClass in clientClasses) {
 
 #### Extend client classes
 
-If you add a client class name to the `ExtendedClasses` setting then the suffix "Base" is added to the class name declaration. The actual usages of the class are generated without suffix. This way you have to define the actual class yourself. The external code can be defined in the "ExtensionCode" setting (the import of the generated classes must look as follows): 
+You can extend generated classes by adding class names to the `ExtendedClasses` setting. The bodies of the extended classes are then copied into the generated classes. The external code can be defined in the "ExtensionCode" setting (the import of the generated classes must look as follows): 
 
 ```JavaScript
 // Sample template: Angular2
 
 import * as generated from "./apiClients";
 
-class PersonsClient extends generated.PersonsClientBase {
+class PersonsClient extends generated.PersonsClient {
     public myNewMethod() {
 
     }
