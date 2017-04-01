@@ -92,7 +92,7 @@ import { Response, RequestOptionsArgs } from '@angular/http'; // ignore
 
 export class MyBaseClass {
     protected transformOptions(options: RequestOptionsArgs) {
-        return options;
+        return Promise.resolve(options);
     }
 
     protected transformResult(url: string, response: Response, processor: (response: Response) => any): Observable<any> {
