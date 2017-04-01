@@ -1,6 +1,6 @@
 ## Ways to use the toolchain
 
-- [[Command Line|CommandLine]]
+- [[Command Line|CommandLine]] (via NPM or MSI Installer)
 - [[NSwagStudio]]
     - Swagger specification via URL or from a .NET assembly (no running web app needed)
 - ASP.NET HTTP Middlewares
