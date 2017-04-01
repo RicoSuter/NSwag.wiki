@@ -84,6 +84,23 @@ export class MyComponent {
 }
 ```
 
+Extension code which is needed when `UseTransformOptionsMethod` or `UseTransformResultMethod` is enabled: 
+
+```
+import { Observable } from 'rxjs/Observable'; // ignore
+import { Response, RequestOptionsArgs } from '@angular/http'; // ignore
+
+export class MyBaseClass {
+    protected transformOptions(options: RequestOptionsArgs) {
+        return options;
+    }
+
+    protected transformResult(url: string, response: Response, processor: (response: Response) => any): Observable<any> {
+        return processor(response);
+    }
+}
+```
+
 ### Fetch
 
 - Polyfills: 
