@@ -233,3 +233,9 @@ public class SwaggerController : Controller
     }
 }
 ```
+
+## ASP.NET Core MVC
+
+Known issues: 
+
+- Bug: Action methods which return a string are not encoded as JSON (https://github.com/aspnet/Mvc/issues/4945). Either remove `StringOutputFormatter` or ensure that the response is a JSON. 
