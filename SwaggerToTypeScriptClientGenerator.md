@@ -121,7 +121,7 @@ Template for the official window.fetch API with promises.
     - [window.fetch polyfill](https://github.com/github/fetch) ([CDN](https://cdnjs.com/libraries/fetch))
     - [ES6 Promise polyfill](https://github.com/es-shims/es6-shim/) ([CDN](https://cdnjs.com/libraries/es6-shim))
 
-Template for Aurelia using the `HttpClient` from `aurelia-fetch-client`. By using the `HttpClient` via dependency injection you can add global interceptors and other global configurations. 
+Template for Aurelia using the `HttpClient` from `aurelia-fetch-client`. By using the HttpClient via dependency injection you can add global interceptors and other global configurations. When using a global response interceptor, beware that the generated TypeScript code calls the [text()](https://developer.mozilla.org/en-US/docs/Web/API/Body/text) method to read the response. Because the response of a fetch call can only be read once, you cannot call `arrayBuffer()`, `blob()`, `json()`, `text()` or `formData()` on the response object yourself or the generated TypeScript code will throw an exception. If you need to read the response in your interceptor, you should clone the response first and perform the `text()` function or equivalent on the cloned Response (like this: `response.clone().text()`). 
 
 ## Datetime handling
 
