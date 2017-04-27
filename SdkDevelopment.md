@@ -1,3 +1,5 @@
+# Required tools and SDKs
+
 To develop the NSwag toolchain, you need the following tools and SDKs: 
 
 - Visual Studio 2017
@@ -9,5 +11,7 @@ To develop the NSwag toolchain, you need the following tools and SDKs:
     - [Wix Toolset Visual Studio 2017 Extension](https://marketplace.visualstudio.com/items?itemName=RobMensching.WixToolsetVisualStudio2017Extension)
 - (optional) NodeJS (required to build the NSwag.Npm package)
     - [NodeJS Download](https://nodejs.org/en/download)
+
+# Execute NSwag from Visual Studio
 
 Now, you should clone the Git repository and open the `NSwag.sln` solution in Visual Studio. Set `Frontends/NSwagStudio` as startup project and hit F5 to start the application.
