@@ -14,7 +14,7 @@ To develop the NSwag toolchain, you need the following tools and SDKs:
 
 # Execute from Visual Studio
 
-Now, you should clone the Git repository and open the `NSwag.sln` solution in Visual Studio. Set `Frontends/NSwagStudio` as startup project and hit F5 to start the application.
+Now, you should clone the Git repository and open the `src/NSwag.sln` solution in Visual Studio. Set `Frontends/NSwagStudio` as startup project and hit F5 to start the application.
 
 # Reference NJsonSchema with project references
 
