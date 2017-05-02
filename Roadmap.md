@@ -1,4 +1,4 @@
-This roadmap may change at any time. 
+This roadmap may change. 
 
 ## NSwag v11 and NJsonSchema v9
 
