@@ -26,7 +26,7 @@ var code = generator.GenerateFile();
 - System.Runtime.Serialization (GAC)
 - System.ComponentModel.DataAnnotations (GAC)
 
-**Library targeting .NET Standard**
+**Library targeting .NET Standard 1.1+**
 
 - [Newstonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json) (NuGet)
 - [System.Net.Http](https://www.nuget.org/packages/System.Net.Http) (NuGet)
