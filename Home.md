@@ -1,4 +1,4 @@
-[[Roadmap]] | [[SDK Development|SDK Development]]
+[[Roadmap]] | [[SDK Development|SDK Development]] | [[Contribute]]
 
 ## Ways to use the toolchain
 
