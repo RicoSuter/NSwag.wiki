@@ -26,10 +26,16 @@ var code = generator.GenerateFile();
 - System.Runtime.Serialization (GAC)
 - System.ComponentModel.DataAnnotations (GAC)
 
+**Library targeting .NET Standard**
+
+- [Newstonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json) (NuGet)
+- System.Net.Http (NuGet)
+- System.ComponentModel.Annotations (NuGet)
+
 **Library targeting PCL 259 (Portable Class Library)**
 
-- Microsoft.Net.Http (NuGet)
 - [Newstonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json) (NuGet)
+- Microsoft.Net.Http (NuGet)
 - Portable.DataAnnotations (NuGet)
 
 ## Customize the generated client class
