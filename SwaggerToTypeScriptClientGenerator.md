@@ -86,7 +86,7 @@ export class MyComponent {
 
 Extension code which is needed when `UseTransformOptionsMethod` or `UseTransformResultMethod` is enabled: 
 
-```
+```javascript
 import { Observable } from 'rxjs/Observable'; // ignore
 import { Response, RequestOptionsArgs } from '@angular/http'; // ignore
 
@@ -143,7 +143,9 @@ Check out [the NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSc
 
 In the `ExtensionCode` you can use the `{clientClasses}` variable which generates a mapping dictionary for all generated client classes. The output will look like: 
 
-    {"PersonController": PersonController, "CompanyController": CompanyController}
+```javascript
+{"PersonController": PersonController, "CompanyController": CompanyController}
+```
 
 When using the AngularJS template you can use this variable to register all generated client classes as AngularJS services. To do so, add the following code to your `ExtensionCode`: 
 
