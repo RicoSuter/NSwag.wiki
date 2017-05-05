@@ -29,14 +29,14 @@ var code = generator.GenerateFile();
 **Library targeting .NET Standard**
 
 - [Newstonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json) (NuGet)
-- System.Net.Http (NuGet)
-- System.ComponentModel.Annotations (NuGet)
+- [System.Net.Http](https://www.nuget.org/packages/System.Net.Http) (NuGet)
+- [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations) (NuGet)
 
 **Library targeting PCL 259 (Portable Class Library)**
 
 - [Newstonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json) (NuGet)
-- Microsoft.Net.Http (NuGet)
-- Portable.DataAnnotations (NuGet)
+- [Microsoft.Net.Http](https://www.nuget.org/packages/Microsoft.Net.Http) (NuGet)
+- [Portable.DataAnnotations](https://www.nuget.org/packages/Portable.DataAnnotations) (NuGet)
 
 ## Customize the generated client class
 
