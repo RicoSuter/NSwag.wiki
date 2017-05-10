@@ -42,14 +42,14 @@ The `assembly` parameter accepts multiple assemblies separated with a comma, e.g
 
 ## Client Generators
 
-Generate TypeScript client code from a Swagger specifiation, see [[SwaggerToTypeScriptClientGenerator]] for more information:
+Generate TypeScript client code from a Swagger specification, see [[SwaggerToTypeScriptClientGenerator]] for more information:
 
     nswag swagger2tsclient /input:MyWebService.json 
                            /output:MyModule.ts
 
 [SwaggerToTypeScriptClientCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/SwaggerToTypeScriptClientCommand.cs)
 
-Generate C# client code from a Swagger specifiation, see [[SwaggerToCSharpClientGenerator]]:
+Generate C# client code from a Swagger specification, see [[SwaggerToCSharpClientGenerator]]:
 
     nswag swagger2csclient /input:MyWebService.json 
                            /classname:MyServiceClient 
