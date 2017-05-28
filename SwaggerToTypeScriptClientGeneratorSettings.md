@@ -12,7 +12,7 @@ Inherits [[ClientGeneratorBaseSettings]]
 	- **JQueryCallbacks:** The generated client class uses callbacks and JQuery for HTTP calls
 	- **JQueryPromises:** The generated client class uses the promises (Q or ES polyfilled) and JQuery for HTTP calls
 	- **AngularJS:** The generated client class uses the $http service from AngularJS
-	- **Angular2:** The generated client class uses the http service from Angular 2
+	- **Angular:** The generated client class uses the http service from Angular 2
 	- **Fetch:** Uses the window.fetch API and ES6 promises
 - **ModuleName:** The TypeScript module name or empty for no module declaration
 - **WrapDtoExceptions:** Specifies whether DTO exceptions are wrapped in a SwaggerError instance or thrown directly (default: false). 
