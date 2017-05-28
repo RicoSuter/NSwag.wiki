@@ -51,9 +51,9 @@ Generates client classes which use JQuery for HTTP handling and JavaScript Promi
 
 Generates an AngularJS service class which uses the AngularJS http service.
 
-### Angular2 
+### Angular
 
-The **Angular2** template generates an Angular 2 service to access your backend. 
+The **Angular** template generates an Angular 2 service to access your backend. 
 
 **Sample**
 
