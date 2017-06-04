@@ -60,27 +60,43 @@ The **Angular** template generates an Angular 2 service to access your backend.
 * Client class name: DataClient
 * TypeScript file name: serviceClients.ts
  
-Usage in an Angular 2 component via dependency injection: 
+First create an NgModule with the generated services:
 
 ```javascript
-import {HTTP_PROVIDERS} from '@angular/http';
-import {DataClient} from 'serviceClients';
+import { NgModule } from '@angular/core';
+import { HttpModule } from '@angular/http';
+import { SampleDataService } from './services';
+
+@NgModule({
+    imports: [
+        HttpModule
+    ],
+    providers: [
+        SampleDataService
+    ]
+})
+export class ServicesModule {
+}
+```
+
+Usage in an Angular component via dependency injection: 
+
+```javascript
+import { Component } from '@angular/core';
+import { SampleDataService, WeatherForecast } from '../../services';
 
 @Component({
-	providers: [HTTP_PROVIDERS, DataClient]
+    selector: 'fetchdata',
+    templateUrl: './fetchdata.component.html'
 })
-export class MyComponent {
-	constructor(public client: DataClient) {
-		...
-	}
+export class FetchDataComponent {
+    public forecasts: WeatherForecast[];
 
-	getData() {
-		this.client.getData().subscribe(data => {
-			// process data
-		}, error => {
-			// process error
-		});
-	}
+    constructor(sampleDataService: SampleDataService) {
+        sampleDataService.weatherForecasts().subscribe(result => {
+            this.forecasts = result;
+        });
+    }
 }
 ```
 
