@@ -18,7 +18,7 @@ The default routes to access the Swagger specification or Swagger UI:
 
 When you are using the Web API to Swagger generator in an MVC web application, you may have to change the URL template to the one defined in the `Startup.cs`: 
 
-    app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiOwinSettings
+    app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiSettings
     {
         DefaultUrlTemplate = "{controller}/{action}/{id?}"
     });
@@ -52,7 +52,7 @@ public class Startup
     {
         var config = new HttpConfiguration();
 
-        app.UseSwagger(typeof(Startup).Assembly, new SwaggerOwinSettings());
+        app.UseSwagger(typeof(Startup).Assembly, new SwaggerSettings());
         app.UseWebApi(config);
 
         config.MapHttpAttributeRoutes();
@@ -70,13 +70,19 @@ public class Startup
     {
         var config = new HttpConfiguration();
 
-        app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings());
+        app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings());
         app.UseWebApi(config);
 
         config.MapHttpAttributeRoutes();
         config.EnsureInitialized();
     }
 }
+```
+
+In .NET Core, the assembly can only be accessed via a call to `.GetTypeInfo()`: 
+
+```CSharp
+typeof(Startup).GetTypeInfo().Assembly
 ```
 
 # Customization
@@ -87,7 +93,7 @@ It is possible to transform the generated Swagger specification before it is ser
 
 ```CSharp
 app.UseSwagger(typeof(Startup).Assembly, 
-    new SwaggerOwinSettings
+    new SwaggerSettings
     {
         PostProcess = document => {
             document.Info.Description = "My description"; 
@@ -107,7 +113,7 @@ public class MyOperationProcessor : IOperationProcessor
 }
 
 app.UseSwagger(typeof(Startup).Assembly, 
-    new SwaggerOwinSettings
+    new SwaggerSettings
     {
         OperationProcessors = 
         {
@@ -122,7 +128,7 @@ app.UseSwagger(typeof(Startup).Assembly,
 ### Enable OAuth2 authorization
 
 ```
-app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
+app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
 {
 	OAuth2Client = new OAuth2ClientSettings
 	{
@@ -165,7 +171,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
 ### Enable API Key authorization
 
 ```
-app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiOwinSettings
+app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
 {
 	DocumentProcessors =
 	{
@@ -205,7 +211,7 @@ public class Startup
     public void Configure(IApplicationBuilder app)
     {
         app.UseMvc();
-        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiOwinSettings()
+        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiSettings()
         {
             DefaultPropertyNameHandling = PropertyNameHandling.CamelCase,
             ...
