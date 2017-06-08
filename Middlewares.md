@@ -45,7 +45,7 @@ First, you need to install the required NSwag NuGet packages.
 
 Register only the Swagger generator (in this example: OWIN .NET 4.5+): 
 
-```
+```CSharp
 public class Startup
 {
     public void Configuration(IAppBuilder app)
@@ -63,7 +63,7 @@ public class Startup
 
 Register the Swagger generator and Swagger UI: 
 
-```
+```CSharp
 public class Startup
 {
     public void Configuration(IAppBuilder app)
