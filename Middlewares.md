@@ -205,7 +205,7 @@ public class Startup
     public void Configure(IApplicationBuilder app)
     {
         app.UseMvc();
-        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiOwinSettings
+        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiOwinSettings()
         {
             DefaultPropertyNameHandling = PropertyNameHandling.CamelCase,
             ...
