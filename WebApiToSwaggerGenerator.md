@@ -105,9 +105,7 @@ If the response type cannot be determined, the type of generated response will b
 }
 ```
 
-## Binary and file responses
-
-If the response type can not be determined, then the operation response is `file` and the generated client will return binary data. To force a file response, specify the response type with the `SwaggerResponseAttribute`: 
+To force a file response, specify the response type with the `SwaggerResponseAttribute`: 
 
 ```csharp
 [SwaggerResponse(typeof(IActionResult))]
