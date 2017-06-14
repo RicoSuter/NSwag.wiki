@@ -105,6 +105,19 @@ If the response type cannot be determined, the type of generated response will b
 }
 ```
 
+## Binary and file responses
+
+If the response type can not be determined, then the operation response is `file` and the generated client will return binary data. To force a file response, specify the response type with the `SwaggerResponseAttribute`: 
+
+```csharp
+[SwaggerResponse(typeof(IActionResult))]
+public HttpResponseMessage DownloadFile(string name)
+{
+    ....
+}
+
+```
+
 ## Working with HTTP status codes and exceptions
 
 We recommend to catch exceptions and return them with a custom HTTP status code. Sample Web API action: 
