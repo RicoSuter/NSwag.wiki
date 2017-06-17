@@ -46,6 +46,10 @@ The generator also supports data annotations, check out [this page for more info
 
 Defines the response type of a Web API action method and HTTP action. See [Specify the response type of an action](https://github.com/NSwag/NSwag/wiki/WebApiToSwaggerGenerator#specify-the-response-type-of-an-action). 
 
+**SwaggerDefaultResponseAttribute()**
+
+Adds the default response (HTTP 200/204) based on the return type of the operation method. This can be used in conjunction with the `SwaggerResponseAttribute` or another response defining attribute (`ProducesResponseTypeAttribute`, etc.). This is needed because if one of these attributes is available, you have to define all responses and the default response is not automatically added.
+
 **SwaggerIgnoreAttribute()**
 
 Excludes a Web API method from the Swagger specification. 
