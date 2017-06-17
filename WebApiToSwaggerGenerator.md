@@ -48,7 +48,7 @@ Defines the response type of a Web API action method and HTTP action. See [Speci
 
 **SwaggerDefaultResponseAttribute()**
 
-Adds the default response (HTTP 200/204) based on the return type of the operation method. This can be used in conjunction with the `SwaggerResponseAttribute` or another response defining attribute (`ProducesResponseTypeAttribute`, etc.). This is needed because if one of these attributes is available, you have to define all responses and the default response is not automatically added.
+Adds the default response (HTTP 200/204) based on the return type of the operation method. This can be used in conjunction with the `SwaggerResponseAttribute` or another response defining attribute (`ProducesResponseTypeAttribute`, etc.). This is needed because if one of these attributes is available, you have to define all responses and the default response is not automatically added. If an HTTP 200/204 response is already defined then the attribute is ignored (useful if the attribute is defined on the controller or the base class). 
 
 **SwaggerIgnoreAttribute()**
 
