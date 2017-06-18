@@ -20,7 +20,7 @@
 
 ## Specification
 
-- [[SwaggerDocument]]: The .NET class describing a Swagger specification
+- [[SwaggerDocument]] class: The .NET class describing a Swagger specification
 
 ## Swagger Generation
 
