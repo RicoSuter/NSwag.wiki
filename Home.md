@@ -3,7 +3,8 @@
 ## Ways to use the toolchain
 
 - [[Command Line|CommandLine]] (via NPM or MSI Installer)
-- [[NSwagStudio]]
+- [[NSwagStudio]] (Windows GUI)
+    - Edit [[.nswag configuration files|NSwag Configuration Document]] which can be executed via command line 
     - Swagger specification via URL or from a .NET assembly (no running web app needed)
 - ASP.NET HTTP Middlewares
     - [[Swagger and Swagger UI OWIN and ASP.NET Core Middlewares|Middlewares]]
