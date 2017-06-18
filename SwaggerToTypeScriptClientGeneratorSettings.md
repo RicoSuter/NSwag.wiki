@@ -17,3 +17,6 @@ Inherits [[ClientGeneratorBaseSettings]]
 	- **Aurelia:** Uses the fetch client of aurelia
 - **ModuleName:** The TypeScript module name or empty for no module declaration
 - **WrapDtoExceptions:** Specifies whether DTO exceptions are wrapped in a SwaggerError instance or thrown directly (default: false). 
+
+For more properties: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration.TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
+
