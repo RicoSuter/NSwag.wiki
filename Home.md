@@ -8,7 +8,7 @@
 - ASP.NET HTTP Middlewares
     - [[Swagger and Swagger UI OWIN and ASP.NET Core Middlewares|Middlewares]]
     - [[How to use the OWIN Middlewares in Global.asax|OwinGlobalAsax]]
-    - [[Enable full exception serialization|JsonExceptionFilterAttribute]]
+    - [[Enable full exception serialization (JsonExceptionFilterAttribute)|JsonExceptionFilterAttribute]]
 - [[MSBuild]]
 - [[T4 templates|T4]]
 
