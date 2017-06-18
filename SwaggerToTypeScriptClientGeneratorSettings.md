@@ -4,8 +4,6 @@
 
 Inherits [[ClientGeneratorBaseSettings]]
 
-[More information...](https://github.com/NSwag/NSwag/wiki/SwaggerToTypeScriptClientGenerator)
-
 **Properties:** 
 
 - **[TypeScriptGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator)**: The TypeScript DTO interface/class generator settings (implemented in NJsonSchema)
