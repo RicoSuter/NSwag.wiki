@@ -14,5 +14,6 @@ Inherits [[ClientGeneratorBaseSettings]]
 	- **AngularJS:** The generated client class uses the $http service from AngularJS
 	- **Angular:** The generated client class uses the http service from Angular 2
 	- **Fetch:** Uses the window.fetch API and ES6 promises
+	- **Aurelia:** Uses the fetch client of aurelia
 - **ModuleName:** The TypeScript module name or empty for no module declaration
 - **WrapDtoExceptions:** Specifies whether DTO exceptions are wrapped in a SwaggerError instance or thrown directly (default: false). 
