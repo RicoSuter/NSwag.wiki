@@ -52,3 +52,4 @@ The Swagger generators use the JSON Schema generator from the [NJsonSchema](http
 **Extension points:**
 
 - [Type Name Generators](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Name-Generators)
+- [[Property Name Generators]]
