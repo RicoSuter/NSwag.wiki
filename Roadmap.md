@@ -1,12 +1,5 @@
 This roadmap may change. 
 
-## NSwag v11 and NJsonSchema v9
-
-- Migrate tooling to .NET Standard: Currently we are using PCL 259 which is the same as .NET Standard 1.0 for the user. 
-    - https://github.com/rsuter/NJsonSchema/tree/netstandard
-- NJsonSchema: Use ContractResolver instead of only reflection
-    - https://github.com/RSuter/NJsonSchema/issues/321
-
 ## NSwag v12 and NJsonSchema v10
 
 - Use [DotLiquid](https://github.com/dotliquid/dotliquid) as template engine instead of T4 (.NET Standard 1.3): 
@@ -17,3 +10,10 @@ This roadmap may change.
 - Generate artifacts (i.e. classes/interfaces) instead of a single file
     - This way you can generate files into different projects
     - Source control diffing is more clear
+
+## NSwag v11 and NJsonSchema v9
+
+- [x] Migrate tooling to .NET Standard: Currently we are using PCL 259 which is the same as .NET Standard 1.0 for the user. 
+    - https://github.com/rsuter/NJsonSchema/tree/netstandard
+- [x] NJsonSchema: Use ContractResolver instead of only reflection
+    - https://github.com/RSuter/NJsonSchema/issues/321
