@@ -7,9 +7,10 @@ This roadmap may change.
     - Add more extension points and add support for file-based template overrides (for much more customizations)
     - https://github.com/rsuter/NJsonSchema/tree/dotliquid
 - Real TypeScript integration tests (i.e. create Angular and Fetch projects with unit tests calling the api) **help wanted**
-- Generate artifacts (i.e. classes/interfaces) instead of a single file
+- Generate artifacts (i.e. classes/interfaces) instead of a single file (TS & CS)
     - This way you can generate files into different projects
     - Source control diffing is more clear
+    - Custom namespace per artifact and correct imported namespaces
 
 ## NSwag v11 and NJsonSchema v9
 
