@@ -1,4 +1,4 @@
-Usage: 
+## Usage
     
     settings.PropertyNameGenerator = new MyPropertyNameGenerator();
 
