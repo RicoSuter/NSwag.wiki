@@ -9,7 +9,10 @@ var document = SwaggerDocument.FromJson("...");
 var settings = new SwaggerToCSharpGeneratorSettings
 {
     ClassName = "MyClass", 
-    Namespace = "MyNamespace"
+    CSharpGeneratorSettings = 
+    {
+        Namespace = "MyNamespace"
+    }
 };
 
 var generator = new SwaggerToCSharpGenerator(document, settings);	
