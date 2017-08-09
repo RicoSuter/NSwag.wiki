@@ -9,4 +9,6 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 </Target>
 ```
 
+If you need to run the NSwag command line to in x86 mode, use the `$(NSwagExe_x86)` placeholder.
+
 See [[Command Line|CommandLine]] for more information.
