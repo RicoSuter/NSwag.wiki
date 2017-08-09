@@ -85,6 +85,33 @@ In .NET Core, the assembly can only be accessed via a call to `.GetTypeInfo()`:
 typeof(Startup).GetTypeInfo().Assembly
 ```
 
+## 3. Configure the routing of the Swagger requests
+
+There are two ways to do this:
+
+**a) Pipe all request to the .NET pipeline**
+
+In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true` so that all requests are piped to ASP.NET: 
+	
+```
+<system.webServer>
+	...
+	<modules runAllManagedModulesForAllRequests="true">
+		...
+```
+
+**b) Pipe only the Swagger request to the specific middlewares**
+
+Important: The routes defined in the `web.config` and the `UseSwagger/UseSwaggerUi` methods must be the same: 
+
+```
+<system.webServer>
+	...
+	<handlers>
+		...
+		<add name="NSwag" path="swagger" verb="*" type="System.Web.Handlers.TransferRequestHandler" preCondition="integratedMode,runtimeVersionv4.0" />
+```
+
 # Customization
 
 ## Post process the served Swagger specification
