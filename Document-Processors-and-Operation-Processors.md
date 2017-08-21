@@ -3,7 +3,11 @@ You can register a custom `IOperationProcessor` to transform each operation and 
 ```CSharp
 public class MyOperationProcessor : IOperationProcessor
 {
-    ...
+    public async Task<bool> ProcessAsync(OperationProcessorContext context)
+    {
+        // TODO: Process context.Document
+        return true;
+    }
 }
 
 app.UseSwagger(typeof(Startup).Assembly, 
