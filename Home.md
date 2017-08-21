@@ -32,6 +32,8 @@
 
 **Customizations and extension points:**
 
+You can customize the Swagger generator with the following extension points of NSwag: 
+
 - [[Document Processors and Operation Processors]]
 
 The Swagger generators use the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project: 
