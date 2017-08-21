@@ -32,9 +32,10 @@
 
 **Customizations and extension points:**
 
+- [[Document Processors and Operation Processors]]
+
 The Swagger generators use the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project: 
 
-- [[Document Processors and Operation Processors]]
 - [JsonSchemaGenerator](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) (NJsonSchema): Generates schemas from .NET classes
 - [XML Documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/XML-Documentation) (NJsonSchema)
     - The `NSwag.AspNetCore` NuGet package automatically installs the required NuGet packages for reading XML Documentation. 
