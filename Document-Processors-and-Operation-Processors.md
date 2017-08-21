@@ -1,3 +1,5 @@
+TBD.
+
 ## Document Processors
 
 You can register a custom `IOperationProcessor` to transform each operation and to dynamically exclude operations from the generated Swagger specification:
@@ -22,3 +24,7 @@ app.UseSwagger(typeof(Startup).Assembly,
     }
 );
 ```
+
+## Operation Processor
+
+TBD.
