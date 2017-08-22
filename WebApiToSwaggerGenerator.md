@@ -177,6 +177,23 @@ public void MyActionMethod()
 
 If the attribute is not available, the controller name is added to the list of operation tags.
 
+## File uploads
+
+An operation parameter is treated as form file upload if it is/inherits/implements one of the following types (or a collection of it): 
+
+- IFormFile
+- HttpPostedFile
+- HttpPostedFileBase
+
+You can also add the `SwaggerFileAttribute` to a parameter or a class (implemented in the `NSwag.Annotations` package): 
+
+```CSharp
+public void MyOperation([SwaggerFile] MyClass myParameter)
+{
+    ...
+}
+```
+
 ## Serve the Swagger specification from a Web API action
 
 **You should use the [OWIN middlewares](https://github.com/NSwag/NSwag/wiki/OwinMiddleware) to serve a Swagger specifications via HTTP.**
