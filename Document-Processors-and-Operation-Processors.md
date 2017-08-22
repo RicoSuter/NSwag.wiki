@@ -31,7 +31,7 @@ app.UseSwagger(typeof(Startup).Assembly,
 
 You can also specify a operation processor for a single operation: 
 
-```
+```CSharp
 [SwaggerOperationProcessor(typeof(MyOperationProcessor))]
 public void MyOperation()
 {
