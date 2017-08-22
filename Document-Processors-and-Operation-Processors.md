@@ -6,7 +6,7 @@ TBD.
 
 ## Operation Processors
 
-You can register a custom `IOperationProcessor` to transform each operation and to dynamically exclude operations from the generated Swagger specification:
+You can register a global custom `IOperationProcessor` to transform each operation and to dynamically exclude operations from the generated Swagger specification:
 
 ```CSharp
 public class MyOperationProcessor : IOperationProcessor
@@ -28,3 +28,12 @@ app.UseSwagger(typeof(Startup).Assembly,
     }
 );
 ```
+
+You can also specify a operation processor for a single operation: 
+
+```
+[SwaggerOperationProcessor(typeof(MyOperationProcessor))]
+public void MyOperation()
+{
+
+}
