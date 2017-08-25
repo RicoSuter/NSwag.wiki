@@ -44,3 +44,11 @@ To generate the Swagger specification for a controller in a .NET Core assembly, 
 **Sample configuration in NSwagStudio for a .NET Core Web API assembly:**
 
 ![](WebApiAssemblyToSwaggerGenerator_ConfigNetCore.png)
+
+**.NET Core 2.0**
+
+Because a ASP.NET Core 2.0 is not published with all required DLLs, you have to add the following config to your .csproj: 
+
+    <PublishWithAspNetCoreTargetManifest>false</PublishWithAspNetCoreTargetManifest>
+
+This makes the compiler output all required DLLs to the output directory.
