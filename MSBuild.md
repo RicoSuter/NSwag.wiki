@@ -11,4 +11,6 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 
 If you need to run the NSwag command line to in x86 mode, use the `$(NSwagExe_x86)` placeholder.
 
+[All available properties in NSwag.MSBuild.props](https://github.com/RSuter/NSwag/blob/master/src/NSwag.MSBuild/NSwag.MSBuild.props)
+
 See [[Command Line|CommandLine]] for more information.
