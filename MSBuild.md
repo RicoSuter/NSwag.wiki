@@ -3,7 +3,7 @@ Package: **NSwag.MSBuild**
 After installing the `NSwag.MSBuild` NuGet package in your project, you can use the variable `$(NSwagExe)` in your `.csproj` file to run the NSwag command line tool in an MSBuild target. This way the tools can easily be updated via NuGet. 
 
 ```xml
-<Target Name="AfterBuild">
+<Target Name="NSwag" AfterTargets="Build">
 	<Exec Command="$(NSwagExe) webapi2swagger /assembly:$(OutDir)/MyWebAssembly.dll /controller:MyNamespace.MyController /output:swagger.json" />
 	<Exec Command="$(NSwagExe) swagger2tsclient /input:swagger.json /output:Scripts/MyController.ts" />
 </Target>
