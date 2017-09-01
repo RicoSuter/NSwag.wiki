@@ -38,7 +38,7 @@ To generate the Swagger specification for Web API controllers in an external .NE
 
 The generator also supports data annotations, check out [this page for more information](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator).  
 
-## Supported Swagger attributes 
+## Additionally supported attributes 
 
 - **Package:** NSwag.Annotations
 
@@ -61,6 +61,15 @@ Defines a custom operation ID for a Web API action method.
 **SwaggerTagsAttribute(tags)**
 
 Defines the operation tags. See [Specify the operation tags](https://github.com/NSwag/NSwag/wiki/WebApiToSwaggerGenerator#specify-the-operation-tags). 
+
+- **Package:** NJsonSchema
+
+**NotNullAttribute**
+
+Can be defined on DTO properties (handled by NJsonSchema), operation parameters and the return type with: 
+
+    [return: NotNull]
+    public string GetName()
 
 ## Specify the response type of an action
 
