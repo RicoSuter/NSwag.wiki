@@ -17,6 +17,8 @@ The important settings for loading assemblies are:
 
 **Important:** In order to make this work with a host running with the full .NET framework, NSwagStudio, NSwag.exe or the NSwag library host needs to run in x64 mode (check NSwagStudio window title or NSwag.exe header output). 
 
+**.NET Core 1.0**
+
 To generate the Swagger specification for a controller in a .NET Core assembly, follow these steps: 
 
 1. Right-click your ASP.NET Core Web API project and select "Publish..." to publish your project to the file system (publishes all necessary .dll to your file system). 
