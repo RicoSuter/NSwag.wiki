@@ -2,6 +2,12 @@ All NSwag executables (NSwagStudio, NPM, MSbuild, etc.) load Web API assemblies 
 
 This page gives you some tips how to properly configure NSwag to load assemblies. 
 
+The important settings for loading assemblies are: 
+
+- AssemblyPaths: Specifies the paths to DLLs (usually only one) where the controller types are found. All required dependent assemblies are looked up in the same directory or subdirectories. 
+- ReferencePaths: Specifies paths to directories where additional dependent assemblies are looked up. 
+- ConfigurationPath: The path to the app.config or web.config, this is usually not needed but may avoid problems if bindingRedirects are needed
+
 # .NET Core
 
 **Important:** In order to make this work, NSwagStudio, NSwag.exe or the NSwag library host needs to run in x64 mode (check NSwagStudio window title or NSwag.exe header output). 
