@@ -1,4 +1,6 @@
-All NSwag executables (NSwagStudio, NPM, MSbuild, etc.) load Web API assemblies in a separate AppDomain (full .NET) or AssemblyLoadContext (.NET Core) to avoid assembly conflicts. This process is very useful, because the Swagger spec must not be produced by a running ASP.NET process, but can also be generated via externally (e.g. via command line). However, this process may be tricky - for example because some required DLLs are missing or NSwag runs with newer versions of libraries than the loaded Web API assembly. This page gives you some tips how to properly configure NSwag to load assemblies. 
+All NSwag executables (NSwagStudio, NPM, MSbuild, etc.) load Web API assemblies in a separate AppDomain (full .NET) or AssemblyLoadContext (.NET Core) to avoid assembly conflicts. This process is very useful, because the Swagger spec must not be produced by a running ASP.NET process, but can also be generated via externally (e.g. via command line). However, this process may be tricky - for example because some required DLLs are missing or NSwag runs with newer versions of libraries than the loaded Web API assembly. 
+
+This page gives you some tips how to properly configure NSwag to load assemblies. 
 
 # .NET Core
 
