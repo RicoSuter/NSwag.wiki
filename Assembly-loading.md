@@ -1,0 +1,32 @@
+All NSwag executables (NSwagStudio, NPM, MSbuild, etc.) load Web API assemblies in a separate AppDomain (full .NET) or AssemblyLoadContext (.NET Core) to avoid assembly conflicts. This process is very useful, because the Swagger spec must not be produced by a running ASP.NET process, but can also be generated via externally (e.g. via command line). However, this process may be tricky - for example because some required DLLs are missing or NSwag runs with newer versions of libraries than the loaded Web API assembly. This page gives you some tips how to properly configure NSwag to load assemblies. 
+
+# .NET Core
+
+**Important:** In order to make this work, NSwagStudio, NSwag.exe or the NSwag library host needs to run in x64 mode (check NSwagStudio window title or NSwag.exe header output). 
+
+To generate the Swagger specification for a controller in a .NET Core assembly, follow these steps: 
+
+1. Right-click your ASP.NET Core Web API project and select "Publish..." to publish your project to the file system (publishes all necessary .dll to your file system). 
+2. Conigure NSwag (the Web API assembly input settings):  
+    - **AssemblyPath:** `C:\Projects\MyApplication\bin\Debug\MyApplication.dll`
+    - **ReferencePaths:** 
+        - `C:\Program Files\dotnet\shared\Microsoft.NETCore.App\1.0.0` 
+            - Use the same .NET Core Framework version as your application
+            - This directory contains the .NET Core system assemblies in the x64 (this is why the host must be running in x64 mode)
+        - `C:\Projects\MyApplication\bin\Release\PublishOutput`
+    - **ConfigurationPath (path to Web.config):** `C:\Projects\MyApplication\web.config`
+    - Set `IsAspNetCore` setting to true
+
+**Sample configuration in NSwagStudio for a .NET Core Web API assembly:**
+
+![](WebApiAssemblyToSwaggerGenerator_ConfigNetCore.png)
+
+**.NET Core 2.0**
+
+Because a ASP.NET Core 2.0 is not published with all required DLLs, you have to add the following config to your .csproj: 
+
+    <PublishWithAspNetCoreTargetManifest>false</PublishWithAspNetCoreTargetManifest>
+
+This makes the compiler output all required DLLs to the output directory. If you want to fully publish only once, use: 
+
+    dotnet publish --self-contained --runtime your_runtime
