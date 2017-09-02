@@ -15,7 +15,7 @@ The important settings for loading assemblies are:
 
 # .NET Core
 
-**Important:** In order to make this work, NSwagStudio, NSwag.exe or the NSwag library host needs to run in x64 mode (check NSwagStudio window title or NSwag.exe header output). 
+**Important:** In order to make this work with host running with the full .NET framework, NSwagStudio, NSwag.exe or the NSwag library host needs to run in x64 mode (check NSwagStudio window title or NSwag.exe header output). 
 
 To generate the Swagger specification for a controller in a .NET Core assembly, follow these steps: 
 
