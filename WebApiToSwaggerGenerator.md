@@ -19,7 +19,7 @@ To generate the Swagger specification for Web API controllers in an external .NE
 
 **ASP.NET Core**
 
-When generating a Swagger specification for an ASP.NET Core application, set the IsAspNetCore` setting to true. 
+When generating a Swagger specification for an ASP.NET Core application, set the `IsAspNetCore` setting to true. 
 
 ## Supported ASP.NET Web API attributes
 
