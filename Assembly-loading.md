@@ -3,9 +3,9 @@ All NSwag executables load Web API assemblies in a separate AppDomain (full .NET
 This page gives you some tips how to properly configure NSwag to load assemblies
 
 - [[WebApiAssemblyToSwaggerGenerator]] class: Uses AppDomain or AssemblyLoadContext depending in which environment (full .NET, .NET Core) it is running
-- NSwagStudio: AppDomain only, NSwagStudio always runs with the full .NET framework, preferably in x64 mode
+- [[NSwagStudio]]: AppDomain only, NSwagStudio always runs with the full .NET framework, preferably in x64 mode
 - NSwag.NPM: AppDomain or AssemblyLoadContext via `/runtime:core` switches
-- NSwag.MSBuild: AppDomain or AssemblyLoadContext via different `${NSwagExe}` properties
+- [[NSwag.MSBuild|MSBuild]]: AppDomain or AssemblyLoadContext via different `${NSwagExe}` properties
 
 The important settings for loading assemblies are: 
 
