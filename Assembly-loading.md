@@ -38,3 +38,5 @@ Because a ASP.NET Core 2.0 is not published with all required DLLs, you have to 
 This makes the compiler output all required DLLs to the output directory. If you want to fully publish only once, use: 
 
     dotnet publish --self-contained --runtime your_runtime
+
+See the [.NET Core Runtime IDentifier (RID) catalog](https://docs.microsoft.com/en-us/dotnet/core/rid-catalog) for more information about runtimes.
