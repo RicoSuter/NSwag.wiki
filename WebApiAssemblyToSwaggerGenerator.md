@@ -51,4 +51,6 @@ Because a ASP.NET Core 2.0 is not published with all required DLLs, you have to 
 
     <PublishWithAspNetCoreTargetManifest>false</PublishWithAspNetCoreTargetManifest>
 
-This makes the compiler output all required DLLs to the output directory.
+This makes the compiler output all required DLLs to the output directory. If you want to fully publish only once, use: 
+
+    dotnet publish --self-contained --runtime your_runtime
