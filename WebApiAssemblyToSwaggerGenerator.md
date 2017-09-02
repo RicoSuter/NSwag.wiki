@@ -20,6 +20,8 @@ The external assembly is loaded in a seperate AppDomain so that there are no typ
 
 The generator uses the [[WebApiToSwaggerGenerator]] generator to produce the Swagger specification.
 
+More information about the [[Assembly loading]].
+
 # .NET Core
 
 ## Load Web API controllers from a .NET Core assembly
