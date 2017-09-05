@@ -56,7 +56,7 @@ See the [.NET Core Runtime IDentifier (RID) catalog](https://docs.microsoft.com/
 
 **Could not load type X from assembly Y**
 
-- Check if the assembly Y is in the output directory or in one of the directories of **ReferencePaths**, otherwise use `dotnet publish` to publish all required DLLs (also check `--self-contained` for .NET Core 2.0)
+- Check if the assembly Y is in the output directory or in one of the directories of **ReferencePaths**, otherwise use `dotnet publish` to publish all required DLLs (also try `--self-contained` for .NET Core 2.0)
 - Try adding the full path to the missing DLL in **AssemblyPaths** **BEFORE** the DLL with the controller classes
 
 ![](WebApiAssemblyToSwaggerGenerator_ConfigNetCore_Fix1.png)
