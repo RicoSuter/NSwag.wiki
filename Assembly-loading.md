@@ -60,3 +60,5 @@ See the [.NET Core Runtime IDentifier (RID) catalog](https://docs.microsoft.com/
 - Try adding the full path to the missing DLL in **AssemblyPaths** **BEFORE** the DLL with the controller classes
 
 ![](WebApiAssemblyToSwaggerGenerator_ConfigNetCore_Fix1.png)
+
+- Try adding `C:\Program Files\dotnet\shared\Microsoft.NETCore.App\2.0.0` (replace "2.0.0" with your .NET Core version) to **ReferencePaths**
