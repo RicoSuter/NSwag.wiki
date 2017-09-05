@@ -36,6 +36,10 @@ To generate the Swagger specification for a controller in a .NET Core assembly, 
 
 ![](WebApiAssemblyToSwaggerGenerator_ConfigNetCore.png)
 
+**.NET Core 1.1**
+
+First publish your project with `dotnet publish`, then add the DLL with the controllers to the **AssemblyPaths** from the publish output directory. 
+
 **.NET Core 2.0**
 
 Because a ASP.NET Core 2.0 is not published with all required DLLs, you have to add the following config to your .csproj: 
