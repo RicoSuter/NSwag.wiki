@@ -47,3 +47,10 @@ This makes the compiler output all required DLLs to the output directory. If you
     dotnet publish --self-contained --runtime your_runtime
 
 See the [.NET Core Runtime IDentifier (RID) catalog](https://docs.microsoft.com/en-us/dotnet/core/rid-catalog) for more information about runtimes.
+
+## Troubleshooting
+
+**Could not load type X from assembly Y**
+
+- Check if the assembly Y is in the output directory or in one of the directories of **ReferencePaths**, otherwise use `dotnet publish` to publish all required DLLs (also check `--self-contained` for .NET Core 2.0)
+- Try adding the full path to the missing DLL in **AssemblyPaths** before the DLL with the controller classes
