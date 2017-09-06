@@ -20,4 +20,6 @@ The external assembly is loaded in a seperate AppDomain so that there are no typ
 
 The generator uses the [[WebApiToSwaggerGenerator]] generator to produce the Swagger specification.
 
+**Important: Because the settings have to be serialized and passed to the AppDomain/AssemblyLoadContext you cannot use setting properties with custom type extensions (TypeMappers, SchemaNameGenerator, TypeNameGenerator, etc.)**
+
 More information about the [[Assembly loading]].
