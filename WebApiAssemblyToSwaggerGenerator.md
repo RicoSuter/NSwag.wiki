@@ -23,3 +23,5 @@ The generator uses the [[WebApiToSwaggerGenerator]] generator to produce the Swa
 **Important: Because the settings have to be serialized and passed to the AppDomain/AssemblyLoadContext you cannot use setting properties with custom type extensions (TypeMappers, SchemaNameGenerator, TypeNameGenerator, etc.)**
 
 More information about the [[Assembly loading]].
+
+This class is used by NSwagStudio and NSwag.exe (command line tool, NPM, NSwag.MSBuild) to load assemblies and generate Swagger specs. 
