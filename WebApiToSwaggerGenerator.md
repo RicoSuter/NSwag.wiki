@@ -100,10 +100,11 @@ public HttpResponseMessage Get(int id)
 
 The `SwaggerResponseAttribute` with the HTTP status code parameter can be found in [the `NSwag.Annotations` NuGet package](https://www.nuget.org/packages/NSwag.Annotations/), or can implemented in your own project (it just needs the same class name and properties). The implementation can be copied [here](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/SwaggerResponseAttribute.cs) (the namespace can be changed).
 
-To define an operation without a response (i.e. HTTP 204), use the `SwaggerResponseAttribute` attribute and `typeof(void)`: 
+To define an operation without a response (i.e. HTTP 204 or 404), use the `SwaggerResponseAttribute` attribute and `typeof(void)`: 
 
 ```cs
 [SwaggerResponse(typeof(void))]
+[SwaggerResponse(404, typeof(void))]
 public HttpResponseMessage Save(Person person)
 {
     ...
