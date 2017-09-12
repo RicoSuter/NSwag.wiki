@@ -75,6 +75,8 @@ Can be defined on DTO properties (handled by NJsonSchema), operation parameters 
     [return: NotNull]
     public string GetName()
 
+The default behavior can be changed with the `WebApiToSwaggerGeneratorSettings.DefaultReferenceTypeNullHandling` setting (default: Null). 
+
 ## Specify the response type of an action
 
 Sometimes, the response type of an action method cannot be determined using reflection. As an example, this is the case when a method returns an `HttpResponseMessage`. To define the response type for the Swagger generator, you can add the `SwaggerResponseAttribute` to the action method (or the ASP.NET Core built-in attribute `ProducesResponseTypeAttribute`): 
