@@ -68,7 +68,7 @@ Defines the operation tags. See [Specify the operation tags](https://github.com/
 
 - **Package:** NJsonSchema
 
-**NotNullAttribute**
+**NotNullAttribute** and **CanBeNullAttribute**
 
 Can be defined on DTO properties (handled by NJsonSchema), operation parameters and the return type with: 
 
