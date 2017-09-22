@@ -4,7 +4,7 @@ When a Swagger specification is generated with either the [[WebApiAssemblyToSwag
 
 This process is very useful, because the Swagger spec must not be produced in a running ASP.NET process, but can also be generated externally (e.g. via command line). However, this process may be tricky - for example because some required DLLs are missing or NSwag runs with newer versions of libraries than the loaded Web API assembly. To avoid problems with this process, you should use the NSwag binary of the same type as the assembly to load. 
 
-NSwagStudio internally starts one of the NSwag command line binaries depending of the selected `Runtime` (the default uses the same runtime as NSwagStudio - i.e. WinX64 or WinX86). With the [[NSwag.NPM]] package, you can select the runtime with the `/runtime:WinX64` setting. The package [[NSwag.MSBuild]] provides different variables to access a specific binary. 
+NSwagStudio internally starts one of the NSwag command line binaries depending of the selected `Runtime` (the default uses the same runtime as NSwagStudio - i.e. WinX64 or WinX86). With the [[CommandLine|NSwag.NPM]] package, you can select the runtime with the `/runtime:WinX64` setting. The package [[MSBuild|NSwag.MSBuild]] provides different variables to access a specific binary. 
 
 This page gives you some tips how to properly configure NSwag to load assemblies: 
 
