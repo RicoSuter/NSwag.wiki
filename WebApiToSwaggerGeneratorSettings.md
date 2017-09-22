@@ -1,6 +1,6 @@
 - **Package:** NSwag.SwaggerGeneration.WebApi
 - **Settings for:** [[WebApiToSwaggerGenerator]]
-- **Class:** [WebApiToSwaggerGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/SwaggerGenerators/WebApi/WebApiToSwaggerGeneratorSettings.cs) 
+- **Class:** [WebApiToSwaggerGeneratorSettings.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.SwaggerGeneration.WebApi/WebApiToSwaggerGeneratorSettings.cs) 
 
 Inherits [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGeneratorSettings) (from the [NJsonSchema package](http://njsonschema.org)). 
 
