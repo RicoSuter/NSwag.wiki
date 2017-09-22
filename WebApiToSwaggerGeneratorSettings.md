@@ -13,3 +13,4 @@ Inherits [JsonSchemaGeneratorSettings](https://github.com/NJsonSchema/NJsonSchem
 - **DocumentProcessors**: Processors to postprocess the generated Swagger specification (see [[Operation and Document Processors]])
 - **DocumentTemplate**
 
+TODO: Update docs. There are much more settings...
