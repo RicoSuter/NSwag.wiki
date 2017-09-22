@@ -1,6 +1,8 @@
 **Updated for NSwag v11.8+**
 
-When a Swagger specification is generated with either the [[WebApiAssemblyToSwaggerGenerator]] or [[AssemblyTypeToSwaggerGenerator]] then the selected assemblies are loaded in a separate AppDomain (full .NET) or AssemblyLoadContext (.NET Core) to avoid assembly conflicts. This process is very useful, because the Swagger spec must not be produced in a running ASP.NET process, but can also be generated externally (e.g. via command line). However, this process may be tricky - for example because some required DLLs are missing or NSwag runs with newer versions of libraries than the loaded Web API assembly. To avoid problems with this process, you should use the NSwag binary of the same type as the assembly to load. 
+When a Swagger specification is generated with either the [[WebApiAssemblyToSwaggerGenerator]] or [[AssemblyTypeToSwaggerGenerator]] then the selected assemblies are loaded in a separate AppDomain (full .NET) or AssemblyLoadContext (.NET Core) to avoid assembly conflicts. 
+
+This process is very useful, because the Swagger spec must not be produced in a running ASP.NET process, but can also be generated externally (e.g. via command line). However, this process may be tricky - for example because some required DLLs are missing or NSwag runs with newer versions of libraries than the loaded Web API assembly. To avoid problems with this process, you should use the NSwag binary of the same type as the assembly to load. 
 
 NSwagStudio internally starts one of the NSwag command line binaries depending of the selected `Runtime` (the default uses the same runtime as NSwagStudio - i.e. WinX64 or WinX86). With the [[NSwag.NPM]] package, you can select the runtime with the `/runtime:WinX64` setting. The package [[NSwag.MSBuild]] provides different variables to access a specific binary. 
 
@@ -11,15 +13,15 @@ This page gives you some tips how to properly configure NSwag to load assemblies
 - [[NSwag.NPM|CommandLine]]: AppDomain or AssemblyLoadContext via `/runtime:NetCore20` switches
 - [[NSwag.MSBuild|MSBuild]]: AppDomain or AssemblyLoadContext via different `${NSwagExe}` properties
 
-Available runtimes: 
+Available **runtimes**: 
 
-- Default: Uses the runtime of the current process with no checks
-- WinX64: Full .NET, x64
-- WinX86: Full .NET, x86
-- NetCore10: .NET Core 1.0
-- NetCore11: .NET Core 1.1
-- NetCore20: .NET Core 2.0
-- Debug: Creates a new AppDomain in the current process (NSwagStudio only, runtime will be WinX64 or WinX86)
+- **Default**: Uses the runtime of the current process with no checks
+- **WinX64**: Full .NET, x64
+- **WinX86**: Full .NET, x86
+- **NetCore10**: .NET Core 1.0
+- **NetCore11**: .NET Core 1.1
+- **NetCore20**: .NET Core 2.0
+- **Debug**: Creates a new AppDomain in the current process (NSwagStudio only, runtime will be WinX64 or WinX86)
 
 The important settings for loading assemblies are: 
 
@@ -30,6 +32,22 @@ The important settings for loading assemblies are:
 # .NET Core
 
 **Important:** Choose the correct `Runtime` in NSwagStudio or use the `/runtime:NetCore20` setting with the NSwag.NPM package.
+
+**.NET Core 2.0**
+
+Because a ASP.NET Core 2.0 is not published with all required DLLs, you have to add the following config to your .csproj: 
+
+    <PublishWithAspNetCoreTargetManifest>false</PublishWithAspNetCoreTargetManifest>
+
+This makes the compiler output all required DLLs to the output directory. If you want to fully publish only once, use: 
+
+    dotnet publish --self-contained --runtime your_runtime
+
+See the [.NET Core Runtime IDentifier (RID) catalog](https://docs.microsoft.com/en-us/dotnet/core/rid-catalog) for more information about runtimes.
+
+**.NET Core 1.1**
+
+First publish your project with `dotnet publish`, then add the DLL with the controllers to the **AssemblyPaths** from the publish output directory. 
 
 **.NET Core 1.0**
 
@@ -49,22 +67,6 @@ To generate the Swagger specification for a controller in a .NET Core assembly, 
 **Sample configuration in NSwagStudio for a .NET Core Web API assembly:**
 
 ![](WebApiAssemblyToSwaggerGenerator_ConfigNetCore.png)
-
-**.NET Core 1.1**
-
-First publish your project with `dotnet publish`, then add the DLL with the controllers to the **AssemblyPaths** from the publish output directory. 
-
-**.NET Core 2.0**
-
-Because a ASP.NET Core 2.0 is not published with all required DLLs, you have to add the following config to your .csproj: 
-
-    <PublishWithAspNetCoreTargetManifest>false</PublishWithAspNetCoreTargetManifest>
-
-This makes the compiler output all required DLLs to the output directory. If you want to fully publish only once, use: 
-
-    dotnet publish --self-contained --runtime your_runtime
-
-See the [.NET Core Runtime IDentifier (RID) catalog](https://docs.microsoft.com/en-us/dotnet/core/rid-catalog) for more information about runtimes.
 
 ## Troubleshooting
 
