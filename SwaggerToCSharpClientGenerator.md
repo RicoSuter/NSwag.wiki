@@ -6,7 +6,7 @@ The following code generates the C# client code and DTO classes from a given Swa
 ```cs
 var document = SwaggerDocument.FromJson("...");
 
-var settings = new SwaggerToCSharpGeneratorSettings
+var settings = new SwaggerToCSharpClientGeneratorSettings
 {
     ClassName = "MyClass", 
     CSharpGeneratorSettings = 
@@ -15,7 +15,7 @@ var settings = new SwaggerToCSharpGeneratorSettings
     }
 };
 
-var generator = new SwaggerToCSharpGenerator(document, settings);	
+var generator = new SwaggerToCSharpClientGenerator(document, settings);	
 var code = generator.GenerateFile();
 ```
 
