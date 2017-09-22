@@ -1,11 +1,23 @@
-All NSwag executables load Web API assemblies in a separate AppDomain (full .NET) or AssemblyLoadContext (.NET Core) to avoid assembly conflicts. This process is very useful, because the Swagger spec must not be produced in a running ASP.NET process, but can also be generated externally (e.g. via command line). However, this process may be tricky - for example because some required DLLs are missing or NSwag runs with newer versions of libraries than the loaded Web API assembly. 
+When a Swagger specification is generated with either the [[WebApiAssemblyToSwaggerGenerator]] or [[AssemblyTypeToSwaggerGenerator]] then the selected assemblies are loaded in a separate AppDomain (full .NET) or AssemblyLoadContext (.NET Core) to avoid assembly conflicts. This process is very useful, because the Swagger spec must not be produced in a running ASP.NET process, but can also be generated externally (e.g. via command line). However, this process may be tricky - for example because some required DLLs are missing or NSwag runs with newer versions of libraries than the loaded Web API assembly. To avoid problems with this process, you should use the NSwag binary of the same type as the assembly to load. 
 
-This page gives you some tips how to properly configure NSwag to load assemblies
+NSwagStudio internally starts one of the NSwag command line binaries depending of the selected `Runtime` (the default uses the same runtime as NSwagStudio - i.e. WinX64 or WinX86). With the [[NSwag.NPM]] package, you can select the runtime with the `/runtime:WinX64` setting. The package [[NSwag.MSBuild]] provides different variables to access a specific binary. 
+
+This page gives you some tips how to properly configure NSwag to load assemblies: 
 
 - [[WebApiAssemblyToSwaggerGenerator class|WebApiAssemblyToSwaggerGenerator]]: Uses AppDomain or AssemblyLoadContext depending in which environment (full .NET, .NET Core) it is running
-- [[NSwagStudio]]: AppDomain only, NSwagStudio always runs with the full .NET framework, preferably in x64 mode
-- [[NSwag.NPM|CommandLine]]: AppDomain or AssemblyLoadContext via `/runtime:core` switches
+- [[NSwagStudio]]: NSwagStudio starts one of the NSwag command line binaries, selected with the `Runtime` setting
+- [[NSwag.NPM|CommandLine]]: AppDomain or AssemblyLoadContext via `/runtime:NetCore20` switches
 - [[NSwag.MSBuild|MSBuild]]: AppDomain or AssemblyLoadContext via different `${NSwagExe}` properties
+
+Available runtimes: 
+
+- Default: Uses the runtime of the current process with no checks
+- WinX64: Full .NET, x64
+- WinX86: Full .NET, x86
+- NetCore10: .NET Core 1.0
+- NetCore11: .NET Core 1.1
+- NetCore20: .NET Core 2.0
+- Debug: Creates a new AppDomain in the current process (NSwagStudio only, runtime will be WinX64 or WinX86)
 
 The important settings for loading assemblies are: 
 
@@ -15,7 +27,7 @@ The important settings for loading assemblies are:
 
 # .NET Core
 
-**Important:** In order to make this work with a host running with the full .NET framework, NSwagStudio, NSwag.exe or the NSwag library host needs to run in x64 mode (check NSwagStudio window title or NSwag.exe header output).
+**Important:** Choose the correct `Runtime` in NSwagStudio or use the `/runtime:NetCore20` setting with the NSwag.NPM package.
 
 **.NET Core 1.0**
 
