@@ -13,7 +13,7 @@ Both installers perform the following steps:
 **More information:**
 
 - **Important:** Choose the correct `Runtime` depending on the selected Web API/ASP.NET Core MVC assemblies
-- [[Assembly-loading#net-core|How to use NSwagStudio with .NET Core assemblies]]
+- [How to use NSwagStudio with .NET Core assemblies](https://github.com/RSuter/NSwag/wiki/Assembly-loading#net-core)
 
 # Screenshots
 
