@@ -15,6 +15,7 @@ This roadmap may change.
 
 ## NSwag v11 and NJsonSchema v9
 
+- [x] Add support for .NET Core 1.0/1.1/2.0
 - [x] Migrate tooling to .NET Standard: Currently we are using PCL 259 which is the same as .NET Standard 1.0 for the user. 
     - https://github.com/rsuter/NJsonSchema/tree/netstandard
 - [x] NJsonSchema: Use ContractResolver instead of only reflection
