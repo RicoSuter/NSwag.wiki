@@ -1,5 +1,5 @@
 - **Package:** NSwag.CodeGeneration
-- **Class:** [SwaggerToCSharpGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration/CodeGenerators/CSharp/SwaggerToCSharpGeneratorSettings.cs) 
+- **Class:** [SwaggerToCSharpGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration.CSharp/SwaggerToCSharpGeneratorSettings.cs) 
 
 Inherits [[ClientGeneratorBaseSettings]]
 
