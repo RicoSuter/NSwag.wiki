@@ -7,7 +7,6 @@ Inherits [[ClientGeneratorBaseSettings]]
 **Properties:** 
 
 - **[TypeScriptGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator)**: The TypeScript DTO interface/class generator settings (implemented in NJsonSchema)
-- **ModuleName:** The TypeScript module name or empty for no module declaration
 - **ClassName:** The client class name. If multiple classes are generated, the placeholder `{controller}` is replaced with the name of the controller. 
 - **Template:** [More information...](https://github.com/NSwag/NSwag/wiki/SwaggerToTypeScriptClientGenerator#templates)
 	- **JQueryCallbacks:** The generated client class uses callbacks and JQuery for HTTP calls
