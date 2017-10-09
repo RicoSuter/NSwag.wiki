@@ -18,7 +18,6 @@ Available properties:
 - NSwagExe_Core10
 - NSwagExe_Core11
 - NSwagExe_Core20
-
 - NSwagDir
 - NSwagDir_Core10
 - NSwagDir_Core11
