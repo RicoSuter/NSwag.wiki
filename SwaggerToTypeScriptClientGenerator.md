@@ -100,7 +100,9 @@ export class FetchDataComponent {
 }
 ```
 
-Extension code which is needed when `UseTransformOptionsMethod` or `UseTransformResultMethod` is enabled: 
+Extension code which is needed when `UseTransformOptionsMethod` or `UseTransformResultMethod` is enabled is shown below.  
+
+**HttpClass: Http**
 
 ```javascript
 import { Observable } from 'rxjs/Observable'; // ignore
@@ -112,6 +114,19 @@ export class MyBaseClass {
     }
 
     protected transformResult(url: string, response: Response, processor: (response: Response) => any): Observable<any> {
+        return processor(response);
+    }
+}
+```
+**HttpClass: HttpClient**
+
+```
+export class ServiceBase {
+    protected transformOptions(options: any) {
+        return Promise.resolve(options);
+    }
+
+    protected transformResult(url: string, response: HttpResponse<Blob>, processor: (response: HttpResponse<Blob>) => any): Observable<any> {
         return processor(response);
     }
 }
