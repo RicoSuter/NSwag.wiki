@@ -63,7 +63,7 @@ The **Angular** template generates an Angular 2 service to access your backend.
 **Additional settings**
 
 - BaseUrlTokenName
-- HttpClass (Http | HttpClient [experimental])
+- HttpClass (Http | HttpClient)
  
 First create an NgModule with the generated services:
 
