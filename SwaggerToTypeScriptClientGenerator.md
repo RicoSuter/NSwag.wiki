@@ -62,8 +62,8 @@ The **Angular** template generates an Angular 2 service to access your backend.
 
 **Additional settings**
 
-- BaseUrlTokenName
-- HttpClass (Http | HttpClient)
+- **BaseUrlTokenName**
+- **HttpClass:** Http | HttpClient
  
 First create an NgModule with the generated services:
 
@@ -107,7 +107,7 @@ export class FetchDataComponent {
 
 Extension code which is needed when `UseTransformOptionsMethod` or `UseTransformResultMethod` is enabled is shown below.  
 
-**HttpClass: Http**
+**HttpClass:** Http
 
 ```javascript
 import { Observable } from 'rxjs/Observable'; // ignore
@@ -123,7 +123,7 @@ export class MyBaseClass {
     }
 }
 ```
-**HttpClass: HttpClient**
+**HttpClass:** HttpClient
 
 ```
 export class ServiceBase {
