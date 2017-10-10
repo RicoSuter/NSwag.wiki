@@ -59,6 +59,11 @@ The **Angular** template generates an Angular 2 service to access your backend.
 
 * Client class name: DataClient
 * TypeScript file name: serviceClients.ts
+
+**Additional settings**
+
+- BaseUrlTokenName
+- HttpClass (Http | HttpClient [experimental])
  
 First create an NgModule with the generated services:
 
