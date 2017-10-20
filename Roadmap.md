@@ -6,7 +6,7 @@ This roadmap may change.
 - **New template engine**: Use [DotLiquid](https://github.com/dotliquid/dotliquid) as template engine instead of T4 (.NET Standard 1.3): 
     - Clean up template models as they "officially" become public API
     - Add more extension points and add support for file-based template overrides (for much more customizations)
-    - https://github.com/rsuter/NJsonSchema/tree/dotliquid
+    - **DONE:** First implementation can be enabled with UseLiquidTemplates and used with TemplateDirectory (NJS)
 - Real TypeScript integration tests (i.e. create Angular and Fetch projects with unit tests calling the api) **help wanted**
 - Generate artifacts (i.e. classes/interfaces) instead of a single file (TS & CS)
     - This way you can generate files into different projects
