@@ -9,7 +9,10 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 </Target>
 ```
 
+The `/controller` parameter can be omitted to generate a Swagger specification for all controllers.
+
 If you need to run the NSwag command line in x86 mode, use the `$(NSwagExe_x86)` placeholder.
+For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` (e.g. `$(NSwagExe_Core20)` for .NET Core 2.0) should be used instead of `$(NSwagExe)`.
 
 **Available properties:** 
 
