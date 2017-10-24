@@ -4,5 +4,6 @@ Generates Web API/ASP.NET Core controllers from a Swagger specification.
 
 To generate ASP.NET Core controllers set: 
 
+- UseLiquidTemplates = true
 - AspNetNamespace = "Microsoft.AspNetCore.Mvc"
 - ControllerBaseClass = "Microsoft.AspNetCore.Mvc.Controller"
