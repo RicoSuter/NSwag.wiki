@@ -1,6 +1,6 @@
 More information: [Templates](https://github.com/RSuter/NJsonSchema/wiki/Templates) (NJsonSchema)
 
-Location: 
+**Location:**
 
 - [TypeScript Client templates](https://github.com/RSuter/NSwag/tree/master/src/NSwag.CodeGeneration.TypeScript/Templates/Liquid)
 - [TypeScript templates](https://github.com/RSuter/NJsonSchema/tree/master/src/NJsonSchema.CodeGeneration.TypeScript/Templates/Liquid) (NJsonSchema)
