@@ -49,12 +49,7 @@ The Swagger generators use the JSON Schema generator from the [NJsonSchema](http
 
 ## Code Generation
 
-- [Templates](https://github.com/RSuter/NJsonSchema/wiki/Templates) (NJsonSchema)
-    - [TypeScript Client templates](https://github.com/RSuter/NSwag/tree/master/src/NSwag.CodeGeneration.TypeScript/Templates/Liquid)
-    - [TypeScript templates](https://github.com/RSuter/NJsonSchema/tree/master/src/NJsonSchema.CodeGeneration.TypeScript/Templates/Liquid) (NJsonSchema)
-    - [CSharp Client templates](https://github.com/RSuter/NSwag/tree/master/src/NSwag.CodeGeneration.CSharp/Templates/Liquid)
-    - [CSharp templates](https://github.com/RSuter/NJsonSchema/tree/master/src/NJsonSchema.CodeGeneration.CSharp/Templates/Liquid) (NJsonSchema)
-
+- [[Templates]]
 
 **Available code generators:**
 
