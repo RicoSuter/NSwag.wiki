@@ -1,4 +1,4 @@
-More information: [Templates](https://github.com/RSuter/NJsonSchema/wiki/Templates) (NJsonSchema)
+See [Templates](https://github.com/RSuter/NJsonSchema/wiki/Templates) (NJsonSchema) for more information.
 
 **Location:**
 
