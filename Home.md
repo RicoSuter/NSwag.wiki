@@ -49,6 +49,8 @@ The Swagger generators use the JSON Schema generator from the [NJsonSchema](http
 
 ## Code Generation
 
+- [Templates](https://github.com/RSuter/NJsonSchema/wiki/Templates) (NJsonSchema)
+
 **Available code generators:**
 
 - [[SwaggerToTypeScriptClientGenerator]]: Generate TypeScript clients
