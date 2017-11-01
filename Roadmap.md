@@ -2,6 +2,8 @@ This roadmap may change.
 
 ## NSwag v12 and NJsonSchema v10
 
+https://github.com/RSuter/NSwag/issues/984
+
 - **Support for OpenAPI/Swagger 3.0**
 - **New template engine**: Use [DotLiquid](https://github.com/dotliquid/dotliquid) as template engine instead of T4 (.NET Standard 1.3): 
     - Clean up template models as they "officially" become public API
