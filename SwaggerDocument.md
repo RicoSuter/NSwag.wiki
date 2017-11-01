@@ -7,5 +7,5 @@ Class to describe a Swagger specification. Head over to the [official Swagger sp
 
 To load a specification from a string use: 
 
-    string spec = "...";
-    var document = await SwaggerDocument.FromJsonAsync(spec);
+    var specificationJson = "{ ... }";
+    var document = await SwaggerDocument.FromJsonAsync(specificationJson);
