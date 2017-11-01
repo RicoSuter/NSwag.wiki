@@ -6,6 +6,9 @@ TBD.
 
 ## Operation Processors
 
+- [NSwag tutorial: Implement a custom operation processor to define ReDoc code samples
+](https://blog.rsuter.com/nswag-tutorial-implement-a-custom-operation-processor-to-define-redoc-code-samples/)
+
 To implement a custom operation processor, just create a class which implements the interface `IOperationProcessor`: 
 
 ```CSharp
