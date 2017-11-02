@@ -79,7 +79,7 @@ The default behavior can be changed with the `WebApiToSwaggerGeneratorSettings.D
 
 ## Specify the response type of an action
 
-Sometimes, the response type of an action method cannot be determined using reflection. As an example, this is the case when a method returns an `HttpResponseMessage`. To define the response type for the Swagger generator, you can add the `SwaggerResponseAttribute` to the action method (or the ASP.NET Core built-in attribute `ProducesResponseTypeAttribute`): 
+Sometimes, the response type of an action method cannot be determined using reflection. As an example, this is the case when a method returns an `HttpResponseMessage` or `IActionResult`. To define the response type for the Swagger generator, you can add the `SwaggerResponseAttribute` to the action method (or the ASP.NET Core built-in attribute `ProducesResponseTypeAttribute`): 
 
 ```cs
 [SwaggerResponse(typeof(Person))]
