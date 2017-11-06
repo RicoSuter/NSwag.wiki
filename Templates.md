@@ -13,6 +13,6 @@ CSharp
 
 TypeScript
 
-- [TypeScript Client templates](https://github.com/RSuter/NSwag/tree/master/src/NSwag.CodeGeneration.TypeScript/Templates/Liquid)
-- [TypeScript DTO templates](https://github.com/RSuter/NJsonSchema/tree/master/src/NJsonSchema.CodeGeneration.TypeScript/Templates/Liquid) (NJsonSchema)
+- [TypeScript Client templates](https://github.com/RSuter/NSwag/tree/master/src/NSwag.CodeGeneration.TypeScript/Templates)
+- [TypeScript DTO templates](https://github.com/RSuter/NJsonSchema/tree/master/src/NJsonSchema.CodeGeneration.TypeScript/Templates) (NJsonSchema)
 
