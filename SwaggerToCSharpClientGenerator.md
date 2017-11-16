@@ -23,7 +23,7 @@ var code = generator.GenerateFile();
 
 ## Required dependencies for the client
 
-**Library targeting .NET Standard 1.1+ (recommended)**
+**Library targeting .NET Standard 1.4+ (recommended)**
 
 - [Newstonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json) (NuGet)
 - [System.Net.Http](https://www.nuget.org/packages/System.Net.Http) (NuGet)
