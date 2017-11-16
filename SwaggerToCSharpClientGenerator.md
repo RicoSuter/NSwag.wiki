@@ -23,17 +23,17 @@ var code = generator.GenerateFile();
 
 ## Required dependencies for the client
 
+**Library targeting .NET Standard 1.1+ (recommended)**
+
+- [Newstonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json) (NuGet)
+- [System.Net.Http](https://www.nuget.org/packages/System.Net.Http) (NuGet)
+- [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations) (NuGet)
+
 **Library targeting the full .NET**
 
 - [Newstonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json) (NuGet)
 - System.Runtime.Serialization (GAC)
 - System.ComponentModel.DataAnnotations (GAC)
-
-**Library targeting .NET Standard 1.1+**
-
-- [Newstonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json) (NuGet)
-- [System.Net.Http](https://www.nuget.org/packages/System.Net.Http) (NuGet)
-- [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations) (NuGet)
 
 **Library targeting PCL 259 (Portable Class Library)**
 
