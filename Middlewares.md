@@ -1,6 +1,5 @@
 - **Package:** NSwag.AspNet.Owin (.NET 4.5+)
 - **Package:** NSwag.AspNetCore (.NETStandard 1.6+, .NET Core and .NET 4.5.1+)
-    - If you are using .NET Core 2.0, you need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles) in v2.x
 
 Both NuGet packages provide two OWIN extension methods with the same parameter types: 
 
@@ -45,6 +44,7 @@ First, you need to install the required NSwag NuGet packages.
 **ASP.NET Core Middleware: .NETStandard 1.6+, .NET Core and .NET 4.5.1+:** 
 
 - NSwag.AspNetCore
+- If you are using .NET Core 2.0, you need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles) in v2.x
 
 ## 2. Register the middleware
 
