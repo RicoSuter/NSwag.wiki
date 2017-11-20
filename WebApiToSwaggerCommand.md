@@ -1,4 +1,5 @@
 - **Package:** NSwag.Commands
+- **Command:** [WebApiToSwaggerCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/SwaggerGeneration/WebApiToSwaggerCommand.cs)
 
 The `WebApiToSwaggerCommand` class generates a Swagger specification for a Web API controller which is loaded from an external .NET assembly. 
 
