@@ -15,7 +15,7 @@ Install the NuGet packages:
 
 Then open your `Web.config` and add the following app setting: 
 
-```
+```xml
 <configuration>
     <appSettings>
         <add key="owin:AutomaticAppStartup" value="false" />
@@ -29,7 +29,7 @@ Now we need setup the routing of the Swagger requests. There are two ways to do 
 
 In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true` so that all requests are piped to ASP.NET: 
 	
-```
+```xml
 <system.webServer>
 	...
 	<modules runAllManagedModulesForAllRequests="true">
@@ -40,7 +40,7 @@ In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true
 
 Important: The routes defined in the `web.config` and the `UseSwagger/UseSwaggerUi` methods must be the same: 
 
-```
+```xml
 <system.webServer>
 	...
 	<handlers>
@@ -52,7 +52,7 @@ Important: The routes defined in the `web.config` and the `UseSwagger/UseSwagger
 
 Now, open the `Global.asax.cs` and add the following call at the beginning of the `Application_Start` method: 
 
-```
+```csharp
 public class WebApiApplication : System.Web.HttpApplication
 {
 	protected void Application_Start()

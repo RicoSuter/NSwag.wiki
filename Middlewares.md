@@ -1,11 +1,14 @@
 - **Package:** NSwag.AspNet.Owin (.NET 4.5+)
 - **Package:** NSwag.AspNetCore (.NETStandard 1.6+, .NET Core and .NET 4.5.1+)
+    - If you are using .NET Core 2.0, you need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles) in v2.x
 
 Both NuGet packages provide two OWIN extension methods with the same parameter types: 
 
 - **app.UseSwagger(assembly, settings):** Registers the Swagger generator on a given route
-- **app.UseSwaggerUi(assembly, settings):** Registers the Swagger generator and [Swagger UI](http://swagger.io/swagger-ui/) on the given routes
-- **app.UseSwaggerUi(settings):** Registers only the [Swagger UI](http://swagger.io/swagger-ui/) on the given route
+- **app.UseSwaggerUi(assembly, settings):** Registers the Swagger generator and [Swagger UI v2.x](http://swagger.io/swagger-ui/) on the given routes
+- **app.UseSwaggerUi(settings):** Registers only the [Swagger UI](http://swagger.io/swagger-ui) on the given route
+- **app.UseSwaggerUi3(settings):** Registers the Swagger generator and [Swagger UI v3.x](http://swagger.io/swagger-ui) on the given routes
+- **app.UseSwaggerReDoc(settings):** Registers the Swagger generator and [ReDoc](https://github.com/Rebilly/ReDoc) on the given routes
 
 The default routes to access the Swagger specification or Swagger UI: 
 
@@ -18,10 +21,12 @@ The default routes to access the Swagger specification or Swagger UI:
 
 When you are using the Web API to Swagger generator in an MVC web application, you may have to change the URL template to the one defined in the `Startup.cs`: 
 
-    app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiSettings
-    {
-        DefaultUrlTemplate = "{controller}/{action}/{id?}"
-    });
+```CSharp
+app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiSettings
+{
+	DefaultUrlTemplate = "{controller}/{action}/{id?}"
+});
+```
 
 # Integration
 
@@ -45,7 +50,7 @@ First, you need to install the required NSwag NuGet packages.
 
 Register only the Swagger generator (in this example: OWIN .NET 4.5+): 
 
-```CSharp
+```csharp
 public class Startup
 {
     public void Configuration(IAppBuilder app)
@@ -63,7 +68,7 @@ public class Startup
 
 Register the Swagger generator and Swagger UI: 
 
-```CSharp
+```csharp
 public class Startup
 {
     public void Configuration(IAppBuilder app)
@@ -93,7 +98,7 @@ There are two ways to do this:
 
 In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true` so that all requests are piped to ASP.NET: 
 	
-```
+```xml
 <system.webServer>
 	...
 	<modules runAllManagedModulesForAllRequests="true">
@@ -104,7 +109,7 @@ In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true
 
 Important: The routes defined in the `web.config` and the `UseSwagger/UseSwaggerUi` methods must be the same: 
 
-```
+```xml
 <system.webServer>
 	...
 	<handlers>
@@ -135,7 +140,7 @@ If you want to implement more reusable code, you can also implement [[Document P
 
 ### Enable OAuth2 authorization
 
-```
+```CSharp
 app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
 {
 	OAuth2Client = new OAuth2ClientSettings
@@ -178,7 +183,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
 
 ### Enable API Key authorization
 
-```
+```csharp
 app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
 {
 	DocumentProcessors =
@@ -197,7 +202,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
 
 To let the user enter the client ID and client secret, use the following code for now: 
 
-```
+```csharp
 new OAuth2ClientSettings
 {
 	ClientId = "\" + prompt('Please enter ClientId: ') + \"",

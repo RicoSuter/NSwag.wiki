@@ -60,6 +60,6 @@ The Swagger generators use the JSON Schema generator from the [NJsonSchema](http
 
 **Extension points:**
 
-- [[Property Name Generators]]: Customize the generation of property names. 
+- [Property Name Generators](https://github.com/RSuter/NJsonSchema/wiki/Property-Name-Generators) (NJsonSchema): Customize the generation of property names. 
 - [Schema Name Generators](https://github.com/RSuter/NJsonSchema/wiki/Schema-Name-Generators) (NJsonSchema): Customize the names of schema 'definitions' keys.
 - [Type Name Generators](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Name-Generators) (NJsonSchema): Customize the way how C#/TypeScript class or interface names are generated.

@@ -1,8 +1,18 @@
-TBD.
+Document and operation processors are used to transform a Swagger document or Swagger operation after they have been generated. 
 
 ## Document Processors
 
-TBD.
+The document processors are executed after the Swagger document has been completely generated. Operation processors are specified on the Swagger generator settings or as command parameters.
+
+```CSharp
+public class MyDocumentProcessor : IDocumentProcessor
+{
+    public async Task ProcessAsync(DocumentProcessorContext context)
+    {
+        // TODO: Process context.Document
+    }
+}
+```
 
 ## Operation Processors
 

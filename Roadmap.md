@@ -4,14 +4,14 @@ This roadmap may change.
 
 https://github.com/RSuter/NSwag/issues/984
 
-- **Support for OpenAPI/Swagger 3.0**: https://github.com/RSuter/NSwag/issues/945
-- **New template engine**: Use [DotLiquid](https://github.com/dotliquid/dotliquid) as template engine instead of T4 (.NET Standard 1.3): 
+- [ ] **Support for OpenAPI/Swagger 3.0**: https://github.com/RSuter/NSwag/issues/945
+- [x] **New template engine**: Use [DotLiquid](https://github.com/dotliquid/dotliquid) as template engine instead of T4 (.NET Standard 1.3): 
     - Clean up template models as they "officially" become public API
     - Add more extension points and add support for file-based template overrides (for much more customizations)
     - **DONE:** First implementation can be enabled with UseLiquidTemplates and used with TemplateDirectory (NJS)
     - https://github.com/RSuter/NSwag/issues/263
-- Real TypeScript integration tests (i.e. create Angular and Fetch projects with unit tests calling the api) **help wanted**
-- Generate artifacts (i.e. classes/interfaces) instead of a single file (TS & CS)
+- [ ] Real TypeScript integration tests (i.e. create Angular and Fetch projects with unit tests calling the api) **help wanted**
+- [ ] Generate artifacts (i.e. classes/interfaces) instead of a single file (TS & CS)
     - This way you can generate files into different projects
     - Source control diffing is more clear
     - Custom namespace per artifact and correct imported namespaces
