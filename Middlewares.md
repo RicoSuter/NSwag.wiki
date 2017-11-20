@@ -39,11 +39,11 @@ First, you need to install the required NSwag NuGet packages.
 
 **OWIN Middleware: Full .NET 4.5+ Framework**: 
 
-- NSwag.AspNet.Owin
+- [NSwag.AspNet.Owin](https://www.nuget.org/packages/NSwag.AspNet.Owin)
 
 **ASP.NET Core Middleware: .NETStandard 1.6+, .NET Core and .NET 4.5.1+:** 
 
-- NSwag.AspNetCore
+- [NSwag.AspNetCore](https://www.nuget.org/packages/NSwag.AspNetCore)
 - If you are using .NET Core 2.0, you need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles) in v2.x
 
 ## 2. Register the middleware
