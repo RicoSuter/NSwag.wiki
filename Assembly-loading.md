@@ -77,4 +77,4 @@ To generate the Swagger specification for a controller in a .NET Core assembly, 
 
 ![](WebApiAssemblyToSwaggerGenerator_ConfigNetCore_Fix1.png)
 
-- Try adding `C:\Program Files\dotnet\shared\Microsoft.NETCore.App\2.0.0` (replace "2.0.0" with your .NET Core version) to **ReferencePaths**
+- Try adding `C:\Program Files\dotnet\shared\Microsoft.NETCore.App\2.0.0` to **ReferencePaths** (replace "2.0.0" with your .NET Core version)

@@ -1,7 +1,7 @@
 - **Package:** NSwag.AspNet.Owin (.NET 4.5+)
 - **Package:** NSwag.AspNetCore (.NETStandard 1.6+, .NET Core and .NET 4.5.1+)
 
-Both NuGet packages provide two OWIN extension methods with the same parameter types: 
+Both NuGet packages provide extension methods to register OWIN or ASP.NET Core middlewares: 
 
 - **app.UseSwagger(assembly, settings):** Registers the Swagger generator on a given route
 - **app.UseSwaggerUi(assembly, settings):** Registers the Swagger generator and [Swagger UI v2.x](http://swagger.io/swagger-ui/) on the given routes
@@ -23,7 +23,7 @@ When you are using the Web API to Swagger generator in an MVC web application, y
 ```CSharp
 app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiSettings
 {
-	DefaultUrlTemplate = "{controller}/{action}/{id?}"
+    DefaultUrlTemplate = "{controller}/{action}/{id?}"
 });
 ```
 
@@ -37,7 +37,7 @@ See also:
 
 First, you need to install the required NSwag NuGet packages. 
 
-**OWIN Middleware: Full .NET 4.5+ Framework**: 
+**OWIN ASP.NET Middleware: Full .NET 4.5+ Framework**: 
 
 - [NSwag.AspNet.Owin](https://www.nuget.org/packages/NSwag.AspNet.Owin)
 
@@ -47,24 +47,6 @@ First, you need to install the required NSwag NuGet packages.
 - If you are using .NET Core 2.0, you need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles) in v2.x
 
 ## 2. Register the middleware
-
-Register only the Swagger generator (in this example: OWIN .NET 4.5+): 
-
-```csharp
-public class Startup
-{
-    public void Configuration(IAppBuilder app)
-    {
-        var config = new HttpConfiguration();
-
-        app.UseSwagger(typeof(Startup).Assembly, new SwaggerSettings());
-        app.UseWebApi(config);
-
-        config.MapHttpAttributeRoutes();
-        config.EnsureInitialized();
-    }
-}
-```
 
 Register the Swagger generator and Swagger UI: 
 
@@ -84,10 +66,28 @@ public class Startup
 }
 ```
 
+Register only the Swagger generator (in this example: OWIN .NET 4.5+): 
+
+```csharp
+public class Startup
+{
+    public void Configuration(IAppBuilder app)
+    {
+        var config = new HttpConfiguration();
+
+        app.UseSwagger(typeof(Startup).Assembly, new SwaggerSettings());
+        app.UseWebApi(config);
+
+        config.MapHttpAttributeRoutes();
+        config.EnsureInitialized();
+    }
+}
+```
+
 In .NET Core, the assembly can only be accessed via a call to `.GetTypeInfo()`: 
 
 ```CSharp
-typeof(Startup).GetTypeInfo().Assembly
+app.UseSwagger(typeof(Startup).GetTypeInfo().Assembly, new SwaggerSettings());
 ```
 
 ## 3. Configure the routing of the Swagger requests
@@ -96,13 +96,15 @@ There are two ways to do this:
 
 **a) Pipe all request to the .NET pipeline**
 
+**This is not required in ASP.NET Core**
+
 In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true` so that all requests are piped to ASP.NET: 
-	
+    
 ```xml
 <system.webServer>
-	...
-	<modules runAllManagedModulesForAllRequests="true">
-		...
+    ...
+    <modules runAllManagedModulesForAllRequests="true">
+        ...
 ```
 
 **b) Pipe only the Swagger request to the specific middlewares**
@@ -111,10 +113,10 @@ Important: The routes defined in the `web.config` and the `UseSwagger/UseSwagger
 
 ```xml
 <system.webServer>
-	...
-	<handlers>
-		...
-		<add name="NSwag" path="swagger" verb="*" type="System.Web.Handlers.TransferRequestHandler" preCondition="integratedMode,runtimeVersionv4.0" />
+    ...
+    <handlers>
+        ...
+        <add name="NSwag" path="swagger" verb="*" type="System.Web.Handlers.TransferRequestHandler" preCondition="integratedMode,runtimeVersionv4.0" />
 ```
 
 # Customization
@@ -143,37 +145,37 @@ If you want to implement more reusable code, you can also implement [[Document P
 ```CSharp
 app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
 {
-	OAuth2Client = new OAuth2ClientSettings
-	{
-		ClientId = "foo",
-		ClientSecret = "bar",
-		AppName = "my_app",
-		Realm = "my_realm",
-		AdditionalQueryStringParameters =
-		{
-			{ "foo", "bar" }
-		}
-	},
-	DocumentProcessors =
-	{
-		new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
-		{
-			Type = SwaggerSecuritySchemeType.OAuth2,
-			Description = "Foo",
-			Flow = SwaggerOAuth2Flow.Implicit,
-			AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
-			TokenUrl = "https://localhost:44333/core/connect/token",
-			Scopes = new Dictionary<string,string>
-			{
-				{ "read", "Read access to protected resources" },
-				{ "write", "Write access to protected resources" }
-			}
-		})
-	},
-	OperationProcessors =
-	{
-		new OperationSecurityScopeProcessor("oauth2")
-	}
+    OAuth2Client = new OAuth2ClientSettings
+    {
+        ClientId = "foo",
+        ClientSecret = "bar",
+        AppName = "my_app",
+        Realm = "my_realm",
+        AdditionalQueryStringParameters =
+        {
+            { "foo", "bar" }
+        }
+    },
+    DocumentProcessors =
+    {
+        new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
+        {
+            Type = SwaggerSecuritySchemeType.OAuth2,
+            Description = "Foo",
+            Flow = SwaggerOAuth2Flow.Implicit,
+            AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
+            TokenUrl = "https://localhost:44333/core/connect/token",
+            Scopes = new Dictionary<string,string>
+            {
+                { "read", "Read access to protected resources" },
+                { "write", "Write access to protected resources" }
+            }
+        })
+    },
+    OperationProcessors =
+    {
+        new OperationSecurityScopeProcessor("oauth2")
+    }
 });
 ```
 
@@ -186,15 +188,15 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
 ```csharp
 app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
 {
-	DocumentProcessors =
-	{
-		new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
-		{
-			Type = SwaggerSecuritySchemeType.ApiKey,
-			Name = "api_key",
-			In = SwaggerSecurityApiKeyLocation.Header
-		})
-	}
+    DocumentProcessors =
+    {
+        new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
+        {
+            Type = SwaggerSecuritySchemeType.ApiKey,
+            Name = "api_key",
+            In = SwaggerSecurityApiKeyLocation.Header
+        })
+    }
 });
 ```
 
@@ -205,8 +207,8 @@ To let the user enter the client ID and client secret, use the following code fo
 ```csharp
 new OAuth2ClientSettings
 {
-	ClientId = "\" + prompt('Please enter ClientId: ') + \"",
-	ClientSecret = "\" + prompt('Please enter ClientSecret: ') + \""
+    ClientId = "\" + prompt('Please enter ClientId: ') + \"",
+    ClientSecret = "\" + prompt('Please enter ClientSecret: ') + \""
 }
 ```
 
