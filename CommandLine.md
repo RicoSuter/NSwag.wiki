@@ -74,7 +74,7 @@ Generate a Swagger specification describing only the given .NET types:
                         /classnames:MyNamespace.Person,MyNamespace.Car 
                         /output:MySwagger.json
 
-[AssemblyTypeToSwaggerCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/AssemblyTypeToSwaggerCommandBase.cs)
+[TypesToSwaggerCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/SwaggerGeneration/TypesToSwaggerCommand.cs)
 
 ## JSON Schema converters
 
