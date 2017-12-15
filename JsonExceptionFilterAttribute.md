@@ -16,7 +16,7 @@ Just register the filter in your Web API project. The following sample shows how
 
 **OWIN and Global.asax**
 
-Add the custom filter to the HttpConfiguration object in your `Startup.cs`... 
+Add the custom filter to the HttpConfiguration object in your `Startup.cs` (ASP.NET)... 
 
 ```csharp
 public void Configuration(IAppBuilder app)
@@ -25,7 +25,16 @@ public void Configuration(IAppBuilder app)
     config.Filters.Add(new JsonExceptionFilterAttribute());
 ```
 
-... or `Application_Start()` method: 
+... or to the MVC options (ASP.NET Core)
+
+```csharp
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddMvc(options => options.Filters.Add(new JsonExceptionFilterAttribute()));
+    ...
+```
+
+... or `Application_Start()` method (Global.asax): 
 
 ```csharp
 protected void Application_Start()
