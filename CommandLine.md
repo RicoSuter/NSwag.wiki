@@ -50,12 +50,12 @@ To populate the info (title, description, version), host, basepath, and schemes 
 
     nswag webapi2swagger /assembly:MyWebApiAssembly.dll 
                          /output:MyWebService.json
-                         /**InfoTitle**:MyWebService
-                         /**InfoVersion**:V1
-                         /**InfoDescription**:"My web service"
-                         /**ServiceHost**:my.host.net
-                         /**ServiceBasePath**:"/api"
-                         /**ServiceSchemes**:"http,https"
+                         /InfoTitle:MyWebService
+                         /InfoVersion:V1
+                         /InfoDescription:"My web service"
+                         /ServiceHost:my.host.net
+                         /ServiceBasePath:"/api"
+                         /ServiceSchemes:"http,https"
  
 [WebApiToSwaggerCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/WebApiToSwaggerCommandBase.cs)
 
