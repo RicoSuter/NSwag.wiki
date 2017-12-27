@@ -46,6 +46,17 @@ To generate a single Swagger specification for all controllers in the assembly, 
 
 The `assembly` parameter accepts multiple assemblies separated with a comma, e.g. `/assembly:a1.dll,a2.dll`. 
 
+To populate the info (title, description, version), host, basepath, and schemes data in your output file, use the following command line parameters:
+
+    nswag webapi2swagger /assembly:MyWebApiAssembly.dll 
+                         /output:MyWebService.json
+                         /**InfoTitle**:MyWebService
+                         /**InfoVersion**:V1
+                         /**InfoDescription**:"My web service"
+                         /**ServiceHost**:my.host.net
+                         /**ServiceBasePath**:"/api"
+                         /**ServiceSchemes**:"http,https"
+ 
 [WebApiToSwaggerCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/WebApiToSwaggerCommandBase.cs)
 
 ## Client Generators
