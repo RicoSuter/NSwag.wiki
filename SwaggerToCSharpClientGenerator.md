@@ -25,19 +25,19 @@ var code = generator.GenerateFile();
 
 **Library targeting .NET Standard 1.4+ (recommended)**
 
-- Newstonsoft.Json ([NuGet](https://www.nuget.org/packages/Newtonsoft.Json))
+- Newtonsoft.Json ([NuGet](https://www.nuget.org/packages/Newtonsoft.Json))
 - System.Net.Http ([NuGet](https://www.nuget.org/packages/System.Net.Http))
 - System.ComponentModel.Annotations ([NuGet](https://www.nuget.org/packages/System.ComponentModel.Annotations))
 
 **Library targeting the full .NET**
 
-- Newstonsoft.Json ([NuGet](https://www.nuget.org/packages/Newtonsoft.Json))
+- Newtonsoft.Json ([NuGet](https://www.nuget.org/packages/Newtonsoft.Json))
 - System.Runtime.Serialization (GAC)
 - System.ComponentModel.DataAnnotations (GAC)
 
 **Library targeting PCL 259 (Portable Class Library)**
 
-- Newstonsoft.Json ([NuGet](https://www.nuget.org/packages/Newtonsoft.Json))
+- Newtonsoft.Json ([NuGet](https://www.nuget.org/packages/Newtonsoft.Json))
 - Microsoft.Net.Http ([NuGet](https://www.nuget.org/packages/Microsoft.Net.Http))
 - Portable.DataAnnotations ([NuGet](https://www.nuget.org/packages/Portable.DataAnnotations))
 
