@@ -33,7 +33,7 @@ The important settings for loading assemblies are:
 
 **Important:** Choose the correct `Runtime` in NSwagStudio or use the `/runtime:NetCore20` setting with the NSwag.NPM package.
 
-**If some DLLs are missing because they were not published and thus not available, first try to add `%USERPROFILE%/.nuget/packages` to the `ReferencePaths` setting.**
+**If some DLLs are missing because they were not published and thus not available, first try to add `%USERPROFILE%/.nuget/packages` to the `ReferencePaths` setting ([NuGet cache locations on other platforms](http://lastexitcode.com/projects/NuGet/FileLocations/)).**
 
 **.NET Core 2.0**
 
