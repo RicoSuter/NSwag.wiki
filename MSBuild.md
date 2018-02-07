@@ -9,6 +9,8 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 </Target>
 ```
 
+**TODO: Update wiki with this: https://github.com/RSuter/NSwag/issues/1159#issuecomment-363886104**
+
 For better testability, it is recommended to create an [[NSwag Configuration Document]] (e.g. with [[NSwagStudio]]) and use: 
 
 ```xml
