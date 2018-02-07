@@ -15,6 +15,7 @@ https://github.com/RSuter/NSwag/issues/984
     - This way you can generate files into different projects
     - Source control diffing is more clear
     - Custom namespace per artifact and correct imported namespaces
+- [ ] Fix $ref loading in NJS (try to use lazy deserialization for "definitions", etc)
 
 ## NSwag v11 and NJsonSchema v9
 
