@@ -109,7 +109,7 @@ Extension code which is needed when `UseTransformOptionsMethod` or `UseTransform
 
 **HttpClass:** Http
 
-```javascript
+```typescript
 import { Observable } from 'rxjs/Observable'; // ignore
 import { Response, RequestOptionsArgs } from '@angular/http'; // ignore
 
@@ -125,7 +125,7 @@ export class MyBaseClass {
 ```
 **HttpClass:** HttpClient
 
-```
+```typescript
 export class ServiceBase {
     protected transformOptions(options: any) {
         return Promise.resolve(options);
@@ -153,8 +153,8 @@ Template for the official window.fetch API with promises.
 Required method on base class for `UseTransformResultMethod`:
 
 ```typescript
-transformResult(url: string, response: Response, callback: (response: Response) => Promise<any>): Promise<any> {
-    return callback(response);
+transformResult(url: string, response: Response, processor: (response: Response) => Promise<any>): Promise<any> {
+    return processor(response);
 }
 ```
 
