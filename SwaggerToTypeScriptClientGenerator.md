@@ -150,6 +150,14 @@ export class ServiceBase {
 
 Template for the official window.fetch API with promises.
 
+Required method on base class for `UseTransformResultMethod`:
+
+```typescript
+transformResult(url: string, response: Response, callback: (response: Response) => Promise<any>): Promise<any> {
+    return callback(response);
+}
+```
+
 ### Aurelia (based on Fetch)
 
 - Dependencies: 
