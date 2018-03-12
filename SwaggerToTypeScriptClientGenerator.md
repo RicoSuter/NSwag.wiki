@@ -55,7 +55,7 @@ Generates an AngularJS service class which uses the AngularJS http service.
 
 The **Angular** template generates an Angular 2 service to access your backend. 
 
-[[More information|SwaggerToTypeScriptClientGenerator: Angular]]
+[[More information about the Angular template|SwaggerToTypeScriptClientGenerator: Angular]]
 
 ### Fetch
 
