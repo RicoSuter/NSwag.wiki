@@ -55,6 +55,8 @@ Generates an AngularJS service class which uses the AngularJS http service.
 
 The **Angular** template generates an Angular 2 service to access your backend. 
 
+[[More information|SwaggerToTypeScriptClientGenerator Angular]]
+
 **Sample**
 
 * Client class name: DataClient
