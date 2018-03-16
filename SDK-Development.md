@@ -21,3 +21,8 @@ Now, you should clone the Git repository and open the `src/NSwag.sln` solution i
 The DTO classes (e.g. request/response classes) to JSON Schema conversion and code generation is implemented in [NJsonSchema](http://NJsonSchema.org). 
 
 Often, a code change requires changes in NJsonSchema and NSwag and thus it is nice to have all libraries in one solution (i.e. resolve NuGet references to project references). For this I use the Visual Studio extension [NuGet Reference Switcher](https://github.com/rsuter/NuGetReferenceSwitcher). To avoid problems, you should unload all .NET Core projects in the NSwag solution before switching. 
+
+# Add a new runtime
+
+- Update NSwagStudio nswag.cmd
+- TBD
