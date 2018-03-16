@@ -24,5 +24,6 @@ Often, a code change requires changes in NJsonSchema and NSwag and thus it is ni
 
 # Add a new runtime
 
-- Update NSwagStudio nswag.cmd
+- Update NSwagStudio `nswag.cmd`
+- Add new enum value to `NSwag.Commands.Runtime`
 - TBD
