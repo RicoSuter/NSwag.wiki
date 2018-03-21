@@ -3,11 +3,11 @@
 
 Both NuGet packages provide extension methods to register OWIN or ASP.NET Core middlewares: 
 
-- **app.UseSwagger(assembly, settings):** Registers the Swagger generator on a given route
-- **app.UseSwaggerUi(assembly, settings):** Registers the Swagger generator and [Swagger UI v2.x](http://swagger.io/swagger-ui/) on the given routes
-- **app.UseSwaggerUi(settings):** Registers only the [Swagger UI](http://swagger.io/swagger-ui) on the given route
-- **app.UseSwaggerUi3(settings):** Registers the Swagger generator and [Swagger UI v3.x](http://swagger.io/swagger-ui) on the given routes
-- **app.UseSwaggerReDoc(settings):** Registers the Swagger generator and [ReDoc](https://github.com/Rebilly/ReDoc) on the given routes
+- **app.UseSwagger(assembly, configure):** Registers the Swagger generator on a given route
+- **app.UseSwaggerUi(assembly, configure):** Registers the Swagger generator and [Swagger UI v2.x](http://swagger.io/swagger-ui/) on the given routes
+- **app.UseSwaggerUi(configure):** Registers only the [Swagger UI](http://swagger.io/swagger-ui) on the given route
+- **app.UseSwaggerUi3(configure):** Registers the Swagger generator and [Swagger UI v3.x](http://swagger.io/swagger-ui) on the given routes
+- **app.UseSwaggerReDoc(configure):** Registers the Swagger generator and [ReDoc](https://github.com/Rebilly/ReDoc) on the given routes
 
 The default routes to access the Swagger specification or Swagger UI: 
 
@@ -21,9 +21,9 @@ The default routes to access the Swagger specification or Swagger UI:
 When you are using the Web API to Swagger generator in an MVC web application, you may have to change the URL template to the one defined in the `Startup.cs`: 
 
 ```CSharp
-app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiSettings
+app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings => 
 {
-    DefaultUrlTemplate = "{controller}/{action}/{id?}"
+    settings.GeneratorSettings.DefaultUrlTemplate = "{controller}/{action}/{id?}"
 });
 ```
 
@@ -57,7 +57,10 @@ public class Startup
     {
         var config = new HttpConfiguration();
 
-        app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings());
+        app.UseSwaggerUi(typeof(Startup).Assembly, settings => 
+        {
+            // configure settings here
+        });
         app.UseWebApi(config);
 
         config.MapHttpAttributeRoutes();
@@ -75,7 +78,10 @@ public class Startup
     {
         var config = new HttpConfiguration();
 
-        app.UseSwagger(typeof(Startup).Assembly, new SwaggerSettings());
+        app.UseSwagger(typeof(Startup).Assembly, settings => 
+        {
+            // configure settings here
+        });
         app.UseWebApi(config);
 
         config.MapHttpAttributeRoutes();
@@ -87,7 +93,7 @@ public class Startup
 In .NET Core, the assembly can only be accessed via a call to `.GetTypeInfo()`: 
 
 ```CSharp
-app.UseSwagger(typeof(Startup).GetTypeInfo().Assembly, new SwaggerSettings());
+app.UseSwagger(typeof(Startup).GetTypeInfo().Assembly);
 ```
 
 ## 3. Configure the routing of the Swagger requests
@@ -143,9 +149,9 @@ If you want to implement more reusable code, you can also implement [[Document P
 ### Enable OAuth2 authorization
 
 ```CSharp
-app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
+app.UseSwaggerUi(typeof(Startup).Assembly, settings => 
 {
-    OAuth2Client = new OAuth2ClientSettings
+    settings.GeneratorSetttings.OAuth2Client = new OAuth2ClientSettings
     {
         ClientId = "foo",
         ClientSecret = "bar",
@@ -155,8 +161,9 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
         {
             { "foo", "bar" }
         }
-    },
-    DocumentProcessors =
+    };
+
+    settings.GeneratorSetttings.DocumentProcessors =
     {
         new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
         {
@@ -171,8 +178,9 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
                 { "write", "Write access to protected resources" }
             }
         })
-    },
-    OperationProcessors =
+    };
+
+    settings.GeneratorSetttings.OperationProcessors =
     {
         new OperationSecurityScopeProcessor("oauth2")
     }
@@ -186,9 +194,9 @@ app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
 ### Enable API Key authorization
 
 ```csharp
-app.UseSwaggerUi(typeof(Startup).Assembly, new SwaggerUiSettings
+app.UseSwaggerUi(typeof(Startup).Assembly, settings => 
 {
-    DocumentProcessors =
+    settings.GeneratorSetttings.DocumentProcessors =
     {
         new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
         {
@@ -226,8 +234,8 @@ public class Startup
     public void Configure(IApplicationBuilder app)
     {
         app.UseMvc();
-        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, new SwaggerUiSettings()
+        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings =>
         {
-            DefaultPropertyNameHandling = PropertyNameHandling.CamelCase,
+            settings.GeneratorSetttings.DefaultPropertyNameHandling = PropertyNameHandling.CamelCase;
             ...
 ```
