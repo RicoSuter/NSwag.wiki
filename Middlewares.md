@@ -23,7 +23,7 @@ When you are using the Web API to Swagger generator in an MVC web application, y
 ```CSharp
 app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings => 
 {
-    settings.GeneratorSettings.DefaultUrlTemplate = "{controller}/{action}/{id?}"
+    settings.GeneratorSettings.DefaultUrlTemplate = "{controller}/{action}/{id?}";
 });
 ```
 
@@ -132,14 +132,13 @@ Important: The routes defined in the `web.config` and the `UseSwagger/UseSwagger
 It is possible to transform the generated Swagger specification before it is served to the client: 
 
 ```CSharp
-app.UseSwagger(typeof(Startup).Assembly, 
-    new SwaggerSettings
+app.UseSwagger(typeof(Startup).Assembly, settings =>
+{
+    settings.PostProcess = document => 
     {
-        PostProcess = document => {
-            document.Info.Description = "My description"; 
-        }
-    }
-);
+        document.Info.Description = "My description"; 
+    };
+});
 ```
 
 If you want to implement more reusable code, you can also implement [[Document Processors and Operation Processors]].
@@ -163,27 +162,21 @@ app.UseSwaggerUi(typeof(Startup).Assembly, settings =>
         }
     };
 
-    settings.GeneratorSetttings.DocumentProcessors =
+    settings.GeneratorSetttings.DocumentProcessors.Add(new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
     {
-        new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
+        Type = SwaggerSecuritySchemeType.OAuth2,
+        Description = "Foo",
+        Flow = SwaggerOAuth2Flow.Implicit,
+        AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
+        TokenUrl = "https://localhost:44333/core/connect/token",
+        Scopes = new Dictionary<string,string>
         {
-            Type = SwaggerSecuritySchemeType.OAuth2,
-            Description = "Foo",
-            Flow = SwaggerOAuth2Flow.Implicit,
-            AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
-            TokenUrl = "https://localhost:44333/core/connect/token",
-            Scopes = new Dictionary<string,string>
-            {
-                { "read", "Read access to protected resources" },
-                { "write", "Write access to protected resources" }
-            }
-        })
-    };
+            { "read", "Read access to protected resources" },
+            { "write", "Write access to protected resources" }
+        }
+    }));
 
-    settings.GeneratorSetttings.OperationProcessors =
-    {
-        new OperationSecurityScopeProcessor("oauth2")
-    }
+    settings.GeneratorSetttings.OperationProcessors.Add(new OperationSecurityScopeProcessor("oauth2"));
 });
 ```
 
@@ -196,15 +189,12 @@ app.UseSwaggerUi(typeof(Startup).Assembly, settings =>
 ```csharp
 app.UseSwaggerUi(typeof(Startup).Assembly, settings => 
 {
-    settings.GeneratorSetttings.DocumentProcessors =
+    settings.GeneratorSetttings.DocumentProcessors.Add(new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
     {
-        new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
-        {
-            Type = SwaggerSecuritySchemeType.ApiKey,
-            Name = "api_key",
-            In = SwaggerSecurityApiKeyLocation.Header
-        })
-    }
+        Type = SwaggerSecuritySchemeType.ApiKey,
+        Name = "api_key",
+        In = SwaggerSecurityApiKeyLocation.Header
+    });
 });
 ```
 
