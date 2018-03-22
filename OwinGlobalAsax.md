@@ -59,9 +59,9 @@ public class WebApiApplication : System.Web.HttpApplication
 	{
 		RouteTable.Routes.MapOwinPath("swagger", app =>
 		{
-			app.UseSwaggerUi(typeof(WebApiApplication).Assembly, new SwaggerUiSettings
+			app.UseSwaggerUi(typeof(WebApiApplication).Assembly, settings => 
 			{
-				MiddlewareBasePath = "/swagger"
+				settings.MiddlewareBasePath = "/swagger"
 			});
 		});
 	
