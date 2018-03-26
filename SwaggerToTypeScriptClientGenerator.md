@@ -66,6 +66,8 @@ The **Angular** template generates an Angular 2 service to access your backend.
     - [whatwg-fetch.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/whatwg-fetch/index.d.ts)
     - [es6-promise.d.ts](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/es6-promise/index.d.ts)
 
+**Warning:** TypeScript v2.6.0 and v2.6.1 have a broken HeadersInit declaration, please use v2.6.2+ or earlier versions. 
+
 Template for the official window.fetch API with promises.
 
 Required method on base class for `UseTransformResultMethod`:
