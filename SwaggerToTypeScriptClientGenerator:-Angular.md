@@ -81,3 +81,67 @@ export class ServiceBase {
 ```
 
 [Sample project](https://github.com/NSwag/NSwag/tree/master/src/NSwag.Sample.NetCoreAngular)
+
+## Extending generated clients via Interceptor class
+
+Following example of interceptor extends generated HTTP clients adding JWT token to all generated HTTP calls.
+
+**Client should be generated with HttpClient option (Library @angular/common/http)**  
+
+Interceptor example below:
+
+```javascript
+
+import { Injectable } from '@angular/core';
+import {
+  HttpRequest,
+  HttpHandler,
+  HttpEvent,
+  HttpInterceptor
+} from '@angular/common/http';
+
+import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { Observable } from 'rxjs/Observable';
+
+@Injectable()
+export class TokenInterceptor {
+
+/**
+ * Creates an instance of TokenInterceptor.
+ * @param {OidcSecurityService} auth
+ * @memberof TokenInterceptor
+ */
+constructor(public auth: OidcSecurityService) {}
+
+/**
+ * Intercept all HTTP request to add JWT token to Headers
+ * @param {HttpRequest<any>} request
+ * @param {HttpHandler} next
+ * @returns {Observable<HttpEvent<any>>}
+ * @memberof TokenInterceptor
+ */
+intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+
+    request = request.clone({
+       setHeaders: {
+           Authorization: `Bearer ${this.auth.getToken()}`
+       }
+    });
+
+    return next.handle(request);
+  }
+}
+
+```
+
+Update providers sections in `app.module` like:
+
+```javascript
+
+ providers: [
+    HttpClientModule,
+    { provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true }
+  ],
+
+```
+
