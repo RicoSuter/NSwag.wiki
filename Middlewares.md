@@ -51,7 +51,7 @@ First, you need to install the required NSwag NuGet packages.
 Register the Swagger generator and Swagger UI: 
 
 ```csharp
-public class StartupSe
+public class Startup
 {
     public void Configuration(IAppBuilder app)
     {
