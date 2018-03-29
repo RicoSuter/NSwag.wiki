@@ -51,7 +51,7 @@ First, you need to install the required NSwag NuGet packages.
 Register the Swagger generator and Swagger UI: 
 
 ```csharp
-public class Startup
+public class StartupSe
 {
     public void Configuration(IAppBuilder app)
     {
@@ -150,7 +150,7 @@ If you want to implement more reusable code, you can also implement [[Document P
 ```CSharp
 app.UseSwaggerUi(typeof(Startup).Assembly, settings => 
 {
-    settings.GeneratorSetttings.OAuth2Client = new OAuth2ClientSettings
+    settings.GeneratorSettings.OAuth2Client = new OAuth2ClientSettings
     {
         ClientId = "foo",
         ClientSecret = "bar",
@@ -162,7 +162,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, settings =>
         }
     };
 
-    settings.GeneratorSetttings.DocumentProcessors.Add(new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
+    settings.GeneratorSettings.DocumentProcessors.Add(new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
     {
         Type = SwaggerSecuritySchemeType.OAuth2,
         Description = "Foo",
@@ -176,7 +176,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, settings =>
         }
     }));
 
-    settings.GeneratorSetttings.OperationProcessors.Add(new OperationSecurityScopeProcessor("oauth2"));
+    settings.GeneratorSettings.OperationProcessors.Add(new OperationSecurityScopeProcessor("oauth2"));
 });
 ```
 
@@ -189,7 +189,7 @@ app.UseSwaggerUi(typeof(Startup).Assembly, settings =>
 ```csharp
 app.UseSwaggerUi(typeof(Startup).Assembly, settings => 
 {
-    settings.GeneratorSetttings.DocumentProcessors.Add(new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
+    settings.GeneratorSettings.DocumentProcessors.Add(new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
     {
         Type = SwaggerSecuritySchemeType.ApiKey,
         Name = "api_key",
@@ -226,6 +226,6 @@ public class Startup
         app.UseMvc();
         app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings =>
         {
-            settings.GeneratorSetttings.DefaultPropertyNameHandling = PropertyNameHandling.CamelCase;
+            settings.GeneratorSettings.DefaultPropertyNameHandling = PropertyNameHandling.CamelCase;
             ...
 ```
