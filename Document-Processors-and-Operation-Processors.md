@@ -56,3 +56,24 @@ public void MyOperation()
 {
 
 }
+```
+
+For better usability of this construct, you can now implement your own attribute: 
+
+```CSharp
+public class MyOperationProcessorAttribute : SwaggerOperationProcessor
+{
+    public MyOperationProcessorAttribute(string param1)
+        : base(typeof(MyOperationProcessor), param1)
+    {
+
+    }
+}
+
+// usage: 
+[MyOperationProcessor]
+public void MyOperation()
+{
+
+}
+```
