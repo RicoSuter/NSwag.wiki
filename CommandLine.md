@@ -48,6 +48,14 @@ You can use variables in the document and replace them via command line. Just de
 
 As you can see, you can define the default variables with the `defaultVariables` properties and use it with `$(MyVariable)`.
 
+You can now replace the parameter via command line
+
+    run nswag.json /variables:Configuration=Release"
+
+With the [NSwag.MSBuild] package you can pass, the current `Configuration` to the document:
+
+    <Exec Command="$(NSwagExe_Core20) run nswag.json /variables:Configuration=$(Configuration)" />
+
 ## Swagger Generators
 
 To generate a Swagger specification from a Web API controller in a .NET assembly, see [[WebApiToSwaggerGenerator]] for more information:
