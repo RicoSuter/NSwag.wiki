@@ -37,7 +37,6 @@ You can use variables in the document and replace them via command line. Just de
 
 ```json
 {
-  ...
   "defaultVariables": "Configuration=Debug",
   "swaggerGenerator": {
     "webApiToSwagger": {
