@@ -31,7 +31,22 @@ To run all `.nswag` configuration documents (`*.nswag` and `nswag.json`) in the 
 
 Keep in mind that code generators are only executed when the `output` path is set. 
 
-**TODO: Document variables/placeholders: https://github.com/RSuter/NSwag/issues/1159#issuecomment-364882574**
+### Document variables
+
+You can use variables in the document and replace them via command line. Just define use a variable in the document: 
+
+```json
+{
+  ...
+  "defaultVariables": "Configuration=Debug",
+  "swaggerGenerator": {
+    "webApiToSwagger": {
+      "assemblyPaths": [
+        "bin/$(Configuration)/netcoreapp2.0/Apiverse.Web.dll"
+      ],
+```
+
+As you can see, you can define the default variables with the `defaultVariables` properties and use it with `$(MyVariable)`.
 
 ## Swagger Generators
 
