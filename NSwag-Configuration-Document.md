@@ -2,7 +2,7 @@ An .nswag configuration document describes one Swagger generator/reader (input),
 
 The available settings of the input and outputs are the same as the [[command line commands|CommandLine]]. Only generators where the "output" setting is set (i.e. code output path) are actually executed... 
 
-**TODO: Document variables/placeholders: https://github.com/RSuter/NSwag/issues/1159#issuecomment-364882574**
+In the document, you can [use variables](https://github.com/RSuter/NSwag/wiki/CommandLine#document-variables$ which can be replaced via command line.
 
 ```json
 {
