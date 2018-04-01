@@ -9,8 +9,6 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 </Target>
 ```
 
-**TODO: Update wiki with this: https://github.com/RSuter/NSwag/issues/1159#issuecomment-363886104**
-
 For better testability, it is recommended to create an [[NSwag Configuration Document]] (e.g. with [[NSwagStudio]]) and use: 
 
 ```xml
@@ -18,6 +16,20 @@ For better testability, it is recommended to create an [[NSwag Configuration Doc
     <Exec Command="$(NSwagExe) run nswag.json" />
 </Target>
 ```
+
+For .NET Core (in the sample 2.0) we recommend: 
+
+```
+<Target Name="NSwag" AfterTargets="Build">
+  <Copy SourceFiles="@(Reference)" DestinationFolder="$(OutDir)References" />
+  <Exec Command="$(NSwagExe_Core20) run nswag.json /variables:Configuration=$(Configuration)" />
+  <RemoveDir Directories="$(OutDir)References" />
+</Target>
+```
+
+More information on [nswag run](https://github.com/RSuter/NSwag/wiki/CommandLine#execute-nswag-configuration-document). 
+
+**Runtime:**
 
 If you need to run the NSwag command line in x86 mode, use the `$(NSwagExe_x86)` placeholder.
 For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` (e.g. `$(NSwagExe_Core20)` for .NET Core 2.0) should be used instead of `$(NSwagExe)`.
