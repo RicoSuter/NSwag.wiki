@@ -23,6 +23,7 @@
 ## Specification
 
 - [[SwaggerDocument]] class: The .NET class describing a Swagger specification
+- [[OpenApi 3 support]]
 
 ## Swagger Generation
 
