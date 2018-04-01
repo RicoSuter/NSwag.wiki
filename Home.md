@@ -47,6 +47,7 @@ The Swagger generators use the JSON Schema generator from the [NJsonSchema](http
 - [Inheritance](https://github.com/NJsonSchema/NJsonSchema/wiki/Inheritance) (NJsonSchema): How to describe and generate inheritance of DTO classes.
 - [Type Mappers](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Mappers) (NJsonSchema): Type mappers allow you to generate a custom JSON Schema for a given .NET type. 
 - [Schema Processors](https://github.com/RSuter/NJsonSchema/wiki/Schema-Processors) (NJsonSchema): Post process the generation of the schema or child schemas
+- [Schema Name Generators](https://github.com/RSuter/NJsonSchema/wiki/Schema-Name-Generators) (NJsonSchema): Customize the names of schema 'definitions' keys.
 
 ## Code Generation
 
@@ -61,5 +62,4 @@ The Swagger generators use the JSON Schema generator from the [NJsonSchema](http
 **Extension points:**
 
 - [Property Name Generators](https://github.com/RSuter/NJsonSchema/wiki/Property-Name-Generators) (NJsonSchema): Customize the generation of property names. 
-- [Schema Name Generators](https://github.com/RSuter/NJsonSchema/wiki/Schema-Name-Generators) (NJsonSchema): Customize the names of schema 'definitions' keys.
 - [Type Name Generators](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Name-Generators) (NJsonSchema): Customize the way how C#/TypeScript class or interface names are generated.
