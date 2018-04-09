@@ -82,7 +82,7 @@ To populate the info (title, description, version), host, basepath, and schemes 
                          /ServiceBasePath:"/api"
                          /ServiceSchemes:"http,https"
  
-[WebApiToSwaggerCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/WebApiToSwaggerCommandBase.cs)
+[WebApiToSwaggerCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/SwaggerGeneration/WebApi/WebApiToSwaggerCommand.cs)
 
 ## Client Generators
 
@@ -100,7 +100,7 @@ Generate C# client code from a Swagger specification, see [[SwaggerToCSharpClien
                            /namespace:MyNamespace
                            /output:MyServiceClient.cs
 
-[SwaggerToCSharpClientCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/SwaggerToCSharpClientCommand.cs)
+[SwaggerToCSharpClientCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/SwaggerToCSharpClientCommand.cs)
 
 ## Generate Swagger from .NET types
 
