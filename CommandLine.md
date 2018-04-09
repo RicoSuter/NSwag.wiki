@@ -9,12 +9,12 @@ To see all available commands and parameters, run the command line application "
 
 Commands: 
 
-- [[AspNetCoreToSwaggerCommand]] (aspnetcore2swagger)
-- [[WebApiToSwaggerCommand]] (webapi2swagger)
-- [[TypesToSwaggerCommand]] (types2swagger)
-- [[SwaggerToCSharpClientCommand]] (swagger2csclient)
-- [[SwaggerToCSharpControllerCommand]] (swagger2cscontroller)
-- [[SwaggerToTypeScriptClientCommand]] (swagger2tsclient)
+- **aspnetcore2swagger**: [[AspNetCoreToSwaggerCommand]]
+- **webapi2swagger**: [[WebApiToSwaggerCommand]]
+- **types2swagger**: [[TypesToSwaggerCommand]]
+- **swagger2csclient**: [[SwaggerToCSharpClientCommand]]
+- **swagger2cscontroller**: [[SwaggerToCSharpControllerCommand]]
+- **swagger2tsclient**: [[SwaggerToTypeScriptClientCommand]]
 
 ## Execute .nswag configuration document
 
