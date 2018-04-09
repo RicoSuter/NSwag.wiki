@@ -1,3 +1,3 @@
-Support in C# with NSwag.Core.Yaml package.
+Support in C# with the `NSwag.Core.Yaml` package.
 
 The CLI and NSwagStudio should support it as input. 
