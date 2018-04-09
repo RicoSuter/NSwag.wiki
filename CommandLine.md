@@ -52,7 +52,7 @@ You can now replace the parameter via command line
 
     nswag run /variables:Configuration=Release"
 
-With the NSwag.[[MSBuild]] package you can pass, the current `Configuration` to the document:
+With the `NSwag.[[MSBuild]]` package you can pass, the current `Configuration` to the document:
 
     <Exec Command="$(NSwagExe_Core20) run nswag.json /variables:Configuration=$(Configuration)" />
 
