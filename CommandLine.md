@@ -9,6 +9,7 @@ To see all available commands and parameters, run the command line application "
 
 Commands: 
 
+- [[AspNetCoreToSwaggerCommand]] (aspnetcore2swagger)
 - [[WebApiToSwaggerCommand]] (webapi2swagger)
 - [[TypesToSwaggerCommand]] (types2swagger)
 - [[SwaggerToCSharpClientCommand]] (swagger2csclient)
