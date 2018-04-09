@@ -1,4 +1,4 @@
-An .nswag configuration document describes one Swagger generator/reader (input), and multiple client code generators (outputs). This configuration can be easily created and executed with [[NSwagStudio]]. 
+An .nswag configuration document (usually nswag.json or *.nswag) describes one Swagger generator/reader (input), and multiple client code generators (outputs). This configuration can be easily created and executed with [[NSwagStudio]]. 
 
 The available settings of the input and outputs are the same as the [[command line commands|CommandLine]]. Only generators where the "output" setting is set (i.e. code output path) are actually executed... 
 
