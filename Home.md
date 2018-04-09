@@ -24,6 +24,7 @@
 
 - [[SwaggerDocument]] class: The .NET class describing a Swagger specification
 - [[OpenApi 3 support]]
+- [[YAML support]]
 
 ## Swagger Generation
 
