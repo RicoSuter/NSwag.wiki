@@ -16,6 +16,28 @@ public class MyDocumentProcessor : IDocumentProcessor
 }
 ```
 
+### Sample: Add additional types from an assembly
+
+```CSharp
+public class MyDocumentProcessor : IDocumentProcessor
+{
+    public async Task ProcessAsync(DocumentProcessorContext context)
+    {
+        var assembly = GetType().GetTypeInfo().Assembly;
+        var types = assembly.ExportedTypes
+            .Where(t => t.FullName.StartsWith("MyNamespace.") && t.GetTypeInfo().IsClass);
+
+        foreach (var type in types)
+        {
+            if (!context.SchemaResolver.HasSchema(type, false))
+            {
+                await context.SchemaGenerator.GenerateAsync(type, null, context.SchemaResolver);
+            }
+        }
+    }
+}
+```
+
 ## Operation Processors
 
 - [NSwag tutorial: Implement a custom operation processor to define ReDoc code samples
