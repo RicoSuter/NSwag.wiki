@@ -29,6 +29,7 @@ When generating a Swagger specification for an ASP.NET Core application, set the
 - Action methods:
     - `RouteAttribute` and `ActionNameAttribute` on the action method, with support for Route constraints (e.g. `[Route("users/{id:int}"]`)
     - `DescriptionAttribute` on the action method (used as Swagger operation 'Description')
+    - One or more `ProducesResponseTypeAttribute` on the action method
     - HTTP verb attributes: 
         - `AcceptVerbsAttribute`
         - `HttpGetAttribute`
