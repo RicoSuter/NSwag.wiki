@@ -50,7 +50,7 @@ As you can see, you can define the default variables with the `defaultVariables`
 
 You can now replace the parameter via command line
 
-    nswag run /variables:Configuration=Release"
+    nswag run /variables:Configuration=Release
 
 With the [[NSwag.MSBuild|MSBuild]] package you can pass, the current `Configuration` to the document:
 
