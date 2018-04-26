@@ -28,7 +28,7 @@
 - [Generate an Angular 2 TypeScript client from an existing ASP.NET Web API web assembly](https://blog.rsuter.com/nswag-tutorial-generate-an-angular-2-typescript-client-from-an-existing-asp-net-web-api-web-assembly/)
 - [Implement a custom operation processor to define ReDoc code samples](https://blog.rsuter.com/nswag-tutorial-implement-a-custom-operation-processor-to-define-redoc-code-samples/)
 
-## The Swagger/OpenAPI document
+## Swagger/OpenAPI Document
 
 - [[SwaggerDocument]] class: The .NET class describing a Swagger specification
 - [[OpenApi 3 support]]
@@ -75,7 +75,7 @@ You can customize the Swagger generator with the following extension points of N
 - [[SwaggerToCSharpClientGenerator]]: Generate CSharp clients
 - [[SwaggerToCSharpControllerGenerator]]: Generate CSharp Web API controllers (contract first/schema first development)
 
-**Customizations:**
+### Customizations
 
 - [Property Name Generators](https://github.com/RSuter/NJsonSchema/wiki/Property-Name-Generators) (NJsonSchema): Customize the generation of property names. 
 - [Type Name Generators](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Name-Generators) (NJsonSchema): Customize the way how C#/TypeScript class or interface names are generated.
