@@ -41,7 +41,7 @@
 - [[AspNetCoreToSwaggerGenerator]] (experimental)
 - [[WebApiToSwaggerGenerator]]: Generate a Swagger specification from Web API controller classes
 - [[WebApiAssemblyToSwaggerGenerator]]: Generate a Swagger specification from a Web API assembly
-    - [[Assembly loading]]
+    - [[Assembly loading]] instructions (required for CLI usage)
 
 The Swagger generators use the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project: 
 
