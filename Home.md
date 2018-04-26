@@ -2,16 +2,24 @@
 
 ## Ways to use the toolchain
 
+**Automated/CLI:**
+
 - [[Command Line|CommandLine]] (via NPM or MSI Installer)
-- [[NSwagStudio]] (Windows GUI)
-    - Edit [[.nswag configuration files|NSwag Configuration Document]] which can be executed via command line 
-    - Swagger specification via URL or from a .NET assembly (no running web app needed)
+- Run as part of the [[MSBuild]] process
+- ([[T4 templates|T4]])
+
+**ASP.NET (Core) Middlewares:**
+
 - ASP.NET HTTP Middlewares
     - [[Swagger and Swagger UI OWIN and ASP.NET Core Middlewares|Middlewares]]
     - [[How to use the OWIN Middlewares in Global.asax|OwinGlobalAsax]]
     - [[Enable full exception serialization (JsonExceptionFilterAttribute)|JsonExceptionFilterAttribute]]
-- Run as part of the [[MSBuild]] process
-- [[T4 templates|T4]]
+
+**GUI:**
+
+- [[NSwagStudio]] (Windows GUI)
+    - Edit [[.nswag configuration files|NSwag Configuration Document]] which can be executed via command line 
+    - Swagger specification via URL or from a .NET assembly (no running web app needed)
 
 ## Tutorials
 
@@ -43,7 +51,7 @@ The Swagger generators use the JSON Schema generator from the [NJsonSchema](http
 - [Enums](https://github.com/NJsonSchema/NJsonSchema/wiki/Enums) (NJsonSchema)
 - [Inheritance](https://github.com/NJsonSchema/NJsonSchema/wiki/Inheritance) (NJsonSchema): How to describe and generate inheritance of DTO classes.
 
-## Extension points
+## Customizations
 
 **Swagger generation:**
 
