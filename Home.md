@@ -75,7 +75,7 @@ You can customize the Swagger generator with the following extension points of N
 - [[SwaggerToCSharpClientGenerator]]: Generate CSharp clients
 - [[SwaggerToCSharpControllerGenerator]]: Generate CSharp Web API controllers (contract first/schema first development)
 
-**Extension points:**
+**Customizations:**
 
 - [Property Name Generators](https://github.com/RSuter/NJsonSchema/wiki/Property-Name-Generators) (NJsonSchema): Customize the generation of property names. 
 - [Type Name Generators](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Name-Generators) (NJsonSchema): Customize the way how C#/TypeScript class or interface names are generated.
