@@ -51,7 +51,7 @@ The Swagger generators use the JSON Schema generator from the [NJsonSchema](http
 - [Enums](https://github.com/NJsonSchema/NJsonSchema/wiki/Enums) (NJsonSchema)
 - [Inheritance](https://github.com/NJsonSchema/NJsonSchema/wiki/Inheritance) (NJsonSchema): How to describe and generate inheritance of DTO classes.
 
-## Customizations
+### Customizations
 
 **Swagger generation:**
 
