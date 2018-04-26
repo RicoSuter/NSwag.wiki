@@ -4,8 +4,8 @@
 
 **Automated/CLI:**
 
-- [[Command Line|CommandLine]] (via NPM or MSI Installer)
 - Run as part of the [[MSBuild]] process
+- [[Command Line|CommandLine]] (via NPM or MSI Installer)
 - ([[T4 templates|T4]])
 
 **ASP.NET (Core) Middlewares:**
