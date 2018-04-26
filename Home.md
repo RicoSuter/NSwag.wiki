@@ -67,7 +67,7 @@ You can customize the Swagger generator with the following extension points of N
 
 ## Code Generation
 
-- [[Templates]]
+- [[Templates]]: Modify or extend the code generator templates. 
 
 **Available code generators:**
 
