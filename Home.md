@@ -35,12 +35,6 @@
 - [[WebApiAssemblyToSwaggerGenerator]]: Generate a Swagger specification from a Web API assembly
     - [[Assembly loading]]
 
-**Customizations and extension points:**
-
-You can customize the Swagger generator with the following extension points of NSwag: 
-
-- [[Document Processors and Operation Processors]]
-
 The Swagger generators use the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project: 
 
 - [JsonSchemaGenerator](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) (NJsonSchema): Generates schemas from .NET classes
@@ -48,6 +42,17 @@ The Swagger generators use the JSON Schema generator from the [NJsonSchema](http
     - The `NSwag.AspNetCore` NuGet package automatically installs the required NuGet packages for reading XML Documentation. 
 - [Enums](https://github.com/NJsonSchema/NJsonSchema/wiki/Enums) (NJsonSchema)
 - [Inheritance](https://github.com/NJsonSchema/NJsonSchema/wiki/Inheritance) (NJsonSchema): How to describe and generate inheritance of DTO classes.
+
+## Extension points
+
+**Swagger generation:**
+
+You can customize the Swagger generator with the following extension points of NSwag: 
+
+- [[Document Processors and Operation Processors]]
+
+**Schema processing:**
+
 - [Type Mappers](https://github.com/NJsonSchema/NJsonSchema/wiki/Type-Mappers) (NJsonSchema): Type mappers allow you to generate a custom JSON Schema for a given .NET type. 
 - [Schema Processors](https://github.com/RSuter/NJsonSchema/wiki/Schema-Processors) (NJsonSchema): Post process the generation of the schema or child schemas
 - [Schema Name Generators](https://github.com/RSuter/NJsonSchema/wiki/Schema-Name-Generators) (NJsonSchema): Customize the names of schema 'definitions' keys.
