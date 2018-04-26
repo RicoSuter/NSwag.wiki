@@ -6,7 +6,7 @@
 
 - Run as part of the [[MSBuild]] process
 - [[Command Line|CommandLine]] (via NPM or MSI Installer)
-- ([[T4 templates|T4]])
+- ([[T4 templates|T4]]) (outdated, not recommended)
 
 **ASP.NET (Core) Middlewares:**
 
