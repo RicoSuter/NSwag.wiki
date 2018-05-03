@@ -93,7 +93,7 @@ public class MyOperationProcessorAttribute : SwaggerOperationProcessor
 }
 
 // usage: 
-[MyOperationProcessor]
+[MyOperationProcessor(“Foo”)]
 public void MyOperation()
 {
 
