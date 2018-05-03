@@ -13,3 +13,5 @@ To load a specification from a string use:
 var specificationJson = "{ ... }";
 var document = await SwaggerDocument.FromJsonAsync(specificationJson);
 ```
+
+See also [[OpenAPI 3 support]].
