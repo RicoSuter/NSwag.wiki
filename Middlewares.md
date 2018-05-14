@@ -231,3 +231,5 @@ public class Startup
             settings.GeneratorSettings.DefaultPropertyNameHandling = PropertyNameHandling.CamelCase;
             ...
 ```
+
+(This is not needed with `app.UseSwaggger*WithApiExplorer()`)
