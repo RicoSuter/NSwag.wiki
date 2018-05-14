@@ -5,6 +5,7 @@ This roadmap may change.
 https://github.com/RSuter/NSwag/issues/984
 
 - [ ] **Support for OpenAPI/Swagger 3.0**: https://github.com/RSuter/NSwag/issues/945
+- [ ] **Use Api Explorer (ASP.NET Core): https://github.com/RSuter/NSwag/issues/999
 - [x] **New template engine**: Use [DotLiquid](https://github.com/dotliquid/dotliquid) as template engine instead of T4 (.NET Standard 1.3): 
     - Clean up template models as they "officially" become public API
     - Add more extension points and add support for file-based template overrides (for much more customizations)
