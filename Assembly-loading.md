@@ -34,7 +34,7 @@ The important settings for loading assemblies are:
 
 - **AssemblyPaths:** Specifies the paths to DLLs (usually only one) where the controller types are found. All required dependent assemblies are looked up in the same directory or subdirectories. 
 - **ReferencePaths:** Specifies paths to directories where additional dependent assemblies are looked up. 
-- **ConfigurationPath:** The path to the app.config or web.config, this is usually not needed but may avoid problems if binding redirects are needed
+- **ConfigurationPath:** The path to the app.config or web.config, this is usually not needed but may avoid problems if binding redirects are required
 
 # .NET Core
 
