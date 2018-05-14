@@ -10,7 +10,7 @@ then the selected assemblies are loaded in a separate AppDomain (when host is ru
 
 This is required to generate the OpenAPI specification outside of a running ASP.NET process, i.e. it can be generated externally (e.g. via command line). However, this process may be tricky - for example, because some required DLLs are missing or NSwag runs with newer versions of libraries than the loaded Web API or ASP.NET Core assembly. To avoid problems with this process, you should use the NSwag binary of the same runtime as the assembly to load. 
 
-NSwagStudio internally starts one of the NSwag command line binaries depending of the selected `Runtime` (the default uses the same runtime as NSwagStudio - i.e. WinX64 or WinX86 - or the running exe). With the [[CommandLine|NSwag.NPM]] package, you can select the runtime with the `/runtime:WinX64` setting. The package [[MSBuild|NSwag.MSBuild]] provides different variables to access a specific binary. 
+NSwagStudio internally starts one of the NSwag command line binaries depending of the selected `Runtime` (the default uses the same runtime as NSwagStudio - i.e. WinX64 or WinX86 - or the running exe). With the [[NSwag.NPM]] package, you can select the runtime with the `/runtime:WinX64` setting. The package [[NSwag.MSBuild]] provides different variables to access a specific binary. 
 
 This page gives you some tips how to properly configure NSwag to load assemblies: 
 
