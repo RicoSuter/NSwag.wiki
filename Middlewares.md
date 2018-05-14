@@ -62,6 +62,8 @@ public class Startup
         app.UseSwaggerUi(typeof(Startup).Assembly, settings => 
         {
             // configure settings here
+            // settings.GeneratorSettings.*: Generator settings and extension points
+            // settings.*: Routing and UI settings
         });
         app.UseWebApi(config);
 
