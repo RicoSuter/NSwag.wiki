@@ -1,6 +1,6 @@
 When a Swagger specification is generated with either the 
 
-- [[WebApiAssemblyToSwaggerGenerator]], 
+- [[WebApiAssemblyToSwaggerGenerator]] ([[WebApiToSwaggerCommand]]), 
 - [[AspNetCoreToSwaggerGenerator]] or 
 - [[AssemblyTypeToSwaggerGenerator]] 
 
