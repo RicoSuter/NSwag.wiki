@@ -1,5 +1,6 @@
 - **Package:** NSwag.SwaggerGeneration.WebApi
 - **Settings:** [[WebApiToSwaggerGeneratorSettings]]
+- **Usage:** Code (below), [[Middlewares|AddSwagger()]]
 
 The `WebApiToSwaggerGenerator` class is used to generate a Swagger specification from ASP.NET Web API controllers: 
 
