@@ -41,10 +41,12 @@ For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` (e.g. `$(NS
 - NSwagExe_Core10
 - NSwagExe_Core11
 - NSwagExe_Core20
+- NSwagExe_Core21
 - NSwagDir
 - NSwagDir_Core10
 - NSwagDir_Core11
 - NSwagDir_Core20
+- NSwagDir_Core21
 
 [NSwag.MSBuild.props](https://github.com/RSuter/NSwag/blob/master/src/NSwag.MSBuild/NSwag.MSBuild.props)
 
