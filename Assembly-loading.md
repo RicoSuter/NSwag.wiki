@@ -1,7 +1,7 @@
 When a Swagger specification is generated with either the 
 
-- [[WebApiAssemblyToSwaggerGenerator]] ([[WebApiToSwaggerCommand]]), 
-- [[AspNetCoreToSwaggerGenerator]] or 
+- [[WebApiAssemblyToSwaggerGenerator]]/[[WebApiToSwaggerCommand]], 
+- [[AspNetCoreToSwaggerCommnad]] or 
 - [[AssemblyTypeToSwaggerGenerator]] 
 
 then the selected assemblies are loaded in a separate AppDomain (when host is running on full .NET) or AssemblyLoadContext (running on .NET Core) to avoid assembly conflicts. 
