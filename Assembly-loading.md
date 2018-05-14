@@ -1,5 +1,3 @@
-**Updated for NSwag v11.8+**
-
 When a Swagger specification is generated with either the [[WebApiAssemblyToSwaggerGenerator]] or [[AssemblyTypeToSwaggerGenerator]] then the selected assemblies are loaded in a separate AppDomain (full .NET) or AssemblyLoadContext (.NET Core) to avoid assembly conflicts. 
 
 This is required to produce the Swagger spec outside of a running ASP.NET process, i.e. it can be generated externally (e.g. via command line). However, this process may be tricky - for example because some required DLLs are missing or NSwag runs with newer versions of libraries than the loaded Web API assembly. To avoid problems with this process, you should use the NSwag binary of the same type as the assembly to load. 
