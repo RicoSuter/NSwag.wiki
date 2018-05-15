@@ -4,4 +4,8 @@ The NSwag serializer supports Swagger 2.0 and OpenApi 3.0. This works by mapping
 
 The version dependent properties: [SwaggerDocument.Serialization.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Core/SwaggerDocument.Serialization.cs#L29)
 
+Some sample Swagger 2.0 and OpenAPI 3.0 specifications can be compared here: https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore20/Output
+
+To update, just start the sample app and run `Update-SwaggerSpecs.ps1`.
+
 Epic tracking the OpenApi 3 support: https://github.com/RSuter/NSwag/issues/945
