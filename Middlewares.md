@@ -62,10 +62,13 @@ public class Startup
     public void Configure(IApplicationBuilder app)
     {
         app.UseMvc();
+        
+        // Either use the reflection based generator for ASP.NET or ASP.NET Core:
         app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings =>
         {
             ...
 
+        // or use the new API Explorer based generator (ASP.NET Core only)
         app.UseSwaggerUiWithApiExplorer(settings =>
         {
             ...
