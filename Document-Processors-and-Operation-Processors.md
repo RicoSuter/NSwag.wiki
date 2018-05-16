@@ -71,14 +71,8 @@ public class MyOperationProcessor : IOperationProcessor
 You can register the custom `IOperationProcessor` to transform each operation:
 
 ```CSharp
-app.UseSwagger(typeof(Startup).Assembly, 
-    new SwaggerSettings
-    {
-        OperationProcessors = 
-        {
-            new MyOperationProcessor()
-        }
-    }
+app.UseSwagger(typeof(Startup).Assembly, settings => 
+    settings.GeneratorSettings.OperationProcessors.Add(new MyOperationProcessor())
 );
 ```
 
