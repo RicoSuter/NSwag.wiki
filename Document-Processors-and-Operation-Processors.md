@@ -45,7 +45,7 @@ public class MyDocumentProcessor : IDocumentProcessor
 
 Execution order: 
 
-1. All operations from `settings.OperationProcessors` (contains the default processors which add generate parameters, responses, etc.)
+1. All operations from `settings.OperationProcessors` (contains the default processors which generate parameters, responses, etc.)
 2. `SwaggerOperationProcessorAttribute` on controller class
 3. `SwaggerOperationProcessorAttribute` on operation method
 
