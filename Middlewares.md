@@ -10,6 +10,7 @@ Both NuGet packages provide extension methods to register OWIN or ASP.NET Core m
 - **app.UseSwaggerReDoc(configure):** Registers the Swagger generator and [ReDoc](https://github.com/Rebilly/ReDoc) on the given routes
 - **app.UseSwagggerWithApiExplorer()**
 - **app.UseSwaggger*WithApiExplorer()**: Experimental generators which use the ASP.NET Core API Explorer
+    - These methods will use the new [[AspNetCoreToSwaggerGenerator]] and require to register some services with `services.AddSwagger()`
 
 The default routes to access the Swagger specification or Swagger UI: 
 
