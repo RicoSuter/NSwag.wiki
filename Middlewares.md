@@ -42,7 +42,6 @@ app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings =>
 
 See also: 
 - [[OWIN Middleware in Global.asax|OwinGlobalAsax]]
-- [Integrate with Asp.NET Core](#integrate-with-aspnet-core)
 
 ## 1. Install required NuGet packages
 
@@ -59,7 +58,31 @@ First, you need to install the required NSwag NuGet packages.
 
 ## 2. Register the middleware
 
-Register the Swagger generator and Swagger UI: 
+### ASP.NET Core
+
+```csharp
+public class Startup
+{
+    ...
+
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddSwagger(); // only needed for the UseSwaggger*WithApiExplorer() methods (below)
+    }
+
+    public void Configure(IApplicationBuilder app)
+    {
+        app.UseMvc();
+        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings =>
+        {
+            ...
+
+        app.UseSwaggerUiWithApiExplorer(settings =>
+        {
+            ...
+```
+
+### ASP.NET OWIN
 
 ```csharp
 public class Startup
@@ -101,12 +124,6 @@ public class Startup
         config.EnsureInitialized();
     }
 }
-```
-
-In .NET Core, the assembly can only be accessed via a call to `.GetTypeInfo()`: 
-
-```CSharp
-app.UseSwagger(typeof(Startup).GetTypeInfo().Assembly);
 ```
 
 ## 3. Configure the routing of the Swagger requests
@@ -222,25 +239,3 @@ new OAuth2ClientSettings
     ClientSecret = "\" + prompt('Please enter ClientSecret: ') + \""
 }
 ```
-
-# Platforms
-
-## Integrate with Asp.NET Core
-
-For Asp.NET Core you need to enable CamelCase JSON property name handling: 
-
-```csharp
-public class Startup
-{
-    ...
-
-    public void Configure(IApplicationBuilder app)
-    {
-        app.UseMvc();
-        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings =>
-        {
-            settings.GeneratorSettings.DefaultPropertyNameHandling = PropertyNameHandling.CamelCase;
-            ...
-```
-
-(This is not needed with `app.UseSwaggger*WithApiExplorer()`)
