@@ -43,6 +43,12 @@ public class MyDocumentProcessor : IDocumentProcessor
 - [NSwag tutorial: Implement a custom operation processor to define ReDoc code samples
 ](https://blog.rsuter.com/nswag-tutorial-implement-a-custom-operation-processor-to-define-redoc-code-samples/)
 
+Execution order: 
+
+1. All operations from settings.OperationProcessors (contains the default processors which add generate parameters, responses, etc.)
+2. SwaggerOperationProcessorAttribute on controller class
+3. SwaggerOperationProcessorAttribute on operation method
+
 To implement a custom operation processor, just create a class which implements the interface `IOperationProcessor`: 
 
 ```CSharp
