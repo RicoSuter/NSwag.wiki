@@ -5,7 +5,7 @@ Both NuGet packages provide extension methods to register OWIN or ASP.NET Core m
 
 **Swagger only:**
 
-- `app.UseSwagger(assembly, configure):** Registers the Swagger generator on a given route
+- `app.UseSwagger(assembly, configure):` Registers the Swagger generator on a given route
 
 **Swagger and Swagger UI:**
 
