@@ -27,17 +27,6 @@ The default routes to access the Swagger specification or Swagger UI:
 
 [Sample project](https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore20)
 
-## Usage with a custom default URL template
-
-When you are using the Web API to Swagger generator in an MVC web application, you may have to change the URL template to the one defined in the `Startup.cs`: 
-
-```CSharp
-app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings => 
-{
-    settings.GeneratorSettings.DefaultUrlTemplate = "{controller}/{action}/{id?}";
-});
-```
-
 # Integration
 
 See also: 
@@ -156,6 +145,17 @@ Important: The routes defined in the `web.config` and the `UseSwagger/UseSwagger
 ```
 
 # Customization
+
+## Usage with a custom default URL template
+
+When you are using the Web API to Swagger generator in an MVC web application, you may have to change the URL template to the one defined in the `Startup.cs`: 
+
+```CSharp
+app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings => 
+{
+    settings.GeneratorSettings.DefaultUrlTemplate = "{controller}/{action}/{id?}";
+});
+```
 
 ## Post process the served Swagger specification
 
