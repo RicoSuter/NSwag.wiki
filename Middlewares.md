@@ -118,13 +118,11 @@ public class Startup
 }
 ```
 
-## 3. Configure the routing of the Swagger requests
+**Configure the routing of the Swagger requests**
 
 There are two ways to do this:
 
 **a) Pipe all request to the .NET pipeline**
-
-**This is not required in ASP.NET Core**
 
 In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true` so that all requests are piped to ASP.NET: 
     
