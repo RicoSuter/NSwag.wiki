@@ -2,6 +2,8 @@ Document and operation processors are used to transform a Swagger document or Sw
 
 See also [Schema Processors](https://github.com/RSuter/NJsonSchema/wiki/Schema-Processors).
 
+Custom processors can be added on the settings object, e.g. `settings.GeneratorSettings.OperationProcessors.Add(new MyProcessor())` (`settings` is the middleware settings instance here). 
+
 ## Document Processors
 
 The document processors are executed after the Swagger document has been completely generated. Operation processors are specified on the Swagger generator settings or as command parameters.
