@@ -181,7 +181,7 @@ If you want to implement more reusable code, you can also implement [[Document P
 ```CSharp
 app.UseSwaggerUi(typeof(Startup).Assembly, settings => 
 {
-    settings.GeneratorSettings.OAuth2Client = new OAuth2ClientSettings
+    settings.OAuth2Client = new OAuth2ClientSettings
     {
         ClientId = "foo",
         ClientSecret = "bar",
