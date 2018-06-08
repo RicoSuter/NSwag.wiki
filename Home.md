@@ -38,9 +38,11 @@
 
 **Available Swagger generators:**
 
-- [[AspNetCoreToSwaggerGenerator]] (ASP.NET Core only): Generate a Swagger specification from ASP.NET Core controllers via API Explorer: 
+- [[AspNetCoreToSwaggerGenerator]] (ASP.NET Core only): 
+    - Generate a Swagger specification from ASP.NET Core controllers via API Explorer: 
     - `UseSwaggerWithApiExplorer()`, `UseSwaggerUi3WithApiExplorer()`, etc.
-- [[WebApiToSwaggerGenerator]] (supports ASP.NET and ASP.NET Core): Generate a Swagger specification for Web API controller classes (Reflection based): 
+- [[WebApiToSwaggerGenerator]] (supports ASP.NET and ASP.NET Core): 
+    - Generate a Swagger specification for Web API controller classes (Reflection based): 
     - `UseSwagger()`, `UseSwaggerUi3()`, etc.
 - [[WebApiAssemblyToSwaggerGenerator]]: Generate a Swagger specification from a Web API assembly
     - [[Assembly loading]] instructions (required for CLI usage)
