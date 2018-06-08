@@ -9,4 +9,4 @@ The generator uses the [[WebApiToSwaggerGenerator]] generator to produce the Swa
 
 More information about the [[Assembly loading]].
 
-This command is called by NSwagStudio and NSwag.exe (command line tool, NPM, NSwag.MSBuild) to load assemblies and generate Swagger specs. 
+This command is called by NSwagStudio and NSwag.exe (command line tool, NPM, NSwag.MSBuild) to load assemblies and generate Swagger specs (webapi2swagger command). 
