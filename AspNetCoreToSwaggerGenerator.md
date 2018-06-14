@@ -2,6 +2,8 @@
 - **Settings:** [[AspNetCoreToSwaggerGeneratorSettings]]
 - **Usage:** Code (below), [[AddSwaggerWithApiExplorer()|Middlewares]]
 
-This generator can be used via middleware or CLI (project or assembly).
+This generator uses the ASP.NET Core API Explorer service to generate specs and will eventually supersede the reflection based generator [[WebApiToSwaggerGenerator]]. It is recommended to use this generator for new projects and also start migrating existing projects. 
+
+The generator can be used via middleware or CLI (project or assembly).
 
 Epic: https://github.com/RSuter/NSwag/issues/999
