@@ -20,6 +20,8 @@ To generate the Swagger specification for Web API controllers in an external .NE
 
 **ASP.NET Core**
 
+**Important: This reflection based generator will eventually be deprecated by the new APi Explorer based generator [[AspNetCoreToSwaggerGenerator]]!**
+
 When generating a Swagger specification for an ASP.NET Core application, set the `IsAspNetCore` setting to true. 
 
 ## Supported ASP.NET Web API attributes
