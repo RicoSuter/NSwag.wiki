@@ -174,6 +174,10 @@ app.UseSwagger(typeof(Startup).Assembly, settings =>
 
 If you want to implement more reusable code, you can also implement [[Document Processors and Operation Processors]].
 
+## Generate multiple Swagger specifications
+
+https://github.com/RSuter/NSwag/issues/1393#issuecomment-401747882
+
 ## Enable authorization in generator and Swagger UI
 
 ### Enable OAuth2 authorization
