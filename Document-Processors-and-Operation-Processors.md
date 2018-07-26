@@ -89,7 +89,7 @@ public void MyOperation()
 For better usability of this construct, you can now implement your own attribute: 
 
 ```CSharp
-public class MyOperationProcessorAttribute : SwaggerOperationProcessor
+public class MyOperationProcessorAttribute : SwaggerOperationProcessorAttribute
 {
     public MyOperationProcessorAttribute(string param1)
         : base(typeof(MyOperationProcessor), param1)
