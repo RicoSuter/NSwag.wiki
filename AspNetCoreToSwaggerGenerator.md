@@ -6,6 +6,8 @@ This generator uses the [ASP.NET Core API Explorer](https://andrewlock.net/intro
 
 The generator can be used via middleware or CLI (project or assembly).
 
+**Important:** If you run this generator via NSwag.MSBuild as part of your csproj build (after build target), you need to set NoBuild to true to avoid endless build recursions...
+
 **The generator exposes the same extension points and behavior as the [[WebApiToSwaggerGenerator]]:**
 
 - [NSwag specific attributes](https://github.com/RSuter/NSwag/wiki/WebApiToSwaggerGenerator#additionally-supported-attributes)
