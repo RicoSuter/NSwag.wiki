@@ -4,7 +4,7 @@
 The following code generates the C# client code and DTO classes from a given Swagger specification: 
 
 ```cs
-var document = SwaggerDocument.FromJson("...");
+var document = await SwaggerDocument.FromJsonAsync("...");
 
 var settings = new SwaggerToCSharpClientGeneratorSettings
 {
