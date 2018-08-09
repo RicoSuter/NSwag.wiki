@@ -21,7 +21,7 @@ For .NET Core (in the sample 2.0) we recommend:
 
 ```xml
 <Target Name="NSwag" AfterTargets="Build">
-  <Copy SourceFiles="@(Reference)" DestinationFolder="$(OutDir)References" />
+  <Copy SourceFiles="@(ReferencePath)" DestinationFolder="$(OutDir)References" />
   <Exec Command="$(NSwagExe_Core20) run nswag.json /variables:Configuration=$(Configuration)" />
   <RemoveDir Directories="$(OutDir)References" />
 </Target>
