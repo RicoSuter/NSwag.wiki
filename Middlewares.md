@@ -27,6 +27,8 @@ The default routes to access the Swagger specification or Swagger UI:
 
 [Sample project](https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore20)
 
+**TODO**: Document how to render single UI with multiple routes: https://github.com/RSuter/NSwag/issues/1525#issuecomment-412039903
+
 # Integration
 
 See also: 
