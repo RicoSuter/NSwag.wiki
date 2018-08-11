@@ -61,7 +61,7 @@ public class WebApiApplication : System.Web.HttpApplication
 		{
 			app.UseSwaggerUi(typeof(WebApiApplication).Assembly, settings => 
 			{
-				settings.MiddlewareBasePath = "/swagger"
+				settings.MiddlewareBasePath = "/swagger";
 			});
 		});
 	
