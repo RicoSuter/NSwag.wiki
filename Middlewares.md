@@ -40,14 +40,14 @@ See also:
 
 First, you need to install the required NSwag NuGet packages. 
 
-**OWIN ASP.NET Middleware: Full .NET 4.5+ Framework**: 
-
-- [NSwag.AspNet.Owin](https://www.nuget.org/packages/NSwag.AspNet.Owin)
-
 **ASP.NET Core Middleware: .NETStandard 1.6+, .NET Core and .NET 4.5.1+:** 
 
 - [NSwag.AspNetCore](https://www.nuget.org/packages/NSwag.AspNetCore)
 - If you are using .NET Core 2.0, you need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles) in v2.x
+
+**ASP.NET (OWIN) Middleware: Full .NET 4.5+ Framework**: 
+
+- [NSwag.AspNet.Owin](https://www.nuget.org/packages/NSwag.AspNet.Owin)
 
 ## 2. Register the middleware
 
@@ -67,18 +67,17 @@ public class Startup
     {
         app.UseMvc();
         
-        // Either use the reflection based generator for ASP.NET or ASP.NET Core:
-        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings =>
+        // Either use the new API Explorer based generator (ASP.NET Core only):
+        app.UseSwaggerUiWithApiExplorer(settings =>
         {
             ...
-
-        // or use the new API Explorer based generator (ASP.NET Core only)
-        app.UseSwaggerUiWithApiExplorer(settings =>
+        // or use the reflection based generator for ASP.NET or ASP.NET Core:
+        app.UseSwaggerUi(typeof(Startup).GetTypeInfo().Assembly, settings =>
         {
             ...
 ```
 
-### ASP.NET OWIN
+### ASP.NET (OWIN)
 
 ```csharp
 public class Startup
@@ -152,6 +151,8 @@ Important: The routes defined in the `web.config` and the `UseSwagger/UseSwagger
 # Customization
 
 ## Usage with a custom default URL template
+
+**Important:** This is not supported in the new API Explorer based generator.
 
 When you are using the Web API to Swagger generator in an MVC web application, you may have to change the URL template to the one defined in the `Startup.cs`: 
 
