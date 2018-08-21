@@ -7,7 +7,7 @@ Both NuGet packages provide extension methods to register OWIN or ASP.NET Core m
 
 - `app.UseSwagggerWithApiExplorer(configure)` (Swagger spec only)
 - `app.UseSwaggger*WithApiExplorer(configure)` (Swagger spec **and** Swagger UI/ReDoc): New generators which use the ASP.NET Core API Explorer
-    - **Important:** These methods will use the new [[AspNetCoreToSwaggerGenerator]] and require to register some services with `services.AddSwagger()`
+- **Important:** These methods will use the new [[AspNetCoreToSwaggerGenerator]] and require to register some services with `services.AddSwagger()`
 
 **Using the old reflection based ASP.NET Core and ASP.NET generator:**
 
