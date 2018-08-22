@@ -43,7 +43,7 @@ First, you need to install the required NSwag NuGet packages.
 **ASP.NET Core Middleware: .NETStandard 1.6+, .NET Core and .NET 4.5.1+:** 
 
 - [NSwag.AspNetCore](https://www.nuget.org/packages/NSwag.AspNetCore)
-- If you are using .NET Core 2.0, you need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles) in v2.x
+- If you are using .NET Core <= v2.0 or ASP.NET Core with full .NET Framework, you may need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles) in v2.x
 
 **ASP.NET (OWIN) Middleware: Full .NET 4.5+ Framework**: 
 
