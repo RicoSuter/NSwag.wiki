@@ -183,7 +183,7 @@ If you want to implement more reusable code, you can also implement [[Document P
 
 You can generate multiple specs (based on any condition; in the sample filtered by version) and serve all specs in a single UI: 
 
-```
+```CSharp
 public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 {
     app.UseSwaggerWithApiExplorer(config =>
