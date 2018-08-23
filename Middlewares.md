@@ -181,7 +181,36 @@ If you want to implement more reusable code, you can also implement [[Document P
 
 ## Generate multiple Swagger specifications
 
-https://github.com/RSuter/NSwag/issues/1393#issuecomment-401747882
+You can generate multiple specs (based on any condition; in the sample filtered by version) and serve all specs in a single UI: 
+
+```
+public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+{
+    app.UseSwaggerWithApiExplorer(config =>
+    {
+        config.GeneratorSettings.OperationProcessors.TryGet<ApiVersionProcessor>().IncludedVersions = new[] { "1.0" };
+        config.SwaggerRoute = "swagger/v1/swagger.json";
+
+        config.GeneratorSettings.Title = "My API Title v2";
+        config.GeneratorSettings.Description = "My API functionalities.";
+   });
+
+    app.UseSwaggerWithApiExplorer(config =>
+    {
+        config.GeneratorSettings.OperationProcessors.TryGet<ApiVersionProcessor>().IncludedVersions = new[] { "2.0" };
+        config.SwaggerRoute = "swagger/v2/swagger.json";
+
+        config.GeneratorSettings.Title = "My API Title v2";
+        config.GeneratorSettings.Description = "My API functionalities.";
+    });
+
+    app.UseSwaggerUi3(config =>
+    {
+        config.SwaggerRoutes.Add(new SwaggerUi3Route("v1.0", "/swagger/v1/swagger.json"));
+        config.SwaggerRoutes.Add(new SwaggerUi3Route("v2.0", "/swagger/v2/swagger.json"));
+    });
+}
+```
 
 ## Enable authorization in generator and Swagger UI
 
