@@ -60,7 +60,8 @@ public class Startup
 
     public void ConfigureServices(IServiceCollection services)
     {
-        services.AddSwagger(); // only needed for the UseSwaggger*WithApiExplorer() methods (below)
+        // AddSwagger is only needed for the UseSwaggger*WithApiExplorer() methods (below)
+        services.AddSwagger(); 
     }
 
     public void Configure(IApplicationBuilder app)
@@ -145,7 +146,9 @@ Important: The routes defined in the `web.config` and the `UseSwagger/UseSwagger
     ...
     <handlers>
         ...
-        <add name="NSwag" path="swagger" verb="*" type="System.Web.Handlers.TransferRequestHandler" preCondition="integratedMode,runtimeVersionv4.0" />
+        <add name="NSwag" path="swagger" verb="*" 
+             type="System.Web.Handlers.TransferRequestHandler" 
+             preCondition="integratedMode,runtimeVersionv4.0" />
 ```
 
 # Customization
@@ -233,21 +236,24 @@ app.UseSwaggerUi(typeof(Startup).Assembly, settings =>
         }
     };
 
-    settings.GeneratorSettings.DocumentProcessors.Add(new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
-    {
-        Type = SwaggerSecuritySchemeType.OAuth2,
-        Description = "Foo",
-        Flow = SwaggerOAuth2Flow.Implicit,
-        AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
-        TokenUrl = "https://localhost:44333/core/connect/token",
-        Scopes = new Dictionary<string,string>
+    settings.GeneratorSettings.DocumentProcessors.Add(
+        new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
         {
-            { "read", "Read access to protected resources" },
-            { "write", "Write access to protected resources" }
-        }
-    }));
+            Type = SwaggerSecuritySchemeType.OAuth2,
+            Description = "Foo",
+            Flow = SwaggerOAuth2Flow.Implicit,
+            AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
+            TokenUrl = "https://localhost:44333/core/connect/token",
+            Scopes = new Dictionary<string,string>
+            {
+                { "read", "Read access to protected resources" },
+                { "write", "Write access to protected resources" }
+            }
+        })
+    );
 
-    settings.GeneratorSettings.OperationProcessors.Add(new OperationSecurityScopeProcessor("oauth2"));
+    settings.GeneratorSettings.OperationProcessors.Add(
+        new OperationSecurityScopeProcessor("oauth2"));
 });
 ```
 
