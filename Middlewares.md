@@ -260,12 +260,14 @@ app.UseSwaggerUi(typeof(Startup).Assembly, settings =>
 ```csharp
 app.UseSwaggerUi(typeof(Startup).Assembly, settings => 
 {
-    settings.GeneratorSettings.DocumentProcessors.Add(new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
-    {
-        Type = SwaggerSecuritySchemeType.ApiKey,
-        Name = "api_key",
-        In = SwaggerSecurityApiKeyLocation.Header
-    });
+    settings.GeneratorSettings.DocumentProcessors.Add(
+        new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
+        {
+            Type = SwaggerSecuritySchemeType.ApiKey,
+            Name = "api_key",
+            In = SwaggerSecurityApiKeyLocation.Header
+        })
+    );
 });
 ```
 
