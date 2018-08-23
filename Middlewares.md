@@ -188,7 +188,8 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 {
     app.UseSwaggerWithApiExplorer(config =>
     {
-        config.GeneratorSettings.OperationProcessors.TryGet<ApiVersionProcessor>().IncludedVersions = new[] { "1.0" };
+        config.GeneratorSettings.OperationProcessors.TryGet<ApiVersionProcessor>()
+            .IncludedVersions = new[] { "1.0" };
         config.SwaggerRoute = "swagger/v1/swagger.json";
 
         config.GeneratorSettings.Title = "My API Title v2";
@@ -197,7 +198,8 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 
     app.UseSwaggerWithApiExplorer(config =>
     {
-        config.GeneratorSettings.OperationProcessors.TryGet<ApiVersionProcessor>().IncludedVersions = new[] { "2.0" };
+        config.GeneratorSettings.OperationProcessors.TryGet<ApiVersionProcessor>()
+            .IncludedVersions = new[] { "2.0" };
         config.SwaggerRoute = "swagger/v2/swagger.json";
 
         config.GeneratorSettings.Title = "My API Title v2";
