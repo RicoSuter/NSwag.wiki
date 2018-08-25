@@ -3,7 +3,7 @@
 
 The `WebApiToSwaggerCommand` class generates a Swagger specification for a Web API controller which is loaded from an external .NET assembly. 
 
-The external assembly is loaded in a seperate AppDomain so that there are no type collisions and the assembly can be correctly unloaded. 
+The external assembly is loaded in a separate AppDomain so that there are no type collisions and the assembly can be correctly unloaded. 
 
 The generator uses the [[WebApiToSwaggerGenerator]] generator to produce the Swagger specification.
 
