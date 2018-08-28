@@ -42,6 +42,7 @@ First, you need to install the required NSwag NuGet packages.
 
 - [NSwag.AspNetCore](https://www.nuget.org/packages/NSwag.AspNetCore)
 - If you are using .NET Core <= v2.0 or ASP.NET Core with full .NET Framework, you may need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles) in v2.x
+- If you are using .NET Core >= v2.1 with new API Explorer based generator, you may need to set the [CompatibilityVersion](https://docs.microsoft.com/en-us/aspnet/core/migration/20_21?view=aspnetcore-2.1#changes-to-startup)
 
 **ASP.NET (OWIN) Middleware: Full .NET 4.5+ Framework**: 
 
@@ -58,6 +59,9 @@ public class Startup
 
     public void ConfigureServices(IServiceCollection services)
     {
+        // SetCompatibilityVersion is only needed for the UseSwaggger*WithApiExplorer() methods on ASP.NET Core >= 2.1
+        services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
+
         // AddSwagger is only needed for the UseSwaggger*WithApiExplorer() methods (below)
         services.AddSwagger(); 
     }
