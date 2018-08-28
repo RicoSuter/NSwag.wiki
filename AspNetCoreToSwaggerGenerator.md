@@ -8,6 +8,8 @@ The generator can be used via middleware or CLI (project or assembly).
 
 **Important:** If you run this generator via [[NSwag.MSBuild|MSBuild]] as part of your csproj build (after build target), you need to set NoBuild to true to avoid endless build recursions...
 
+**Remarks:** If you are using .NET Core >= v2.1, you may need to set the [CompatibilityVersion](https://docs.microsoft.com/en-us/aspnet/core/migration/20_21?view=aspnetcore-2.1#changes-to-startup).
+
 **The generator exposes the same extension points and behavior as the [[WebApiToSwaggerGenerator]]:**
 
 - [NSwag specific attributes](https://github.com/RSuter/NSwag/wiki/WebApiToSwaggerGenerator#additionally-supported-attributes)
