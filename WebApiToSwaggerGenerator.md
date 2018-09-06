@@ -70,6 +70,10 @@ Defines a custom operation ID for a Web API action method.
 
 Defines the operation tags. See [Specify the operation tags](https://github.com/NSwag/NSwag/wiki/WebApiToSwaggerGenerator#specify-the-operation-tags). 
 
+**SwaggerExtensionDataAttribute()**
+
+Adds extension data to the document (when applied to a controller class), an operation or parameter. 
+
 - **Package:** NJsonSchema
 
 **NotNullAttribute** and **CanBeNullAttribute**
