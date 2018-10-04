@@ -1,6 +1,6 @@
 - **Applies to**: Isolated commands ([[Command Line|CommandLine]], [[NSwagStudio]])
 
-TL;DR: [How to compile .NET Core projects](#net-core)
+Jump to: [How to compile .NET Core projects](#net-core)
 
 When a Swagger specification is generated with either the 
 
@@ -40,11 +40,11 @@ The important settings for loading assemblies are:
 
 # .NET Core
 
-**Important:** Choose the correct `Runtime` in NSwagStudio or use the `/runtime:NetCore20` setting with the NSwag.NPM package.
+.NET Core does not output all referenced DLLs, some are looked up from the NuGet cache when running the app. The following sections show how to compile your project in a way so that all required DLLs are in the output directory. 
 
-**TODO: Update wiki to use this much better technique instead of dotnet publish: https://github.com/RSuter/NSwag/issues/1159#issuecomment-363886104**
+**Important:** Choose the correct `Runtime` in NSwagStudio or use the `/runtime:NetCore21` setting with the NSwag.NPM package.
 
-**If some DLLs are missing because they were not published and thus not available, first try to add `%USERPROFILE%/.nuget/packages` to the `ReferencePaths` setting ([NuGet cache locations on other platforms](http://lastexitcode.com/projects/NuGet/FileLocations/)).**
+**Deprecated: If some DLLs are missing because they were not published and thus not available, first try to add `%USERPROFILE%/.nuget/packages` to the `ReferencePaths` setting ([NuGet cache locations on other platforms](http://lastexitcode.com/projects/NuGet/FileLocations/)).**
 
 **.NET Core 2.1**
 
@@ -66,7 +66,7 @@ so that all required DLLs are in the output folder (when used in CLI/NSwagStudio
 
 **.NET Core 2.0**
 
-Because a ASP.NET Core 2.0 is not published with all required DLLs, you have to add the following config to your .csproj: 
+Because an ASP.NET Core 2.0 is not published with all required DLLs, you have to add the following config to your .csproj: 
 
     <PublishWithAspNetCoreTargetManifest>false</PublishWithAspNetCoreTargetManifest>
 
