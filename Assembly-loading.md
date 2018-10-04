@@ -44,6 +44,24 @@ The important settings for loading assemblies are:
 
 **If some DLLs are missing because they were not published and thus not available, first try to add `%USERPROFILE%/.nuget/packages` to the `ReferencePaths` setting ([NuGet cache locations on other platforms](http://lastexitcode.com/projects/NuGet/FileLocations/)).**
 
+**.NET Core 2.1**
+
+Build with 
+
+    dotnet build /p:CopyLocalLockFileAssemblies=true
+
+or use the following tag in the csproj: 
+
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
+so that all required DLLs are in the output folder (when used in CLI/NSwagStudio). Or use the following when used as MSBuild task: 
+
+    <Target Name="NSwag" AfterTargets="Build">
+      <Copy SourceFiles="@(Reference)" DestinationFolder="$(OutDir)References" />
+      <Exec Command="$(NSwagExe_Core20) run nswag.json /variables:Configuration=$(Configuration)" />
+      <RemoveDir Directories="$(OutDir)References" />
+    </Target>
+
 **.NET Core 2.0**
 
 Because a ASP.NET Core 2.0 is not published with all required DLLs, you have to add the following config to your .csproj: 
