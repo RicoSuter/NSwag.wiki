@@ -1,3 +1,5 @@
+Important for .NET Core: [[Assembly loading#net-core]]
+
 To use the command line tool `nswag.exe` (.NET 4.6+) / `dotnet-nswag.dll` (.NET Core), choose one of the following methods: 
 
 - [[NSwag NPM Module|NSwag.NPM]]: Bindings for the .NET 4.6+ and .NET Core command line tools (depending on installed framework/OS platform)
@@ -6,8 +8,6 @@ To use the command line tool `nswag.exe` (.NET 4.6+) / `dotnet-nswag.dll` (.NET 
 - [NSwag.MSBuild NuGet package](https://github.com/NSwag/NSwag/wiki/MSBuild)
 
 To see all available commands and parameters, run the command line application "nswag.exe" without parameters and enter "help" as command. All "input" parameters accept file paths, URLs and JSON data. 
-
-Important for .NET Core: [[Assembly loading#net-core]]
 
 Commands: 
 
