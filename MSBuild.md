@@ -1,5 +1,7 @@
 Package: **NSwag.MSBuild**
 
+Important for .NET Core: [[Assembly loading#net-core]]
+
 After installing the `NSwag.MSBuild` NuGet package in your project, you can use the variable `$(NSwagExe)` in your `.csproj` file to run the NSwag command line tool in an MSBuild target. This way the tools can easily be updated via NuGet. The `/controller` parameter can be omitted to generate a Swagger specification for all controllers. 
 
 ```xml
