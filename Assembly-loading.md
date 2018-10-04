@@ -66,7 +66,7 @@ so that all required DLLs are in the output folder (when used in CLI/NSwagStudio
 
 **.NET Core 2.0**
 
-Because an ASP.NET Core 2.0 is not published with all required DLLs, you have to add the following config to your .csproj: 
+Because an ASP.NET Core 2.0 app is not published with all required DLLs, you have to add the following config to your .csproj: 
 
     <PublishWithAspNetCoreTargetManifest>false</PublishWithAspNetCoreTargetManifest>
 
