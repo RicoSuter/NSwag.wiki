@@ -1,5 +1,7 @@
 - **Applies to**: Isolated commands ([[Command Line|CommandLine]], [[NSwagStudio]])
 
+TL;DR: [How to compile .NET Core projects](#net-core)
+
 When a Swagger specification is generated with either the 
 
 - [[WebApiToSwaggerCommand]], 
