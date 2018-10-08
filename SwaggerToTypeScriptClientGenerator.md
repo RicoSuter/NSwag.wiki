@@ -73,7 +73,7 @@ Template for the official window.fetch API with promises.
 Required method on base class for `UseTransformResultMethod`:
 
 ```typescript
-protected transformResult<R, U>(url: string, response: R, processor: (response: R) => U) {
+transformResult(url: string, response: Response, processor: (response: Response) => Promise<any>): Promise<any> { 
     return processor(response);
 }
 ```
