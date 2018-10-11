@@ -103,7 +103,7 @@ import {
 } from '@angular/common/http';
 
 import { OidcSecurityService } from 'angular-auth-oidc-client';
-import { Observable } from 'rxjs/Observable';
+import { Observable } from 'rxjs';
 
 @Injectable()
 export class TokenInterceptor {
