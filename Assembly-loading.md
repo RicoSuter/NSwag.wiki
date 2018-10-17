@@ -5,7 +5,7 @@ Jump to: [How to compile .NET Core projects](#net-core)
 When a Swagger specification is generated with either the 
 
 - [[WebApiToSwaggerCommand]], 
-- [[AspNetCoreToSwaggerCommnad]] or 
+- [[AspNetCoreToSwaggerCommand]] or 
 - [[TypesToSwaggerCommand]] 
 
 then the selected assemblies are loaded in a separate AppDomain (when host is running on full .NET) or AssemblyLoadContext (running on .NET Core) to avoid assembly conflicts. 
