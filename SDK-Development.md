@@ -14,7 +14,13 @@ To develop the NSwag toolchain, you need the following tools and SDKs:
 
 # Execute from Visual Studio
 
-Now, you should clone the Git repository and open the `src/NSwag.sln` solution in Visual Studio. Set `Frontends/NSwagStudio` as startup project and hit F5 to start the application.
+There are two solutions: 
+
+- NSwag.sln: The complete solution with all frontends
+    - The NSwagStudio.Installer project compiles the NSwag console binaries used by NSwagStudio
+    - NSwagStudio only calls the console binaries, so the actual generators cannot be debugged when starting NSwagStudio
+    - We recommend to create an nswag.json config file and test by starting `NSwag.ConsoleCore` with Project properties > Debug > Application arguments: `run "path/to/my/nswag.json"`
+- NSwag.Min.sln: Contains only SDK-style projects without the NSwagStudio and NSwagStudio.Installer (much better performance)
 
 # Reference NJsonSchema with project references
 
