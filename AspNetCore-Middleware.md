@@ -1,18 +1,30 @@
 - **Package:** NSwag.AspNetCore (.NETStandard 1.6+, .NET Core and .NET 4.5.1+)
 
-The NuGet package provides extension methods to register the NSwag ASP.NET Core middlewares: 
+The NuGet package provides extension methods to register the NSwag ASP.NET Core services and middlewares: 
 
-**The middlewares are based on[[AspNetCoreToSwaggerGenerator]] -the new ASP.NET Core generator which uses the ASP.NET Core API Explorer** 
+**The middlewares are based on[[AspNetCoreToSwaggerGenerator]] - the new ASP.NET Core generator which uses the ASP.NET Core API Explorer** 
 
 In `Startup.ConfigureServices()`: 
 
-- `app.AddSwagger()`: Adds the configuration for OpenAPI/Swagger documents, define the `DocumentName` for multiple documents
+- `app.AddSwagger(configure)`: Adds the configuration for OpenAPI/Swagger documents, define the `DocumentName` for multiple documents
+    - To configure the document or register multiple documents, use the overload with the configure action, add a specific document and define the settings: 
+
+    ```csharp
+    app.AddSwagger(builder => 
+    {
+        builder
+            .AddOpenApiDocument(settings => ...)
+            .AddOpenApiDocument(settings => ...);
+    })
+    ```
 
 In `Startup.Configure()`:
 
 - `app.UseSwagger(configure)` (Swagger spec only): Adds the OpenAPI/Swagger document generator middleware (serves openapi.json/swagger.json). 
+    - The default route is `/swagger/{documentName}/swagger.json`; when using the `{documentName}` placeholder in the `SwaggerRoute`, multiple documents are served
 - `app.UseSwaggerUi3(configure)`: 
 - `app.UseReDoc(configure)`: Adds only the Swagger UI/ReDoc web UI
+    - The default UI route is `/swagger` which - in the case of Swagger UI - serves one UI with all available documents
 
 Sample projects: 
 
@@ -43,7 +55,7 @@ public class Startup
         services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
 
         // Add OpenAPI/Swagger document
-        services.AddSwagger(); // registers document with name v1
+        services.AddSwagger(); // registers a document with the name "v1" (default)
     }
 
     public void Configure(IApplicationBuilder app)
@@ -51,8 +63,8 @@ public class Startup
         app.UseMvc();
         
         // Add OpenAPI/Swagger middlewares
-        app.UseSwagger(); // Serves OpenAPI/Swagger document
-        app.UseSwaggerUi3(); // Serves Swagger UI 3 web ui to view the OpenAPI/Swagger document
+        app.UseSwagger(); // Serves the registered OpenAPI/Swagger documents
+        app.UseSwaggerUi3(); // Serves the Swagger UI 3 web ui to view the OpenAPI/Swagger document
 ```
 
 # Customization
@@ -61,13 +73,21 @@ public class Startup
 
 - [Sample project: API Versioning (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.SwaggerGeneration.AspNetCore.Tests.Web/Startup.cs)
 
-Choose version via `app.AddSwagger(p => p.AddSwaggerDocument(s => s.ApiGroupNames = new [] { "2" }))`;
+Use the `ApiGroupNames` setting to select the operation version filter: 
+
+```csharp
+app.AddSwagger(builder => builder.AddSwaggerDocument(settings => 
+{
+    settings.DocumentName = "v2";
+    settings.ApiGroupNames = new [] { "2" });
+});
+```
 
 - TODO Update from PR: https://github.com/RSuter/NSwag/pull/1701
 
 ## Post process the served Swagger specification
 
-**Caution:** Only use `PostProces` from `UseSwagger()` to transform the document related to the request. Other modifications should be done with a custom [[Document Processors and Operation Processors]] added in `AddSwagger()`. The post processing in `UseSwagger()` will not be called from CLI or MSBuild (i.e. only when served via HTTP!).
+**Caution:** Only use `PostProces` from `UseSwagger()` to transform the document related to the request. Other modifications should be done with a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] added in `AddSwagger()`. The post processing in `UseSwagger()` will not be called from the NSwag CLI or MSBuild (i.e. only when served via HTTP!).
 
 ```CSharp
 app.UseSwagger(settings =>

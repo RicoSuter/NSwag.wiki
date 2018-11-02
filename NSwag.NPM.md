@@ -1,3 +1,5 @@
-https://www.npmjs.com/package/nswag
+The NSwag CLI tools are also distributed via NPM. The package can be found here
 
-See also [[CommandLine]]
+- https://www.npmjs.com/package/nswag
+
+For more information, see [[CommandLine]]

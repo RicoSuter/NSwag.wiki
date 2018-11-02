@@ -12,7 +12,7 @@ To see all available commands and parameters, run the command line application "
 Commands: 
 
 - **aspnetcore2swagger**: [[AspNetCoreToSwaggerCommand]]
-- **webapi2swagger**: [[WebApiToSwaggerCommand]]
+- **webapi2swagger**: [[WebApiToSwaggerCommand]] (should not be used for ASP.NET Core projects)
 - **types2swagger**: [[TypesToSwaggerCommand]]
 - **swagger2csclient**: [[SwaggerToCSharpClientCommand]]
 - **swagger2cscontroller**: [[SwaggerToCSharpControllerCommand]]
@@ -59,6 +59,12 @@ With the [[NSwag.MSBuild|MSBuild]] package you can pass, the current `Configurat
     <Exec Command="$(NSwagExe_Core20) run nswag.json /variables:Configuration=$(Configuration)" />
 
 ## Swagger Generators
+
+For ASP.NET Core apps, see [[AspNetCoreToSwaggerCommand]]
+
+### Deprecated 
+
+**These commands should not be used with ASP.NET Core**
 
 To generate a Swagger specification from a Web API controller in a .NET assembly, see [[WebApiToSwaggerGenerator]] for more information:
 

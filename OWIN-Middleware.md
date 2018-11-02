@@ -135,4 +135,4 @@ app.UseSwagger(typeof(Startup).Assembly, settings =>
 
 If you want to implement more reusable code, you can also implement [[Document Processors and Operation Processors]].
 
-For more info about the configuration options, see [[AspNetCore Middleware]].
+For more info about the configuration settings, see [[AspNetCore Middleware]].
