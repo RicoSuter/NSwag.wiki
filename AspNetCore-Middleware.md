@@ -1,0 +1,161 @@
+- **Package:** NSwag.AspNetCore (.NETStandard 1.6+, .NET Core and .NET 4.5.1+)
+
+The NuGet package provides extension methods to register the NSwag ASP.NET Core middlewares: 
+
+**The middlewares are based on[[AspNetCoreToSwaggerGenerator]] -the new ASP.NET Core generator which uses the ASP.NET Core API Explorer** 
+
+In `Startup.ConfigureServices()`: 
+
+- `app.AddSwagger()`: Adds the configuration for OpenAPI/Swagger documents, define the `DocumentName` for multiple documents
+
+In `Startup.Configure()`:
+
+- `app.UseSwagger(configure)` (Swagger spec only): Adds the OpenAPI/Swagger document generator middleware (serves openapi.json/swagger.json). 
+- `app.UseSwaggerUi3(configure)`: 
+- `app.UseReDoc(configure)`: Adds only the Swagger UI/ReDoc web UI
+
+Sample projects: 
+
+- [Sample project: Simple Config (.NET Core 2.1)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore21/Startup.cs)
+- [Sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore20/Startup.cs)
+- [Sample project: API Versioning (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.SwaggerGeneration.AspNetCore.Tests.Web/Startup.cs)
+
+# Integration
+
+## 1. Install required NuGet packages
+
+First, you need to install the required NSwag NuGet packages. 
+
+- [NSwag.AspNetCore](https://www.nuget.org/packages/NSwag.AspNetCore)
+- If you are using .NET Core <= v2.0 or ASP.NET Core with full .NET Framework, you may need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles) in v2.x
+- If you are using .NET Core >= v2.1 with new API Explorer based generator, you may need to set the [CompatibilityVersion](https://docs.microsoft.com/en-us/aspnet/core/migration/20_21?view=aspnetcore-2.1#changes-to-startup)
+
+## 2. Register the middleware
+
+```csharp
+public class Startup
+{
+    ...
+
+    public void ConfigureServices(IServiceCollection services)
+    {
+        // SetCompatibilityVersion is only needed for the UseSwagger*WithApiExplorer() methods on ASP.NET Core >= 2.1
+        services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
+
+        // Add OpenAPI/Swagger document
+        services.AddSwagger(); // registers document with name v1
+    }
+
+    public void Configure(IApplicationBuilder app)
+    {
+        app.UseMvc();
+        
+        // Add OpenAPI/Swagger middlewares
+        app.UseSwagger(); // Serves OpenAPI/Swagger document
+        app.UseSwaggerUi3(); // Serves Swagger UI 3 web ui to view the OpenAPI/Swagger document
+```
+
+# Customization
+
+## Use API Versioning
+
+- [Sample project: API Versioning (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.SwaggerGeneration.AspNetCore.Tests.Web/Startup.cs)
+
+Choose version via `app.AddSwagger(p => p.AddSwaggerDocument(s => s.ApiGroupNames = new [] { "2" }))`;
+
+- TODO Update from PR: https://github.com/RSuter/NSwag/pull/1701
+
+## Post process the served Swagger specification
+
+**Caution:** Only use `PostProces` from `UseSwagger()` to transform the document related to the request. Other modifications should be done with a custom [[Document Processors and Operation Processors]] added in `AddSwagger()`. The post processing in `UseSwagger()` will not be called from CLI or MSBuild (i.e. only when served via HTTP!).
+
+```CSharp
+app.UseSwagger(settings =>
+{
+    settings.PostProcess = (request, document) => 
+    {
+        document.Host = request...
+    };
+});
+```
+
+## Generate multiple Swagger specifications
+
+See [sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore20/Startup.cs)
+
+## Enable authorization in generator and Swagger UI
+
+### Enable OAuth2 authorization
+
+```CSharp
+app.AddSwagger(builder => 
+    builder.AddOpenApiDocument(settings => 
+    {
+        settings.OAuth2Client = new OAuth2ClientSettings
+        {
+            ClientId = "foo",
+            ClientSecret = "bar",
+            AppName = "my_app",
+            Realm = "my_realm",
+            AdditionalQueryStringParameters =
+            {
+                { "foo", "bar" }
+            }
+        };
+
+        settings.DocumentProcessors.Add(
+            new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
+            {
+                Type = SwaggerSecuritySchemeType.OAuth2,
+                Description = "Foo",
+                Flow = SwaggerOAuth2Flow.Implicit,
+                AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
+                TokenUrl = "https://localhost:44333/core/connect/token",
+                Scopes = new Dictionary<string,string>
+                {
+                    { "read", "Read access to protected resources" },
+                    { "write", "Write access to protected resources" }
+                }
+            })
+        );
+
+        settings.OperationProcessors.Add(
+            new OperationSecurityScopeProcessor("oauth2"));
+    }
+);
+```
+
+- [OAuth2Client](https://github.com/NSwag/NSwag/blob/master/src/NSwag.AspNetCore/OAuth2ClientSettings.cs): Defines the settings for the OAuth2 client (i.e. the Swagger UI frontend)
+- [DocumentSecurityDefinitionProcessor](https://github.com/NSwag/NSwag/blob/master/src/NSwag.SwaggerGeneration.WebApi/Processors/Security/DocumentSecurityDefinitionProcessor.cs): Adds a security definition to the Swagger specification
+- [OperationSecurityScopeAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.SwaggerGeneration.WebApi/Processors/Security/OperationSecurityScopeProcessor.cs): Scans the AuthorizeAttribute attributes on controllers and action methods and adds the given roles as security scopes to the Swagger specification
+
+### Enable API Key authorization
+
+```csharp
+app.AddSwagger(builder => 
+{
+    builder.AddOpenApiDocument(settings =>
+    {
+        settings.DocumentProcessors.Add(
+            new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
+            {
+                Type = SwaggerSecuritySchemeType.ApiKey,
+                Name = "api_key",
+                In = SwaggerSecurityApiKeyLocation.Header
+            })
+        );
+    }
+});
+```
+
+### Hack: Ask user for client ID and client secret
+
+To let the user enter the client ID and client secret, use the following code for now: 
+
+```csharp
+new OAuth2ClientSettings
+{
+    ClientId = "\" + prompt('Please enter ClientId: ') + \"",
+    ClientSecret = "\" + prompt('Please enter ClientSecret: ') + \""
+}
+```
