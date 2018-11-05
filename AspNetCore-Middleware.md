@@ -6,16 +6,13 @@ The NuGet package provides extension methods to register the NSwag ASP.NET Core 
 
 In `Startup.ConfigureServices()`: 
 
-- `app.AddSwagger(configure)`: Adds the configuration for OpenAPI/Swagger documents, define the `DocumentName` for multiple documents
-    - To configure the document or register multiple documents, use the overload with the configure action, add a specific document and define the settings: 
+- `app.AddOpenApiDocument(configure)`
+- `app.AddSwaggerDocument(configure)`: Adds the configuration for OpenAPI/Swagger documents (default document name is `v1`)
+    - To configure multiple documents, just call the method multiple times and define a `DocumentName` per document: 
 
     ```csharp
-    app.AddSwagger(builder => 
-    {
-        builder
-            .AddOpenApiDocument(settings => ...)
-            .AddOpenApiDocument(settings => ...);
-    })
+    app.AddOpenApiDocument(document => document.DocumentName = "a");
+    app.AddOpenApiDocument(document => document.DocumentName = "b");
     ```
 
 In `Startup.Configure()`:
@@ -55,7 +52,7 @@ public class Startup
         services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
 
         // Add OpenAPI/Swagger document
-        services.AddSwagger(); // registers a document with the name "v1" (default)
+        services.AddSwaggerDocument(); // registers a Swagger v2.0 document with the name "v1" (default)
     }
 
     public void Configure(IApplicationBuilder app)
@@ -76,10 +73,10 @@ public class Startup
 Use the `ApiGroupNames` setting to select the operation version filter: 
 
 ```csharp
-app.AddSwagger(builder => builder.AddSwaggerDocument(settings => 
+app.AddSwaggerDocument(document => 
 {
-    settings.DocumentName = "v2";
-    settings.ApiGroupNames = new [] { "2" });
+    document.DocumentName = "v2";
+    document.ApiGroupNames = new [] { "2" });
 });
 ```
 
@@ -87,7 +84,7 @@ app.AddSwagger(builder => builder.AddSwaggerDocument(settings =>
 
 ## Post process the served Swagger specification
 
-**Caution:** Only use `PostProces` from `UseSwagger()` to transform the document related to the request. Other modifications should be done with a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] added in `AddSwagger()`. The post processing in `UseSwagger()` will not be called from the NSwag CLI or MSBuild (i.e. only when served via HTTP!).
+**Caution:** Only use `PostProces` from `UseSwagger()` to transform the document related to the request. Other modifications should be done with a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] added in `AddSwaggerDocument()`. The post processing in `UseSwagger()` will not be called from the NSwag CLI or MSBuild (i.e. only when served via HTTP!).
 
 ```CSharp
 app.UseSwagger(settings =>
@@ -108,40 +105,38 @@ See [sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/
 ### Enable OAuth2 authorization
 
 ```CSharp
-app.AddSwagger(builder => 
-    builder.AddOpenApiDocument(settings => 
+app.AddOpenApiDocument(document =>
+{
+    document.OAuth2Client = new OAuth2ClientSettings
     {
-        settings.OAuth2Client = new OAuth2ClientSettings
+        ClientId = "foo",
+        ClientSecret = "bar",
+        AppName = "my_app",
+        Realm = "my_realm",
+        AdditionalQueryStringParameters =
         {
-            ClientId = "foo",
-            ClientSecret = "bar",
-            AppName = "my_app",
-            Realm = "my_realm",
-            AdditionalQueryStringParameters =
+            { "foo", "bar" }
+        }
+    };
+
+    document.DocumentProcessors.Add(
+        new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
+        {
+            Type = SwaggerSecuritySchemeType.OAuth2,
+            Description = "Foo",
+            Flow = SwaggerOAuth2Flow.Implicit,
+            AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
+            TokenUrl = "https://localhost:44333/core/connect/token",
+            Scopes = new Dictionary<string,string>
             {
-                { "foo", "bar" }
+                { "read", "Read access to protected resources" },
+                { "write", "Write access to protected resources" }
             }
-        };
+        })
+    );
 
-        settings.DocumentProcessors.Add(
-            new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
-            {
-                Type = SwaggerSecuritySchemeType.OAuth2,
-                Description = "Foo",
-                Flow = SwaggerOAuth2Flow.Implicit,
-                AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
-                TokenUrl = "https://localhost:44333/core/connect/token",
-                Scopes = new Dictionary<string,string>
-                {
-                    { "read", "Read access to protected resources" },
-                    { "write", "Write access to protected resources" }
-                }
-            })
-        );
-
-        settings.OperationProcessors.Add(
-            new OperationSecurityScopeProcessor("oauth2"));
-    }
+    document.OperationProcessors.Add(
+        new OperationSecurityScopeProcessor("oauth2"));
 );
 ```
 
@@ -152,19 +147,16 @@ app.AddSwagger(builder =>
 ### Enable API Key authorization
 
 ```csharp
-app.AddSwagger(builder => 
+app.AddOpenApiDocument(document => 
 {
-    builder.AddOpenApiDocument(settings =>
-    {
-        settings.DocumentProcessors.Add(
-            new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
-            {
-                Type = SwaggerSecuritySchemeType.ApiKey,
-                Name = "api_key",
-                In = SwaggerSecurityApiKeyLocation.Header
-            })
-        );
-    }
+    document.DocumentProcessors.Add(
+        new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
+        {
+            Type = SwaggerSecuritySchemeType.ApiKey,
+            Name = "api_key",
+            In = SwaggerSecurityApiKeyLocation.Header
+        })
+    );
 });
 ```
 
