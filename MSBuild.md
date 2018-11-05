@@ -29,6 +29,8 @@ For .NET Core (in the sample 2.0) we recommend:
 </Target>
 ```
 
+For more information about the missing DLLs in .NET Core, see [[Assembly loading#net-core]].
+
 More information on [nswag run](https://github.com/RSuter/NSwag/wiki/CommandLine#execute-nswag-configuration-document). 
 
 **Runtime:**

@@ -1,5 +1,3 @@
-**Overriding templates is still experimental, template names and models are not stable yet.**
-
 See [Templates](https://github.com/RSuter/NJsonSchema/wiki/Templates) (NJsonSchema) for more information.
 
 **Default Templates:**

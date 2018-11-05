@@ -1,4 +1,4 @@
-This page explains how to use the NSwag OWIN middleware in your "Global.asax"-based web project. It is recommended to migrate your project to a completely OWIN-based project and use the [OWIN middlewares](https://github.com/NSwag/NSwag/wiki/Middlewares) directly. 
+This page explains how to use the NSwag OWIN middleware in your "Global.asax"-based web project. It is recommended to migrate your project to a completely OWIN-based project and use the [[OWIN middleware]] directly. 
 
 [Sample project](https://github.com/NSwag/NSwag/tree/master/src/NSwag.Sample.NetGlobalAsax)
 
@@ -69,5 +69,3 @@ public class WebApiApplication : System.Web.HttpApplication
 ```
 
 Now, start the web project and browse to "http:/localhost:port/swagger" and the Swagger UI should be loaded.
-
-Learn more about about the OWIN middlewares: [[Middlewares]]
