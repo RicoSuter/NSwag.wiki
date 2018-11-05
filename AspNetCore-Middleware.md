@@ -6,18 +6,20 @@ The NuGet package provides extension methods to register the NSwag ASP.NET Core 
 
 In `Startup.ConfigureServices()`: 
 
-- `app.AddOpenApiDocument(configure)`
-- `app.AddSwaggerDocument(configure)`: Adds the configuration for OpenAPI/Swagger documents (default document name is `v1`)
-    - To configure multiple documents, just call the method multiple times and define a `DocumentName` per document: 
+- `app.AddOpenApiDocument(configure)` (OpenAPI v3.0.0)
+- `app.AddSwaggerDocument(configure)` (Swagger v2.0): Adds a new OpenAPI/Swagger document registration to the DI system 
+    - The default document name is `v1`
+    - The `document` instance implements the [[AspNetCoreToSwaggerGeneratorSettings]]
+    - To configure multiple documents, just call the methods multiple times and define a `DocumentName` per document: 
 
-    ```csharp
-    app.AddOpenApiDocument(document => document.DocumentName = "a");
-    app.AddOpenApiDocument(document => document.DocumentName = "b");
-    ```
+```csharp
+app.AddOpenApiDocument(document => document.DocumentName = "a");
+app.AddSwaggerDocument(document => document.DocumentName = "b");
+```
 
 In `Startup.Configure()`:
 
-- `app.UseSwagger(configure)` (Swagger spec only): Adds the OpenAPI/Swagger document generator middleware (serves openapi.json/swagger.json). 
+- `app.UseSwagger(configure)`: Adds the OpenAPI/Swagger document generator middleware (serves openapi.json/swagger.json). 
     - The default route is `/swagger/{documentName}/swagger.json`; when using the `{documentName}` placeholder in the `SwaggerRoute`, multiple documents are served
 - `app.UseSwaggerUi3(configure)`: 
 - `app.UseReDoc(configure)`: Adds only the Swagger UI/ReDoc web UI
@@ -27,7 +29,7 @@ Sample projects:
 
 - [Sample project: Simple Config (.NET Core 2.1)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore21/Startup.cs)
 - [Sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore20/Startup.cs)
-- [Sample project: API Versioning (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.SwaggerGeneration.AspNetCore.Tests.Web/Startup.cs)
+- [Sample project: API Versioning Config (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.SwaggerGeneration.AspNetCore.Tests.Web/Startup.cs)
 
 # Integration
 
@@ -36,8 +38,8 @@ Sample projects:
 First, you need to install the required NSwag NuGet packages. 
 
 - [NSwag.AspNetCore](https://www.nuget.org/packages/NSwag.AspNetCore)
-- If you are using .NET Core <= v2.0 or ASP.NET Core with full .NET Framework, you may need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles) in v2.x
 - If you are using .NET Core >= v2.1 with new API Explorer based generator, you may need to set the [CompatibilityVersion](https://docs.microsoft.com/en-us/aspnet/core/migration/20_21?view=aspnetcore-2.1#changes-to-startup)
+- If you are using .NET Core <= v2.0 or ASP.NET Core with full .NET Framework, you may need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles)
 
 ## 2. Register the middleware
 
@@ -48,7 +50,7 @@ public class Startup
 
     public void ConfigureServices(IServiceCollection services)
     {
-        // SetCompatibilityVersion is only needed for the UseSwagger*WithApiExplorer() methods on ASP.NET Core >= 2.1
+        // SetCompatibilityVersion is only needed for the UseSwagger() methods on ASP.NET Core >= 2.1
         services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
 
         // Add OpenAPI/Swagger document
@@ -61,19 +63,24 @@ public class Startup
         
         // Add OpenAPI/Swagger middlewares
         app.UseSwagger(); // Serves the registered OpenAPI/Swagger documents
-        app.UseSwaggerUi3(); // Serves the Swagger UI 3 web ui to view the OpenAPI/Swagger document
+        app.UseSwaggerUi3(); // Serves the Swagger UI 3 web ui to view the OpenAPI/Swagger documents
 ```
 
 # Customization
 
 ## Use API Versioning
 
-- [Sample project: API Versioning (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.SwaggerGeneration.AspNetCore.Tests.Web/Startup.cs)
+- [Sample project: API Versioning Config (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.SwaggerGeneration.AspNetCore.Tests.Web/Startup.cs)
 
 Use the `ApiGroupNames` setting to select the operation version filter: 
 
 ```csharp
-app.AddSwaggerDocument(document => 
+app.AddOpenApiDocument(document => 
+{
+    document.DocumentName = "v1";
+    document.ApiGroupNames = new [] { "1" });
+});
+app.AddOpenApiDocument(document => 
 {
     document.DocumentName = "v2";
     document.ApiGroupNames = new [] { "2" });
@@ -84,7 +91,7 @@ app.AddSwaggerDocument(document =>
 
 ## Post process the served Swagger specification
 
-**Caution:** Only use `PostProces` from `UseSwagger()` to transform the document related to the request. Other modifications should be done with a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] added in `AddSwaggerDocument()`. The post processing in `UseSwagger()` will not be called from the NSwag CLI or MSBuild (i.e. only when served via HTTP!).
+**Caution:** Only use `PostProces` from `UseSwagger()` to transform the document related to the request. Other modifications should be done with a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] which is added in `AddSwaggerDocument(document => document.DocumentProcessors)`. The post processing in `UseSwagger()` will not be called from the NSwag CLI or MSBuild, i.e. only when served via HTTP!
 
 ```CSharp
 app.UseSwagger(settings =>
