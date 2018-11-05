@@ -1,1 +1,1 @@
-This class has been removed and replaced by [[TypesToSwaggerCommand]]. 
+The class has been removed and replaced by [[TypesToSwaggerCommand]]. 

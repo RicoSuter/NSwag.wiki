@@ -15,3 +15,5 @@ The generator can be used via middleware or CLI (project or assembly).
 - [NSwag specific attributes](https://github.com/RSuter/NSwag/wiki/WebApiToSwaggerGenerator#additionally-supported-attributes)
 
 Epic: https://github.com/RSuter/NSwag/issues/999
+
+TODO: Improve this page (copy over docs)
