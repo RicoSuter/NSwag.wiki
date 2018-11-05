@@ -26,7 +26,7 @@ There are two solutions:
 
 The DTO classes (e.g. request/response classes) to JSON Schema conversion and code generation is implemented in [NJsonSchema](http://NJsonSchema.org). 
 
-Often, a code change requires changes in NJsonSchema and NSwag and thus it is nice to have all libraries in one solution (i.e. resolve NuGet references to project references). For this I use the [DotNetTools CLI](https://github.com/rsuter/DNT) commands `switch-to-projects` and `switch-to-packages`. This only works in the `NSwag.Min.sln` solution.
+Often, a code change requires changes in NJsonSchema and NSwag and thus it is nice to have all libraries in one solution (i.e. resolve NuGet references to project references). For this I use the [DotNetTools CLI](https://github.com/rsuter/DNT) commands `switch-to-projects` and `switch-to-packages` with the `switcher.json` config file. This only works in the `NSwag.Min.sln` solution.
 
 # Add a new runtime
 

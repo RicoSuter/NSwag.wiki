@@ -55,6 +55,8 @@ Execution order:
 2. `SwaggerOperationProcessorAttribute` on controller class
 3. `SwaggerOperationProcessorAttribute` on operation method
 
+**Important:** If you want to filter out some operations, insert the operation processor at index 0 (i.e. `settings.OperationProcessors.Insert(0, new MyOperationProcessor())`) so that no unnecessary DTO schemas are generated.
+
 To implement a custom operation processor, just create a class which implements the interface `IOperationProcessor`: 
 
 ```CSharp
