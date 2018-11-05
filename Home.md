@@ -34,6 +34,8 @@
 - [[OpenApi 3 support]]
 - [[YAML support]]
 
+**NSwag builds on top of NJsonSchema and thus [most of its settings, extension points, etc.](https://github.com/RSuter/NJsonSchema/wiki) also apply.**
+
 ## Swagger Generation
 
 **Available Swagger generators:**
