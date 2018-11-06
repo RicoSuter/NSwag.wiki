@@ -91,9 +91,21 @@ app.AddOpenApiDocument(document =>
 
 ## Post process the served Swagger specification
 
-**Caution:** Only use `PostProces` from `UseSwagger()` to transform the document related to the request. Other modifications should be done with a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] which is added in `AddSwaggerDocument(document => document.DocumentProcessors)`. The post processing in `UseSwagger()` will not be called from the NSwag CLI or MSBuild, i.e. only when served via HTTP!
+You can post process a generated document with the `PostProcess` setting from `AddSwaggerDocument()` or `UseSwagger()` or use a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] (recommended).
 
-```CSharp
+```csharp
+app.AddSwaggerDocument(document =>
+{
+    document.PostProcess = d => 
+    {
+        d.Info.Title = "Hello world!";
+    };
+});
+```
+
+**Caution:** Only use `PostProces` from `UseSwagger()` to transform the document related to the request. Other modifications should be done with a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] which is added in `AddSwaggerDocument(document => document.DocumentProcessors)` or `AddSwaggerDocument(document => document.PostProcess = ...)`. The post processing in `UseSwagger()` will not be called from the NSwag CLI or MSBuild, i.e. only when served via HTTP!
+
+```csharp
 app.UseSwagger(settings =>
 {
     settings.PostProcess = (request, document) => 
