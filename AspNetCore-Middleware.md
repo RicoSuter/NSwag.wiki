@@ -20,16 +20,18 @@ app.AddSwaggerDocument(document => document.DocumentName = "b");
 In `Startup.Configure()`:
 
 - `app.UseSwagger(configure)`: Adds the OpenAPI/Swagger document generator middleware (serves openapi.json/swagger.json). 
-    - The default route is `/swagger/{documentName}/swagger.json`; when using the `{documentName}` placeholder in the `SwaggerRoute`, multiple documents are served
+    - The default route is `/swagger/{documentName}/swagger.json`; when using the `{documentName}` placeholder in the `Path` setting, multiple documents are served
 - `app.UseSwaggerUi3(configure)`: 
 - `app.UseReDoc(configure)`: Adds only the Swagger UI/ReDoc web UI
-    - The default UI route is `/swagger` which - in the case of Swagger UI - serves one UI with all available documents
+    - The default UI route in `Path` is `/swagger` which - in the case of Swagger UI - serves one UI with all available documents
+    - The default document route in `DocumentPath` is `/swagger/{documentName}/swagger.json`
 
 Sample projects: 
 
 - [Sample project: Simple Config (.NET Core 2.1)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore21/Startup.cs)
 - [Sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore20/Startup.cs)
 - [Sample project: API Versioning Config (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.SwaggerGeneration.AspNetCore.Tests.Web/Startup.cs)
+- [Sample project: Reverse Proxy Config (.NET Core 2.1)](https://github.com/RSuter/NSwag/tree/master/samples/WithMiddleware/Sample.AspNetCore21.Nginx/Startup.cs)
 
 # Integration
 
@@ -108,12 +110,16 @@ app.AddSwaggerDocument(document =>
 ```csharp
 app.UseSwagger(settings =>
 {
-    settings.PostProcess = (request, document) => 
+    settings.PostProcess = (document, request) => 
     {
         document.Host = request...
     };
 });
 ```
+
+This might be needed when serving through a reverse proxy. See sample: 
+
+- [Sample project: Reverse Proxy Config (.NET Core 2.1)](https://github.com/RSuter/NSwag/tree/master/samples/WithMiddleware/Sample.AspNetCore21.Nginx/Startup.cs)
 
 ## Generate multiple Swagger specifications
 
