@@ -196,3 +196,11 @@ new OAuth2ClientSettings
     ClientSecret = "\" + prompt('Please enter ClientSecret: ') + \""
 }
 ```
+
+## Generate via CLI
+
+Create nswag.json file with NSwagStudio, and run via CLI:  
+
+![](https://user-images.githubusercontent.com/2603405/47795762-5d143780-dd23-11e8-849a-a56d4b1dbd42.png)
+
+For more info, see [[Command Line]] or [[MSBuild]]. 
