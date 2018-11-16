@@ -5,8 +5,9 @@
 **ASP.NET (Core) Middlewares:**
 
 - ASP.NET HTTP Middlewares
-    - **[[Swagger and Swagger UI ASP.NET Core (and OWIN) Middlewares|Middlewares]]**
-    - [[How to use the OWIN Middlewares in Global.asax|OwinGlobalAsax]]
+    - [[ASP.NET Core Middleware|AspNetCore Middleware]] (based on [[AspNetCoreToSwaggerGenerator]])
+    - [[OWIN Middleware]] (based on [[WebApiToSwaggerGenerator]])
+        - [[How to use the OWIN Middlewares in Global.asax|OwinGlobalAsax]]
     - [[Enable full exception serialization (JsonExceptionFilterAttribute)|JsonExceptionFilterAttribute]]
 
 **Automated/CLI:**
