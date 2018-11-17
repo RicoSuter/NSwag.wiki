@@ -16,7 +16,8 @@ NSwagStudio internally starts one of the NSwag command line binaries depending o
 
 This page gives you some tips how to properly configure NSwag to load assemblies: 
 
-- [[WebApiAssemblyToSwaggerGenerator class|WebApiAssemblyToSwaggerGenerator]]: Uses AppDomain or AssemblyLoadContext depending in which environment (full .NET, .NET Core) it is running
+- [[AspNetCoreToSwaggerGenerator]]: 
+- [[WebApiToSwaggerGenerator class|WebApiAssemblyToSwaggerGenerator]]: Uses AppDomain or AssemblyLoadContext depending in which environment (full .NET, .NET Core) it is running
 - [[NSwagStudio]]: NSwagStudio starts one of the NSwag command line binaries, selected with the `Runtime` setting
 - [[NSwag.NPM|CommandLine]]: AppDomain or AssemblyLoadContext via `/runtime:NetCore20` switches
 - [[NSwag.MSBuild|MSBuild]]: AppDomain or AssemblyLoadContext via different `${NSwagExe}` properties
