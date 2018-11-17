@@ -25,12 +25,12 @@ This page gives you some tips how to properly configure NSwag to load assemblies
 Available **runtimes** (set via `/runtime:WinX64`): 
 
 - **Default**: Uses the runtime of the current process with no checks
-- **WinX64**: Full .NET, x64 (default in [[NSwagStudio]])
+- **WinX64**: Full .NET, x64
 - **WinX86**: Full .NET, x86
 - **NetCore10**: .NET Core 1.0
 - **NetCore11**: .NET Core 1.1
 - **NetCore20**: .NET Core 2.0
-- **NetCore21**: .NET Core 2.1 (default)
+- **NetCore21**: .NET Core 2.1 (default in [[NSwagStudio]])
 - **Debug**: Creates a new AppDomain in the current process (full .NET only, e.g. [[NSwagStudio]], runtime will be WinX64 or WinX86)
 
 The important settings for loading assemblies are: 
