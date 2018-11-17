@@ -29,7 +29,7 @@ Available **runtimes** (set via `/runtime:WinX64`):
 - **NetCore10**: .NET Core 1.0
 - **NetCore11**: .NET Core 1.1
 - **NetCore20**: .NET Core 2.0
-- **NetCore21**: .NET Core 2.1
+- **NetCore21**: .NET Core 2.1 (default)
 - **Debug**: Creates a new AppDomain in the current process (full .NET only, e.g. [[NSwagStudio]], runtime will be WinX64 or WinX86)
 
 The important settings for loading assemblies are: 
