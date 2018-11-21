@@ -204,3 +204,24 @@ new OAuth2ClientSettings
 [![](https://user-images.githubusercontent.com/2603405/47795762-5d143780-dd23-11e8-849a-a56d4b1dbd42.png)](https://user-images.githubusercontent.com/2603405/47795762-5d143780-dd23-11e8-849a-a56d4b1dbd42.png)
 
 For more info, see [[CommandLine]] or [[MSBuild]]. 
+
+## Hosting as an IIS virtual application
+
+When the application is hosted as an IIS virtual application, the request path to swagger.json is missing the path of the virtual application.
+For example, https://example.com/myapi/swagger will make a request to https://example.com/swagger/v1/swagger.json
+
+To work around this, the request can be intercepted to modify the path, as demonstrated in the *Reverse Proxy Config (.NET Core 2.1)* sample project at the top of this page.
+
+```csharp
+app.UseSwaggerUi3(config => config.TransformToExternalPath = (internalUiRoute, request) =>
+{
+    if (internalUiRoute.StartsWith("/") == true && internalUiRoute.StartsWith(request.PathBase) == false)
+    {
+        return request.PathBase + internalUiRoute;
+    }
+    else
+    {
+        return internalUiRoute;
+    }
+});
+```
