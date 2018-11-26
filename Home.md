@@ -51,6 +51,7 @@
 The Swagger generators use the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project: 
 
 - [JsonSchemaGenerator](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) (NJsonSchema): Generates schemas from .NET classes
+    - [Supported C# attributes](https://github.com/RSuter/NJsonSchema/wiki/JsonSchemaGenerator#provided-njsonschema-attributes)
 - [XML Documentation](https://github.com/NJsonSchema/NJsonSchema/wiki/XML-Documentation) (NJsonSchema)
     - The `NSwag.AspNetCore` NuGet package automatically installs the required NuGet packages for reading XML Documentation. 
 - [Enums](https://github.com/NJsonSchema/NJsonSchema/wiki/Enums) (NJsonSchema)
