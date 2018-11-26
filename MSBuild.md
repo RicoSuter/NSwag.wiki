@@ -11,7 +11,7 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 </Target>
 ```
 
-For better testability, it is recommended to create an [[NSwag Configuration Document]] (e.g. with [[NSwagStudio]]) and use: 
+**For better testability and stable output (defaults may change),** it is recommended to create an [[NSwag Configuration Document]] (e.g. with [[NSwagStudio]]) and use: 
 
 ```xml
 <Target Name="NSwag" AfterTargets="Build">
