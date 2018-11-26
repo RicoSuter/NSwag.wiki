@@ -70,6 +70,8 @@ public class Startup
 
 # Customization
 
+The [[AspNetCoreToSwaggerGenerator]] class provides lots of customization and extension possibilities. 
+
 ## Use API Versioning
 
 - [Sample project: API Versioning Config (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.SwaggerGeneration.AspNetCore.Tests.Web/Startup.cs)
