@@ -11,6 +11,7 @@ To see all available commands and parameters, run the command line application "
 
 Commands: 
 
+- **run**: Executes an nswag.json config file (recommended)
 - **aspnetcore2swagger**: [[AspNetCoreToSwaggerCommand]]
 - **webapi2swagger**: [[WebApiToSwaggerCommand]] (should not be used for ASP.NET Core projects)
 - **types2swagger**: [[TypesToSwaggerCommand]]
