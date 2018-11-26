@@ -6,8 +6,8 @@ The NuGet package provides extension methods to register the NSwag ASP.NET Core 
 
 In `Startup.ConfigureServices()`: 
 
-- `app.AddOpenApiDocument(configure)` (OpenAPI v3.0.0)
-- `app.AddSwaggerDocument(configure)` (Swagger v2.0): Adds a new OpenAPI/Swagger document registration to the DI system 
+- `services.AddOpenApiDocument(configure)` (OpenAPI v3.0.0)
+- `services.AddSwaggerDocument(configure)` (Swagger v2.0): Adds a new OpenAPI/Swagger document registration to the DI system 
     - The default document name is `v1`
     - The `document` instance implements the [[AspNetCoreToSwaggerGeneratorSettings]]
     - To configure multiple documents, just call the methods multiple times and define a `DocumentName` per document: 
