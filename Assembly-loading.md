@@ -45,8 +45,6 @@ The important settings for loading assemblies are:
 
 **Important:** Choose the correct `Runtime` in NSwagStudio or use the `/runtime:NetCore21` setting with the NSwag.NPM package.
 
-**Deprecated: If some DLLs are missing because they were not published and thus not available, first try to add `%USERPROFILE%/.nuget/packages` to the `ReferencePaths` setting ([NuGet cache locations on other platforms](http://lastexitcode.com/projects/NuGet/FileLocations/)).**
-
 **.NET Core 2.1**
 
 Build with 
@@ -110,3 +108,5 @@ To generate the Swagger specification for a controller in a .NET Core assembly, 
 ![](WebApiAssemblyToSwaggerGenerator_ConfigNetCore_Fix1.png)
 
 - Try adding `C:\Program Files\dotnet\shared\Microsoft.NETCore.App\2.0.0` to **ReferencePaths** (replace "2.0.0" with your .NET Core version)
+
+**Deprecated: If some DLLs are missing because they were not published and thus not available, first try to add `%USERPROFILE%/.nuget/packages` to the `ReferencePaths` setting ([NuGet cache locations on other platforms](http://lastexitcode.com/projects/NuGet/FileLocations/)).**
