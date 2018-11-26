@@ -19,7 +19,7 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 </Target>
 ```
 
-For .NET Core (in the sample 2.0) we recommend: 
+**Recommended for .NET Core 2.0/2.1:**
 
 ```xml
 <Target Name="NSwag" AfterTargets="Build">
