@@ -1,6 +1,6 @@
 Document and operation processors are used to transform a Swagger document or Swagger operation after they have been generated or exclude an operation with a custom rule. 
 
-See also [Schema Processors](https://github.com/RSuter/NJsonSchema/wiki/Schema-Processors).
+See also [Schema Processors](https://github.com/RSuter/NJsonSchema/wiki/Schema-Processors) (transform DTO schemas).
 
 Custom processors can be added with the settings object, e.g. 
 
