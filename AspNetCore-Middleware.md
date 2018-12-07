@@ -13,8 +13,8 @@ To use the middlewares, open `Startup.cs` and add the following code to `Configu
     - To configure multiple documents, just call the methods multiple times and define a `DocumentName` per document: 
 
 ```csharp
-app.AddOpenApiDocument(document => document.DocumentName = "a");
-app.AddSwaggerDocument(document => document.DocumentName = "b");
+services.AddOpenApiDocument(document => document.DocumentName = "a");
+services.AddSwaggerDocument(document => document.DocumentName = "b");
 ```
 
 In `Startup.Configure()`:
@@ -79,12 +79,12 @@ The [[AspNetCoreToSwaggerGenerator]] class provides lots of customization and ex
 Use the `ApiGroupNames` setting to select the operation version filter: 
 
 ```csharp
-app.AddOpenApiDocument(document => 
+services.AddOpenApiDocument(document => 
 {
     document.DocumentName = "v1";
     document.ApiGroupNames = new [] { "1" });
 });
-app.AddOpenApiDocument(document => 
+services.AddOpenApiDocument(document => 
 {
     document.DocumentName = "v2";
     document.ApiGroupNames = new [] { "2" });
@@ -98,7 +98,7 @@ app.AddOpenApiDocument(document =>
 You can post process a generated document with the `PostProcess` setting from `AddSwaggerDocument()` or `UseSwagger()` or use a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] (recommended).
 
 ```csharp
-app.AddSwaggerDocument(document =>
+services.AddSwaggerDocument(document =>
 {
     document.PostProcess = d => 
     {
@@ -133,7 +133,7 @@ See [sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/
 
 ```Csharp
 // Add security definition and scopes to document
-app.AddOpenApiDocument(document =>
+services.AddOpenApiDocument(document =>
 {
     document.DocumentProcessors.Add(
         new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
@@ -179,7 +179,7 @@ app.UseSwaggerUi3(settings =>
 ### Enable API Key authorization
 
 ```csharp
-app.AddOpenApiDocument(document => 
+services.AddOpenApiDocument(document => 
 {
     document.DocumentProcessors.Add(
         new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
