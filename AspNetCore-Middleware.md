@@ -131,21 +131,10 @@ See [sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/
 
 ### Enable OAuth2 authorization
 
-```CSharp
+```Csharp
+// Add security definition and scopes to document
 app.AddOpenApiDocument(document =>
 {
-    document.OAuth2Client = new OAuth2ClientSettings
-    {
-        ClientId = "foo",
-        ClientSecret = "bar",
-        AppName = "my_app",
-        Realm = "my_realm",
-        AdditionalQueryStringParameters =
-        {
-            { "foo", "bar" }
-        }
-    };
-
     document.DocumentProcessors.Add(
         new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
         {
@@ -165,6 +154,22 @@ app.AddOpenApiDocument(document =>
     document.OperationProcessors.Add(
         new OperationSecurityScopeProcessor("oauth2"));
 );
+
+// Configure OAuth2 client in UI
+app.UseSwaggerUi3(settings =>
+{
+    settings.OAuth2Client = new OAuth2ClientSettings
+    {
+        ClientId = "foo",
+        ClientSecret = "bar",
+        AppName = "my_app",
+        Realm = "my_realm",
+        AdditionalQueryStringParameters =
+        {
+            { "foo", "bar" }
+        }
+    };
+});
 ```
 
 - [OAuth2Client](https://github.com/NSwag/NSwag/blob/master/src/NSwag.AspNetCore/OAuth2ClientSettings.cs): Defines the settings for the OAuth2 client (i.e. the Swagger UI frontend)
