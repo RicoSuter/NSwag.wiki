@@ -35,3 +35,9 @@ Often, a code change requires changes in NJsonSchema and NSwag and thus it is ni
 - Add new target framework to `NSwag.ConsoleCore` project
 - Add new runtime to the `NSwagStudio.Installer` project's build events
 - TBD
+
+# Release new version
+
+- With Visual Studio Code search for the current version and replace with the new version 
+    - With the following file includes: `*.csproj,*.nuspec,package.json,AssemblyInfo.cs`
+- Commit with the name `v1.2.3`, create a PR and merge into master, then into release
