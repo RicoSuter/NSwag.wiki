@@ -34,7 +34,10 @@ Often, a code change requires changes in NJsonSchema and NSwag and thus it is ni
 - Add new enum value to `NSwag.Commands.Runtime`
 - Add new target framework to `NSwag.ConsoleCore` project
 - Add new runtime to the `NSwagStudio.Installer` project's build events
-- TBD
+- See
+    - https://github.com/RSuter/NSwag/pull/1799
+    - https://github.com/RSuter/NSwag/commit/a732986d631466a715321bfa82039733e5652a90
+    - https://github.com/RSuter/NSwag/commit/bf1e696cf423921f1b7be0bb27e4fe6c33a56c17
 
 # Release new version
 
