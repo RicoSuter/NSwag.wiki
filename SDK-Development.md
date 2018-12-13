@@ -6,6 +6,7 @@ To develop the NSwag toolchain, you need the following tools and SDKs:
     - ".NET desktop development" workload (required for WPF projects [i.e. NSwagStudio])
     - "ASP.NET and web development" workload (required for ASP.NET projects)
     - ".NET Core cross-platform development" workload (required for .NET Core projects)
+- The latest version of the [.NET Core SDK](https://dotnet.microsoft.com/download)
 - (optional) Wix Toolset (required to build the MSI installer)
     - [Wix Toolset Installer](http://wixtoolset.org/releases/)
     - [Wix Toolset Visual Studio 2017 Extension](https://marketplace.visualstudio.com/items?itemName=RobMensching.WixToolsetVisualStudio2017Extension)
