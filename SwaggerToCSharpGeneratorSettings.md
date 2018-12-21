@@ -9,3 +9,7 @@ Inherits [[ClientGeneratorBaseSettings]]
     - **Namespace:** The namespace of the client and DTO classes
 - **AdditionalNamespaceUsages**
 - **AdditionalContractNamespaceUsages**
+- **ResponseArrayType** (default: `System.Collections.Generic.ICollection`)
+- **ResponseDictionaryType** (default: `System.Collections.Generic.IDictionary`)
+- **ParameterArrayType** (default: `System.Collections.Generic.IEnumerable`)
+- **ParameterDictionaryType** (default: `System.Collections.Generic.IDictionary`)
