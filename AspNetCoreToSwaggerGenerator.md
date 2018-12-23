@@ -1,6 +1,6 @@
 - **Package:** NSwag.SwaggerGeneration.AspNetCore
 - **Settings:** [[AspNetCoreToSwaggerGeneratorSettings]]
-- **Usage:** Code (below), [[AddSwaggerDocument(), UseSwagger()|AspNetCore Middleware]]
+- **Usage:** Via code (below) or middleware: [[AddSwaggerDocument(), UseSwagger()|AspNetCore Middleware]]
 
 This generator uses the [ASP.NET Core API Explorer](https://andrewlock.net/introduction-to-the-apiexplorer-in-asp-net-core/) service to generate specs and will eventually supersede the reflection based generator [[WebApiToSwaggerGenerator]]. It is recommended to use this generator for new projects and also start migrating existing projects. 
 
