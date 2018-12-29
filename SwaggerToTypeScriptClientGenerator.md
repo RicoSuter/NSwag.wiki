@@ -99,7 +99,7 @@ Template for Aurelia using the `HttpClient` from `aurelia-fetch-client`. By usin
 
 - When generating DTO classes instead of interfaces, TimeSpan values are automatically converted into a `Date` or MomentJS `moment.Duration` object. See [Moment Durations](https://momentjs.com/docs/#/durations/).
 
-  - A TimeSpan coming from a .Net Web API is formatted as string with the following format day.hours:minutes.seconds.milliseconds (ex: 7.23:59:59) in josn. This format can be passed to moment.duration without change.
+  - A TimeSpan coming from a .Net Web API is formatted as string with the following format day.hours:minutes.seconds.milliseconds (ex: 7.23:59:59) in json. This format can be passed to moment.duration without change.
   - To send a moment.Duration back to the Web API we need to format it in the same manner again. But this isn't support by MomentJS and a [plugin](https://momentjs.com/docs/#/plugins/duration-format/) needs to be added. The import for this plugin has been added to NSwag generated TypeScript code. See `import 'moment-duration-format';`.
 
   Use the following script to install the plugin.
