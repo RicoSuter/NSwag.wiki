@@ -91,7 +91,8 @@ services.AddOpenApiDocument(document =>
 });
 ```
 
-- TODO Update from PR: https://github.com/RSuter/NSwag/pull/1701
+- TODO: Update from PR: https://github.com/RSuter/NSwag/pull/1701
+- TODO: Update wiki according to https://github.com/RSuter/NSwag/issues/1760#issuecomment-441109936
 
 ## Post process the served Swagger specification
 
