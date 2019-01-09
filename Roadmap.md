@@ -1,5 +1,9 @@
 This roadmap may change. 
 
+## NSwag v13
+
+https://github.com/RSuter/NSwag/issues/1700
+
 ## NSwag v12 and NJsonSchema v10
 
 https://github.com/RSuter/NSwag/issues/984
