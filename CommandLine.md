@@ -100,7 +100,7 @@ Generate TypeScript client code from a Swagger specification, see [[SwaggerToTyp
     nswag swagger2tsclient /input:MyWebService.json 
                            /output:MyModule.ts
 
-[SwaggerToTypeScriptClientCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/SwaggerToTypeScriptClientCommand.cs)
+[SwaggerToTypeScriptClientCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/SwaggerToTypeScriptClientCommand.cs)
 
 Generate C# client code from a Swagger specification, see [[SwaggerToCSharpClientGenerator]]:
 
