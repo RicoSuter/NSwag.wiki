@@ -37,6 +37,7 @@ In the document, you can [use variables](https://github.com/RSuter/NSwag/wiki/Co
       "moduleName": "",
       "namespace": "",
       "typeScriptVersion": 1.8,
+      "rxJsVersion": 6.3,
       "template": "Fetch",
       "promiseType": "Promise",
       "httpClass": "Http",
