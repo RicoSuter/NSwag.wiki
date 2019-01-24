@@ -51,7 +51,6 @@ Important: The routes defined in the `web.config` and the `UseSwagger/UseSwagger
 **3. Edit Global.asax.cs**
 
 Now, open the `Global.asax.cs` and add the following call at the beginning of the `Application_Start` method: 
-
 ```csharp
 public class WebApiApplication : System.Web.HttpApplication
 {
@@ -62,10 +61,15 @@ public class WebApiApplication : System.Web.HttpApplication
 			app.UseSwaggerUi(typeof(WebApiApplication).Assembly, settings => 
 			{
 				settings.MiddlewareBasePath = "/swagger";
+                                //settings.GeneratorSettings.DefaultUrlTemplate = "api/{controller}/{id}";  //this is the default one
+                                settings.GeneratorSettings.DefaultUrlTemplate = "api/{controller}/{action}/{id}";
 			});
 		});
 	
 		...
 ```
+
+Be careful about settings.GeneratorSettings.DefaultUrlTemplate,make sure the DefaultUrlTemplate is the same as you configured in config.Routes.MapHttpRoute, otherwise you will encounter exception as following:
+> The method 'Post' on path '/api/admin/v/product' is registered multiple times
 
 Now, start the web project and browse to "http:/localhost:port/swagger" and the Swagger UI should be loaded.
