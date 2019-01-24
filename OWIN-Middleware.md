@@ -33,7 +33,7 @@ First, you need to install the required NSwag NuGet packages.
 - [Microsoft.AspNet.WebApi.Owin](https://www.nuget.org/packages/Microsoft.AspNet.WebApi.Owin/)
 
 ## 2. Register the middleware
-
+[OWIN Startup Class Detection](https://docs.microsoft.com/en-us/aspnet/aspnet/overview/owin-and-katana/owin-startup-class-detection)
 ```csharp
 public class Startup
 {
