@@ -30,6 +30,7 @@ See also:
 First, you need to install the required NSwag NuGet packages. 
 
 - [NSwag.AspNet.Owin](https://www.nuget.org/packages/NSwag.AspNet.Owin)
+- [Microsoft.AspNet.WebApi.Owin](https://www.nuget.org/packages/Microsoft.AspNet.WebApi.Owin/)
 
 ## 2. Register the middleware
 
