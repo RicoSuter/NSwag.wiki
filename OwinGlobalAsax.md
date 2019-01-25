@@ -23,7 +23,7 @@ Then open your `Web.config` and add the following app setting:
     ...
 ```
 
-Now we need setup the routing of the Swagger requests. There are two ways to do this: 
+Now we need setup the routing of the Swagger requests. There are [two alternative ways](https://github.com/RSuter/NSwag/issues/337) to do this: 
 
 **2.a) Pipe all request to the .NET pipeline**
 
