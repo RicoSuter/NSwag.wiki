@@ -78,7 +78,7 @@ public class Startup
 
 **Configure the routing of the Swagger requests**
 
-There are two ways to do this:
+There are [two alternative ways](https://github.com/RSuter/NSwag/issues/337) to do this:
 
 **a) Pipe all request to the .NET pipeline**
 
