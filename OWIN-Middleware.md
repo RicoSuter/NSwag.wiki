@@ -20,6 +20,8 @@ The default routes to access the Swagger specification or Swagger UI:
 - Swagger JSON: `http://yourserver/swagger/v1/swagger.json`
 - Swagger UI: `http://yourserver/swagger`
 
+[Sample project](https://github.com/RSuter/NSwag/tree/master/samples/NSwag.Sample.NetOwinMiddleware)
+
 # Integration
 
 See also: 
