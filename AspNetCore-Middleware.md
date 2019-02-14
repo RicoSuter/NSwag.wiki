@@ -190,6 +190,7 @@ services.AddOpenApiDocument(document =>
             In = SwaggerSecurityApiKeyLocation.Header
         })
     );
+    document.OperationProcessors.Add(new OperationSecurityScopeProcessor("apikey"));
 });
 ```
 
