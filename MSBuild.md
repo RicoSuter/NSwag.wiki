@@ -56,4 +56,6 @@ For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` (e.g. `$(NS
 
 See [[Command Line|CommandLine]] for more information.
 
+Also see [[ServiceProjectReference]] for the new feature.
+
 TODO: Rename page to NSwag.MSBuild
