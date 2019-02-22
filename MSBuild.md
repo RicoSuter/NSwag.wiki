@@ -29,6 +29,16 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 </Target>
 ```
 
+**Recommended for .NET Core 2.2:**
+
+```xml
+<Target Name="NSwag" AfterTargets="Build">
+  <Copy SourceFiles="@(ReferencePath)" DestinationFolder="$(OutDir)References" />
+  <Exec Command="$(NSwagExe_Core22) run nswag.json /variables:Configuration=$(Configuration),OutDir=$(OutDir)" />
+  <RemoveDir Directories="$(OutDir)References" />
+</Target>
+```
+
 For more information about the missing DLLs in .NET Core, see [[Assembly loading#net-core]].
 
 More information on [nswag run](https://github.com/RSuter/NSwag/wiki/CommandLine#execute-nswag-configuration-document). 
@@ -46,11 +56,13 @@ For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` (e.g. `$(NS
 - NSwagExe_Core11
 - NSwagExe_Core20
 - NSwagExe_Core21
+- NSwagExe_Core22
 - NSwagDir
 - NSwagDir_Core10
 - NSwagDir_Core11
 - NSwagDir_Core20
 - NSwagDir_Core21
+- NSwagDir_Core22
 
 [NSwag.MSBuild.props](https://github.com/RSuter/NSwag/blob/master/src/NSwag.MSBuild/NSwag.MSBuild.props)
 
