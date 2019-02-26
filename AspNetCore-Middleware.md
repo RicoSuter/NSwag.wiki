@@ -193,6 +193,25 @@ services.AddOpenApiDocument(document =>
     document.OperationProcessors.Add(new OperationSecurityScopeProcessor("apikey"));
 });
 ```
+### Enable JWT authorization
+
+You achieve this by telling NSwag to use API key authorization. Inside the API key text box in the Swagger UI you will need to paste in `Bearer {your JWT key}`
+
+```csharp
+services.AddMvc();
+services.AddSwaggerDocument(document =>
+{
+    // Add an authenticate button to Swagger for JWT tokens
+    document.OperationProcessors.Add(new OperationSecurityScopeProcessor("JWT"));
+    document.DocumentProcessors.Add(new SecurityDefinitionAppender("JWT", new SwaggerSecurityScheme
+    {
+        Type = SwaggerSecuritySchemeType.ApiKey,
+        Name = "Authorization",
+        In = SwaggerSecurityApiKeyLocation.Header,
+        Description = "Type into the textbox: Bearer {your JWT token}."
+    }));
+});
+```
 
 ### Hack: Ask user for client ID and client secret
 
