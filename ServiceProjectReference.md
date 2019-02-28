@@ -2,3 +2,13 @@
 - **Open issues:** [Label NSwag.ApiDescription.Design](https://github.com/RSuter/NSwag/labels/project%3A%20NSwag.ApiDescription.Design)
 
 TBD
+
+```
+<ServiceProjectReference
+ Include="../MyProjectWithApiMyProjectWithApi.csproj"
+ CodeGenerator="NSwagTypescript"
+ DocumentPath="MyOtherApi.json"
+ Namespace="My.Custom.Namespace"
+ ClassName="MyOtherApiClient"
+ GenerateNSwagTypeScriptOptions="/template:Angular /OperationGenerationMode:SingleClientFromOperationId /RxJsVersion:6 /UseSingletonProvider:true /InjectionTokenType:InjectionToken" />
+```
