@@ -107,3 +107,11 @@ public void MyOperation()
 
 }
 ```
+
+**Avoid unused schemas**
+
+Operation processors which are used to exclude operation must be inserted at the beginning of the processor pipeline as it they will filter out the operation **before** the DTO schemas are generated and added to the document.
+
+```csharp
+settings.OperationProcessors.Insert(0, new IncludeControllersInSwagger())
+```
