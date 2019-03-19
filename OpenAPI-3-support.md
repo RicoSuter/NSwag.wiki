@@ -13,4 +13,7 @@ Some sample Swagger 2.0 and OpenAPI 3.0 specifications can be compared here: htt
 
 To update, just start the sample app and run `Update-SwaggerSpecs.ps1`.
 
-Epic tracking the OpenApi 3 support: https://github.com/RSuter/NSwag/issues/945
+## Issues
+
+- [Epic tracking the OpenApi 3 support](https://github.com/RSuter/NSwag/issues/945)
+- [All open OpenApi 3 issues](https://github.com/RSuter/NSwag/issues?q=is%3Aissue+is%3Aopen+label%3A"format%3A+OpenAPI+3")
