@@ -82,12 +82,12 @@ Use the `ApiGroupNames` setting to select the operation version filter:
 services.AddOpenApiDocument(document => 
 {
     document.DocumentName = "v1";
-    document.ApiGroupNames = new [] { "1" });
+    document.ApiGroupNames = new [] { "1" };
 });
 services.AddOpenApiDocument(document => 
 {
     document.DocumentName = "v2";
-    document.ApiGroupNames = new [] { "2" });
+    document.ApiGroupNames = new [] { "2" };
 });
 ```
 
