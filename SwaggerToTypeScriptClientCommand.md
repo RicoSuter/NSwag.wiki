@@ -1,5 +1,5 @@
 Command to run the [[SwaggerToTypeScriptClientGenerator]]: 
 
 ```
-nswag swagger2typescript /input:swagger.json /output:clients.ts
+nswag swagger2tsclient /input:swagger.json /output:clients.ts
 ```
