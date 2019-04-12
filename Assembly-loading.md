@@ -1,4 +1,5 @@
-- **Applies to**: Isolated commands ([[Command Line|CommandLine]], [[NSwagStudio]])
+- **Applies to:** Isolated commands ([[Command Line|CommandLine]], [[NSwagStudio]])
+- **Issues:** [All open issues](https://github.com/RicoSuter/NSwag/issues?q=is%3Aissue+is%3Aopen+label%3A%22project%3A+NSwag.AssemblyLoader%22)
 
 Jump to: [How to compile .NET Core projects](#net-core)
 
