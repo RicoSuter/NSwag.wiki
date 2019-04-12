@@ -1,6 +1,6 @@
 - **Package:** NSwag.CodeGeneration.CSharp
 - **Settings:** [[SwaggerToCSharpControllerGeneratorSettings]]
-- [Issues](https://github.com/RicoSuter/NSwag/issues?q=is%3Aissue+is%3Aopen+label%3A%22project%3A+NSwag.CodeGeneration.CSharp+%28Controllers%29%22)
+- **Issues:** [Open](https://github.com/RicoSuter/NSwag/issues?q=is%3Aissue+is%3Aopen+label%3A%22project%3A+NSwag.CodeGeneration.CSharp+%28Controllers%29%22)
 
 Generates Web API/ASP.NET Core controllers from a Swagger specification.
 
