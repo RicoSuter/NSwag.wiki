@@ -1,3 +1,5 @@
+- **Issues:** [All open issues](https://github.com/RicoSuter/NSwag/issues?q=is%3Aopen+is%3Aissue+label%3A%22project%3A+NSwag.Commands%22)
+
 Important for .NET Core: [[Assembly loading#net-core]]
 
 To use the command line tool `nswag.exe` (.NET 4.6+) / `dotnet-nswag.dll` (.NET Core), choose one of the following methods: 
