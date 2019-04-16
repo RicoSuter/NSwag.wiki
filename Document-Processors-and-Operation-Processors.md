@@ -5,7 +5,8 @@ See also [Schema Processors](https://github.com/RSuter/NJsonSchema/wiki/Schema-P
 Custom processors can be added with the settings object, e.g. 
 
 ```csharp
-settings.OperationProcessors.Add(new MyProcessor());
+settings.OperationProcessors.Add(new MyOperationProcessor());
+settings.DocumentProcessors.Add(new MyDocumentProcessor());
 ```
 
 ## Document Processors
