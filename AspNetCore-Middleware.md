@@ -130,7 +130,7 @@ See [sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/
 
 ## Enable authorization in generator and Swagger UI
 
-### Enable OAuth2 authorization
+### Enable OAuth2 authorization (Swagger 2)
 
 ```Csharp
 // Add security definition and scopes to document
@@ -177,6 +177,41 @@ app.UseSwaggerUi3(settings =>
 - [DocumentSecurityDefinitionProcessor](https://github.com/NSwag/NSwag/blob/master/src/NSwag.SwaggerGeneration.WebApi/Processors/Security/DocumentSecurityDefinitionProcessor.cs): Adds a security definition to the Swagger specification
 - [OperationSecurityScopeAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.SwaggerGeneration.WebApi/Processors/Security/OperationSecurityScopeProcessor.cs) (Reflection based): Scans the AuthorizeAttribute attributes on controllers and action methods and adds the given roles as security scopes to the Swagger specification
 - [AspNetCoreOperationSecurityScopeProcessor](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.SwaggerGeneration.AspNetCore/Processors/AspNetCoreOperationSecurityScopeProcessor.cs) (ASP.NET Core metadata based): For ASP.NET Core 2.2+ it is recommended to use the `AspNetCoreOperationSecurityScopeProcessor` instead of the `OperationSecurityScopeAppender` as it will use the metadata exposed by ASP.NET Core and should produce better results.
+
+### Enable OAuth2 authorization (OpenAPI 3)
+
+ConfigureServices:
+
+```CSharp
+services.AddOpenApiDocument(document =>
+{
+    document.DocumentProcessors.Add(new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
+    {
+        Description = "My OAuth2 Description",
+        Type = SwaggerSecuritySchemeType.OAuth2,
+        Flow = SwaggerOAuth2Flow.Implicit,
+        Flows = new OpenApiOAuthFlows()
+        {
+            Implicit = new OpenApiOAuthFlow()
+            {
+                Scopes = new Dictionary<string, string> { { "email", "Email Address" } },
+                AuthorizationUrl = "myAuthorizationUrl",
+                TokenUrl = "myTokenUrl"
+            }
+        },
+    }));
+});
+```
+
+Configure:
+
+```CSharp
+app.UseSwagger();
+app.UseSwaggerUi3(config => config.OAuth2Client = new NSwag.AspNetCore.OAuth2ClientSettings
+{
+    ClientId = "myClientId"
+});
+```
 
 ### Enable API Key authorization
 
