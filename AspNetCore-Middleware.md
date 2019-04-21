@@ -130,33 +130,41 @@ See [sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/
 
 ## Enable authorization in generator and Swagger UI
 
-### Enable OAuth2 authorization (Swagger 2)
+### Add OAuth2 authorization
 
 ```Csharp
 // Add security definition and scopes to document
 services.AddOpenApiDocument(document =>
 {
-    document.DocumentProcessors.Add(
-        new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
+    document.AddSecurity("bearer", Enumerable.Empty<string>(), new SwaggerSecurityScheme
+    {
+        Type = SwaggerSecuritySchemeType.OAuth2,
+        Description = "My Authentication",
+        Flow = SwaggerOAuth2Flow.Implicit,
+        Flows = new OpenApiOAuthFlows()
         {
-            Type = SwaggerSecuritySchemeType.OAuth2,
-            Description = "Foo",
-            Flow = SwaggerOAuth2Flow.Implicit,
-            AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
-            TokenUrl = "https://localhost:44333/core/connect/token",
-            Scopes = new Dictionary<string,string>
+            Implicit = new OpenApiOAuthFlow()
             {
-                { "read", "Read access to protected resources" },
-                { "write", "Write access to protected resources" }
-            }
-        })
-    );
+                Scopes = new Dictionary<string, string>
+                {
+                    { "read", "Read access to protected resources" },
+                    { "write", "Write access to protected resources" }
+                },
+                AuthorizationUrl = "https://localhost:44333/core/connect/authorize",
+                TokenUrl = "https://localhost:44333/core/connect/token"
+            },
+        }
+    });
 
     document.OperationProcessors.Add(
-        new OperationSecurityScopeProcessor("oauth2"));
+        new AspNetCoreOperationSecurityScopeProcessor("bearer"));
+//      new OperationSecurityScopeProcessor("bearer"));
 );
+```
 
-// Configure OAuth2 client in UI
+Define the configuration for the Swagger UI 3's OAuth2 client in `Startup.Configure()`:
+
+```CSharp
 app.UseSwaggerUi3(settings =>
 {
     settings.OAuth2Client = new OAuth2ClientSettings
