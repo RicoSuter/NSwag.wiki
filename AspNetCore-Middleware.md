@@ -124,6 +124,26 @@ This might be needed when serving through a reverse proxy. See sample:
 
 - [Sample project: Reverse Proxy Config (.NET Core 2.1)](https://github.com/RSuter/NSwag/tree/master/samples/WithMiddleware/Sample.AspNetCore21.Nginx/Startup.cs)
 
+## Specify operation response descriptions
+
+In ASP.NET Core you should only use ASP.NET Core attributes and avoid `SwaggerResponseAttribute`. Response description can be defined in XML docs: 
+
+```csharp
+/// <summary>
+/// Creates an order 
+/// </summary>
+/// <param name="order"></param>
+/// <response code="201">Order created</response>
+/// <response code="400">Order invalid</response>
+[HttpPost]
+[ProducesResponseType(typeof(int), 201)]
+[ProducesResponseType(typeof(IDictionary<string, string>), 400)]
+public IActionResult CreateOrder()
+{
+    return new CreatedResult("/orders/1", 1);
+}
+```
+
 ## Generate multiple Swagger specifications
 
 See [sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore20/Startup.cs)
