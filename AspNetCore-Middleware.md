@@ -33,9 +33,9 @@ Sample projects:
 - [Sample project: API Versioning Config (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.SwaggerGeneration.AspNetCore.Tests.Web/Startup.cs)
 - [Sample project: Reverse Proxy Config (.NET Core 2.1)](https://github.com/RSuter/NSwag/tree/master/samples/WithMiddleware/Sample.AspNetCore21.Nginx/Startup.cs)
 
-# Integration
+# Usage
 
-## 1. Install required NuGet packages
+## Install required NuGet packages
 
 First, you need to install the required NSwag NuGet packages. 
 
@@ -43,7 +43,7 @@ First, you need to install the required NSwag NuGet packages.
 - If you are using .NET Core >= v2.1 with new API Explorer based generator, you may need to set the [CompatibilityVersion](https://docs.microsoft.com/en-us/aspnet/core/migration/20_21?view=aspnetcore-2.1#changes-to-startup)
 - If you are using .NET Core <= v2.0 or ASP.NET Core with full .NET Framework, you may need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles)
 
-## 2. Register the middleware
+## Register the middleware
 
 ```csharp
 public class Startup
@@ -56,7 +56,8 @@ public class Startup
         services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
 
         // Add OpenAPI/Swagger document
-        services.AddSwaggerDocument(); // registers a Swagger v2.0 document with the name "v1" (default)
+        services.AddOpenApiDocument(); // registers a OpenAPI v3.0 document with the name "v1" (default)
+        // services.AddSwaggerDocument(); // registers a Swagger v2.0 document with the name "v1" (default)
     }
 
     public void Configure(IApplicationBuilder app)
@@ -94,7 +95,7 @@ services.AddOpenApiDocument(document =>
 - TODO: Update from PR: https://github.com/RSuter/NSwag/pull/1701
 - TODO: Update wiki according to https://github.com/RSuter/NSwag/issues/1760#issuecomment-441109936
 
-## Post process the served Swagger specification
+## Post process the served OpenAPI/Swagger specification document
 
 You can post process a generated document with the `PostProcess` setting from `AddSwaggerDocument()` or `UseSwagger()` or use a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] (recommended).
 
@@ -120,29 +121,9 @@ app.UseSwagger(settings =>
 });
 ```
 
-This might be needed when serving through a reverse proxy. See sample: 
+The `PostProcess` and `TransformToExternalPath` config might be needed when serving through a reverse proxy. See sample: 
 
 - [Sample project: Reverse Proxy Config (.NET Core 2.1)](https://github.com/RSuter/NSwag/tree/master/samples/WithMiddleware/Sample.AspNetCore21.Nginx/Startup.cs)
-
-## Specify operation response descriptions
-
-In ASP.NET Core you should only use ASP.NET Core attributes and avoid `SwaggerResponseAttribute`. Response description can be defined in XML docs: 
-
-```csharp
-/// <summary>
-/// Creates an order 
-/// </summary>
-/// <param name="order"></param>
-/// <response code="201">Order created</response>
-/// <response code="400">Order invalid</response>
-[HttpPost]
-[ProducesResponseType(typeof(int), 201)]
-[ProducesResponseType(typeof(IDictionary<string, string>), 400)]
-public IActionResult CreateOrder()
-{
-    return new CreatedResult("/orders/1", 1);
-}
-```
 
 ## Generate multiple Swagger specifications
 
@@ -150,7 +131,7 @@ See [sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/
 
 ## Enable authorization in generator and Swagger UI
 
-### Add OAuth2 authorization
+### Add OAuth2 authorization (OpenAPI 3)
 
 ```Csharp
 // Add security definition and scopes to document
@@ -185,6 +166,7 @@ services.AddOpenApiDocument(document =>
 Define the configuration for the Swagger UI 3's OAuth2 client in `Startup.Configure()`:
 
 ```CSharp
+app.UseSwagger();
 app.UseSwaggerUi3(settings =>
 {
     settings.OAuth2Client = new OAuth2ClientSettings
@@ -206,57 +188,24 @@ app.UseSwaggerUi3(settings =>
 - [OperationSecurityScopeAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.SwaggerGeneration.WebApi/Processors/Security/OperationSecurityScopeProcessor.cs) (Reflection based): Scans the AuthorizeAttribute attributes on controllers and action methods and adds the given roles as security scopes to the Swagger specification
 - [AspNetCoreOperationSecurityScopeProcessor](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.SwaggerGeneration.AspNetCore/Processors/AspNetCoreOperationSecurityScopeProcessor.cs) (ASP.NET Core metadata based): For ASP.NET Core 2.2+ it is recommended to use the `AspNetCoreOperationSecurityScopeProcessor` instead of the `OperationSecurityScopeAppender` as it will use the metadata exposed by ASP.NET Core and should produce better results.
 
-### Enable OAuth2 authorization (OpenAPI 3)
-
-ConfigureServices:
-
-```CSharp
-services.AddOpenApiDocument(document =>
-{
-    document.DocumentProcessors.Add(new SecurityDefinitionAppender("oauth2", new SwaggerSecurityScheme
-    {
-        Description = "My OAuth2 Description",
-        Type = SwaggerSecuritySchemeType.OAuth2,
-        Flow = SwaggerOAuth2Flow.Implicit,
-        Flows = new OpenApiOAuthFlows()
-        {
-            Implicit = new OpenApiOAuthFlow()
-            {
-                Scopes = new Dictionary<string, string> { { "email", "Email Address" } },
-                AuthorizationUrl = "myAuthorizationUrl",
-                TokenUrl = "myTokenUrl"
-            }
-        },
-    }));
-});
-```
-
-Configure:
-
-```CSharp
-app.UseSwagger();
-app.UseSwaggerUi3(config => config.OAuth2Client = new NSwag.AspNetCore.OAuth2ClientSettings
-{
-    ClientId = "myClientId"
-});
-```
-
 ### Enable API Key authorization
 
 ```csharp
 services.AddOpenApiDocument(document => 
 {
-    document.DocumentProcessors.Add(
-        new SecurityDefinitionAppender("apikey", new SwaggerSecurityScheme
-        {
-            Type = SwaggerSecuritySchemeType.ApiKey,
-            Name = "api_key",
-            In = SwaggerSecurityApiKeyLocation.Header
-        })
-    );
-    document.OperationProcessors.Add(new OperationSecurityScopeProcessor("apikey"));
+    document.AddSecurity("apikey", Enumerable.Empty<string>(), new SwaggerSecurityScheme
+    {
+        Type = SwaggerSecuritySchemeType.ApiKey,
+        Name = "api_key",
+        In = SwaggerSecurityApiKeyLocation.Header
+    });
+
+    document.OperationProcessors.Add(
+        new AspNetCoreOperationSecurityScopeProcessor("bearer"));
+//      new OperationSecurityScopeProcessor("bearer"));
 });
 ```
+
 ### Enable JWT authorization
 
 You achieve this by telling NSwag to use API key authorization. Inside the API key text box in the Swagger UI you will need to paste in `Bearer {your JWT key}`
@@ -265,15 +214,17 @@ You achieve this by telling NSwag to use API key authorization. Inside the API k
 services.AddMvc();
 services.AddSwaggerDocument(document =>
 {
-    // Add an authenticate button to Swagger for JWT tokens
-    document.OperationProcessors.Add(new OperationSecurityScopeProcessor("JWT"));
-    document.DocumentProcessors.Add(new SecurityDefinitionAppender("JWT", new SwaggerSecurityScheme
+    document.AddSecurity("JWT", Enumerable.Empty<string>(), new SwaggerSecurityScheme
     {
         Type = SwaggerSecuritySchemeType.ApiKey,
         Name = "Authorization",
         In = SwaggerSecurityApiKeyLocation.Header,
         Description = "Type into the textbox: Bearer {your JWT token}."
-    }));
+    });
+
+    document.OperationProcessors.Add(
+        new AspNetCoreOperationSecurityScopeProcessor("bearer"));
+//      new OperationSecurityScopeProcessor("bearer"));
 });
 ```
 
@@ -289,15 +240,7 @@ new OAuth2ClientSettings
 }
 ```
 
-## Generate via CLI
-
-[Run a customized build](https://github.com/RSuter/NSwag/wiki/Assembly-loading#net-core) and select the assembly in NSwagStudio, create an nswag.json and execute it via CLI (`nswag run nswag.json`:  
-
-For more info, see [[CommandLine]] or [[MSBuild]]. 
-
-[![](https://user-images.githubusercontent.com/2603405/47795762-5d143780-dd23-11e8-849a-a56d4b1dbd42.png)](https://user-images.githubusercontent.com/2603405/47795762-5d143780-dd23-11e8-849a-a56d4b1dbd42.png)
-
-## Hosting as an IIS virtual application or behind a reverse proxy
+## Hosting behind a reverse proxy or as an IIS virtual application
 
 When the application is hosted as an IIS virtual application or behind a (reverse) proxy, the request path to swagger.json is missing the path of the virtual application.
 For example, https://example.com/myapi/swagger will make a request to https://example.com/swagger/v1/swagger.json
@@ -317,3 +260,11 @@ app.UseSwaggerUi3(config => config.TransformToExternalPath = (internalUiRoute, r
     }
 });
 ```
+
+## Generate specification via CLI
+
+[Run a customized build](https://github.com/RSuter/NSwag/wiki/Assembly-loading#net-core) and select the assembly in NSwagStudio, create an nswag.json and execute it via CLI (`nswag run nswag.json`:  
+
+For more info, see [[CommandLine]] or [[MSBuild]]. 
+
+[![](https://user-images.githubusercontent.com/2603405/47795762-5d143780-dd23-11e8-849a-a56d4b1dbd42.png)](https://user-images.githubusercontent.com/2603405/47795762-5d143780-dd23-11e8-849a-a56d4b1dbd42.png)
