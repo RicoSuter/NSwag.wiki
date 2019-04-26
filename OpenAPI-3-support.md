@@ -4,8 +4,9 @@ To enable OpenAPI 3.0.0 generation, choose one of these steps:
 
 - Change the generator settings: `settings.SchemaType = JsonSchemaType.OpenApi3;`
 - Change the ASP.NET Core service configuration: Add a document with `AddOpenApiDocument()` instead of `AddSwaggerDocument()`, see [[AspNetCore Middleware]]
-- Serialize a document to OpenAPI 3.0.0: `document.ToJson(JsonSchemaType.OpenApi3)` 
-- Change the output type in CLI: `/outputType:OpenApi3`
+- (Serialize a document to OpenAPI 3.0.0: `document.ToJson(JsonSchemaType.OpenApi3)`, not recommended as it is not able to convert a document completely!!!)
+    - Not recommended, change the output type in CLI: `/outputType:OpenApi3`
+    - This feature might be removed because it might be too hard to maintain it
 
 The version dependent properties: [SwaggerDocument.Serialization.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Core/SwaggerDocument.Serialization.cs#L29)
 

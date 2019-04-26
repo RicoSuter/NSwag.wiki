@@ -32,6 +32,7 @@ Available **runtimes** (set via `/runtime:WinX64`):
 - **NetCore11**: .NET Core 1.1
 - **NetCore20**: .NET Core 2.0
 - **NetCore21**: .NET Core 2.1 (default in [[NSwagStudio]])
+- **NetCore22**: .NET Core 2.2
 - **Debug**: Creates a new AppDomain in the current process (full .NET only, e.g. [[NSwagStudio]], runtime will be WinX64 or WinX86)
 
 The important settings for loading assemblies are: 
@@ -46,6 +47,7 @@ The important settings for loading assemblies are:
 
 **Important:** Choose the correct `Runtime` in NSwagStudio or use the `/runtime:NetCore21` setting with the NSwag.NPM package.
 
+**.NET Core 2.2**
 **.NET Core 2.1**
 
 Build with 

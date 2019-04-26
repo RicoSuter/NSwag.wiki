@@ -1,4 +1,4 @@
-This page explains how to use the NSwag OWIN middleware in your "Global.asax"-based web project. It is recommended to migrate your project to a completely OWIN-based project and use the [[OWIN middleware]] directly. 
+This page explains how to use the NSwag OWIN middleware in your "Global.asax"-based web project. It is recommended to migrate your project to a completely OWIN-based project and use the [[OWIN middleware]] directly. The OWIN middlewares will be deprecated eventually and will not receive many bug fixes and new features.
 
 [Sample project](https://github.com/NSwag/NSwag/tree/master/src/NSwag.Sample.NetGlobalAsax)
 

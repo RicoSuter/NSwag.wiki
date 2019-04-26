@@ -1,4 +1,4 @@
-- **Package:** NSwag.AspNetCore (.NETStandard 1.6+, .NET Core and .NET 4.5.1+)
+- **Package:** NSwag.AspNetCore (.NETStandard 1.6+, .NET Standard 2.0, .NET Core and .NET 4.5.1+)
 
 The NuGet package provides extension methods to register the NSwag ASP.NET Core services and middlewares: 
 
@@ -20,11 +20,17 @@ services.AddSwaggerDocument(document => document.DocumentName = "b");
 In `Startup.Configure()`:
 
 - `app.UseSwagger(configure)`: Adds the OpenAPI/Swagger document generator middleware (serves openapi.json/swagger.json). 
-    - The default route is `/swagger/{documentName}/swagger.json`; when using the `{documentName}` placeholder in the `Path` setting, multiple documents are served
+    - The default route is `/swagger/{documentName}/swagger.json`; when using the `{documentName}` placeholder in the `Path` setting, multiple documents can be served
 - `app.UseSwaggerUi3(configure)`: 
-- `app.UseReDoc(configure)`: Adds only the Swagger UI/ReDoc web UI
+- `app.UseReDoc(configure)`: Adds only the Swagger UI or ReDoc web UI
     - The default UI route in `Path` is `/swagger` which - in the case of Swagger UI - serves one UI with all available documents
     - The default document route in `DocumentPath` is `/swagger/{documentName}/swagger.json`
+
+```csharp
+app.UseOpenApi(); // serve documents (same as app.UseSwagger())
+app.UseSwaggerUi3(); // serve Swagger UI
+app.UseReDoc(); // serve ReDoc UI
+```
 
 Sample projects: 
 

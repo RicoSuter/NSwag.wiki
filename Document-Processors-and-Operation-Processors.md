@@ -102,9 +102,9 @@ public class MyOperationProcessorAttribute : SwaggerOperationProcessorAttribute
 
 // usage: 
 [MyOperationProcessor("Foo")]
-public void MyOperation()
+public IActionResult MyOperation()
 {
-
+    // ...
 }
 ```
 
