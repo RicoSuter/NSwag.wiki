@@ -230,7 +230,7 @@ services.AddSwaggerDocument(document =>
 
     document.OperationProcessors.Add(
         new AspNetCoreOperationSecurityScopeProcessor("JWT"));
-//      new OperationSecurityScopeProcessor("bearer"));
+//      new OperationSecurityScopeProcessor("JWT"));
 });
 ```
 
