@@ -1,3 +1,0 @@
-OPName
-OPID
-Age
