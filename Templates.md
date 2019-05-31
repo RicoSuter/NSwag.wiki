@@ -1,5 +1,7 @@
 See [Templates](https://github.com/RSuter/NJsonSchema/wiki/Templates) (NJsonSchema) for more information.
 
+To override templates, create a template directory, put the overridden templates into it and point to it with the `TemplateDirectory` setting.
+
 **Default Templates:**
 
 CSharp
