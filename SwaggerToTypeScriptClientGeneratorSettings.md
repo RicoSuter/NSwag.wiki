@@ -1,6 +1,6 @@
 - **Package:** NSwag.CodeGeneration
 - **Settings for:** [[SwaggerToTypeScriptClientGenerator]]
-- **Class:** [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration.TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
+- **Class:** [TypeScriptClientGeneratorSettings.cs](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.CodeGeneration.TypeScript/TypeScriptClientGeneratorSettings.cs)
 
 Inherits [[ClientGeneratorBaseSettings]]
 
@@ -26,5 +26,5 @@ Inherits [[ClientGeneratorBaseSettings]]
 - **ImportRequiredTypes:** (default: true)
 - **UseGetBaseUrlMethod:** (must be implemented in the base class or extension code)
 
-For more properties: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration.TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
+For more properties: [TypeScriptClientGeneratorSettings.cs](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.CodeGeneration.TypeScript/TypeScriptClientGeneratorSettings.cs)
 
