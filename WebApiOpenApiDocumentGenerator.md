@@ -170,7 +170,7 @@ public async Task<ActionResult> Create([FromBody]Person person)
 }
 ```
 
-In order to correctly serialize the custom exception, just add the [JsonExceptionConverter](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/Converters/JsonExceptionConverter.cs) from the **NSwag.Annotations** NuGet package (or use the [JsonExceptionFilterAttribute](https://github.com/NSwag/NSwag/wiki/JsonExceptionFilterAttribute)): 
+In order to correctly serialize the custom exception, just add the [JsonExceptionConverter](https://github.com/RicoSuter/NJsonSchema/blob/master/src/NJsonSchema/Converters/JsonExceptionConverter.cs) from the **NSwag.Annotations** NuGet package (or use the [JsonExceptionFilterAttribute](https://github.com/NSwag/NSwag/wiki/JsonExceptionFilterAttribute)): 
 
 ```csharp
 [JsonConverter(typeof(JsonExceptionConverter))]
