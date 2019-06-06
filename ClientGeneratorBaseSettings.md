@@ -18,7 +18,7 @@ Common settings for all client code generators.
 
 **Base settings for:** 
 
-- [[SwaggerToTypeScriptClientGeneratorSettings]] 
-- [[SwaggerToCSharpGeneratorSettings]]
-    - [[SwaggerToCSharpClientGeneratorSettings]]
-    - [[SwaggerToCSharpControllerGeneratorSettings]]
+- [[TypeScriptClientGeneratorSettings]] 
+- [[CSharpGeneratorSettings]]
+    - [[CSharpClientGeneratorSettings]]
+    - [[CSharpControllerGeneratorSettings]]

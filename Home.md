@@ -4,8 +4,8 @@
 
 **ASP.NET (Core) Middlewares:**
 
-- [[ASP.NET Core Middleware|AspNetCore Middleware]] (based on [[AspNetCoreToSwaggerGenerator]])
-- [[OWIN Middleware]] (based on [[WebApiToSwaggerGenerator]])
+- [[ASP.NET Core Middleware|AspNetCore Middleware]] (based on [[AspNetCoreOpenApiDocumentGenerator]])
+- [[OWIN Middleware]] (based on [[WebApiOpenApiDocumentGenerator]])
     - [[How to use the OWIN Middlewares in Global.asax|OwinGlobalAsax]]
 - [[Enable full exception serialization (JsonExceptionFilterAttribute)|JsonExceptionFilterAttribute]]
 
@@ -19,7 +19,7 @@
 
 - [[NSwagStudio]] (Windows GUI)
     - Edit [[.nswag configuration files|NSwag Configuration Document]] which can be executed via command line 
-    - Swagger specification via URL or from a .NET assembly (no running web app needed)
+    - Swagger/OpenAPI specification via URL or from a .NET assembly (no running web app needed)
 
 ## Tutorials
 
@@ -30,25 +30,26 @@
 
 ## Swagger/OpenAPI Document
 
-- [[SwaggerDocument]] class: The .NET class describing a Swagger specification
+- [[OpenApiDocument]] class: The .NET class describing a Swagger specification
 - [[OpenApi 3 support]]
 - [[YAML support]]
 
 **NSwag builds on top of NJsonSchema and thus [most of its settings, extension points, etc.](https://github.com/RSuter/NJsonSchema/wiki) also apply.**
 
-## Swagger Generation
+## Swagger/OpenAPI Generation
 
 **Available Swagger generators:**
 
-- [[AspNetCoreToSwaggerGenerator]] (ASP.NET Core only): 
-    - Generate a Swagger specification from ASP.NET Core controllers via API Explorer
-    - `UseSwaggerWithApiExplorer()`, `UseSwaggerUi3WithApiExplorer()`, etc.
-- [[WebApiToSwaggerGenerator]] (supports ASP.NET and ASP.NET Core): 
+- [[AspNetCoreOpenApiDocumentGenerator]] (ASP.NET Core only): 
+    - Generate a Swagger/OpenAPI specification from ASP.NET Core controllers via API Explorer
+    - `AddOpenApiDocument()`, `AddSwaggerDocument()`, etc.
+    - `UseOpenApi()`, `UseSwaggerUi3()`, `UseReDoc()`, etc.
+- [[WebApiOpenApiDocumentGenerator]] (supports ASP.NET and ASP.NET Core, deprecated): 
     - Generate a Swagger specification for Web API controller classes (Reflection based): 
     - `UseSwagger()`, `UseSwaggerUi3()`, etc.
     - [[Assembly loading]] instructions (required for CLI usage)
 
-The Swagger generators use the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project: 
+The Swagger/OpenAPI generators use the JSON Schema generator from the [NJsonSchema](http://njsonschema.org) project: 
 
 - [JsonSchemaGenerator](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) (NJsonSchema): Generates schemas from .NET classes
     - [Supported C# attributes](https://github.com/RSuter/NJsonSchema/wiki/JsonSchemaGenerator#provided-njsonschema-attributes)
@@ -59,9 +60,9 @@ The Swagger generators use the JSON Schema generator from the [NJsonSchema](http
 
 ### Customizations
 
-**Swagger generation:**
+**Swagger/OpenAPI generation:**
 
-You can customize the Swagger generator with the following extension points of NSwag: 
+You can customize the Swagger/OpenAPI generator with the following extension points of NSwag: 
 
 - [[Document Processors and Operation Processors]]
 
@@ -77,9 +78,9 @@ You can customize the Swagger generator with the following extension points of N
 
 **Available code generators:**
 
-- [[SwaggerToTypeScriptClientGenerator]]: Generate TypeScript clients
-- [[SwaggerToCSharpClientGenerator]]: Generate CSharp clients
-- [[SwaggerToCSharpControllerGenerator]]: Generate CSharp Web API controllers (contract first/schema first development)
+- [[TypeScriptClientGenerator]]: Generate TypeScript clients
+- [[CSharpClientGenerator]]: Generate CSharp clients
+- [[CSharpControllerGenerator]]: Generate CSharp Web API controllers (contract first/schema first development)
 
 ### Customizations
 

@@ -14,12 +14,12 @@ To see all available commands and parameters, run the command line application "
 Commands: 
 
 - **run**: Executes an nswag.json config file (recommended)
-- **aspnetcore2swagger**: [[AspNetCoreToSwaggerCommand]]
-- **webapi2swagger**: [[WebApiToSwaggerCommand]] (should not be used for ASP.NET Core projects)
+- **aspnetcore2openapi**: [[AspNetCoreToSwaggerCommand]]
+- **webapi2openapi**: [[WebApiToSwaggerCommand]] (should not be used for ASP.NET Core projects)
 - **types2swagger**: [[TypesToSwaggerCommand]]
-- **swagger2csclient**: [[SwaggerToCSharpClientCommand]]
-- **swagger2cscontroller**: [[SwaggerToCSharpControllerCommand]]
-- **swagger2tsclient**: [[SwaggerToTypeScriptClientCommand]]
+- **openapi2csclient**: [[CSharpClientCommand]]
+- **openapi2cscontroller**: [[CSharpControllerCommand]]
+- **openapi2tsclient**: [[TypeScriptClientCommand]]
 
 ## Execute .nswag configuration document
 
@@ -69,22 +69,22 @@ For ASP.NET Core apps, see [[AspNetCoreToSwaggerCommand]]
 
 **These commands should not be used with ASP.NET Core**
 
-To generate a Swagger specification from a Web API controller in a .NET assembly, see [[WebApiToSwaggerGenerator]] for more information:
+To generate a Swagger/OpenAPI specification from a Web API controller in a .NET assembly, see [[WebApiOpenApiDocumentGenerator]] for more information:
 
-    nswag webapi2swagger /assembly:MyWebApiAssembly.dll 
+    nswag webapi2openapi /assembly:MyWebApiAssembly.dll 
                          /controller:MyNamespace.MyController 
                          /output:MyWebService.json
 
-To generate a single Swagger specification for all controllers in the assembly, just call the command without the `controller` parameter:
+To generate a single Swagger/OpenAPI specification for all controllers in the assembly, just call the command without the `controller` parameter:
 
-    nswag webapi2swagger /assembly:MyWebApiAssembly.dll 
+    nswag webapi2openapi /assembly:MyWebApiAssembly.dll 
                          /output:MyWebService.json
 
 The `assembly` parameter accepts multiple assemblies separated with a comma, e.g. `/assembly:a1.dll,a2.dll`. 
 
 To populate the info (title, description, version), host, basepath, and schemes data in your output file, use the following command line parameters:
 
-    nswag webapi2swagger /assembly:MyWebApiAssembly.dll 
+    nswag webapi2openapi /assembly:MyWebApiAssembly.dll 
                          /output:MyWebService.json
                          /InfoTitle:MyWebService
                          /InfoVersion:V1
@@ -93,35 +93,35 @@ To populate the info (title, description, version), host, basepath, and schemes 
                          /ServiceBasePath:"/api"
                          /ServiceSchemes:"http,https"
  
-[WebApiToSwaggerCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/SwaggerGeneration/WebApi/WebApiToSwaggerCommand.cs)
+[WebApiToSwaggerCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/Generation/WebApi/WebApiToSwaggerCommand.cs)
 
 ## Client Generators
 
-Generate TypeScript client code from a Swagger specification, see [[SwaggerToTypeScriptClientGenerator]] for more information:
+Generate TypeScript client code from a Swagger specification, see [[TypeScriptClientGenerator]] for more information:
 
-    nswag swagger2tsclient /input:MyWebService.json 
+    nswag openapi2tsclient /input:MyWebService.json 
                            /output:MyModule.ts
 
-[SwaggerToTypeScriptClientCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/SwaggerToTypeScriptClientCommand.cs)
+[TypeScriptClientCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/TypeScriptClientCommand.cs)
 
-Generate C# client code from a Swagger specification, see [[SwaggerToCSharpClientGenerator]]:
+Generate C# client code from a Swagger specification, see [[CSharpClientGenerator]]:
 
-    nswag swagger2csclient /input:MyWebService.json 
+    nswag openapi2csclient /input:MyWebService.json 
                            /classname:MyServiceClient 
                            /namespace:MyNamespace
                            /output:MyServiceClient.cs
 
-[SwaggerToCSharpClientCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/SwaggerToCSharpClientCommand.cs)
+[CSharpClientCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/CSharpClientCommand.cs)
 
 ## Generate Swagger from .NET types
 
-Generate a Swagger specification describing only the given .NET types: 
+Generate a Swagger/OpenAPI specification describing only the given .NET types: 
 
     nswag types2swagger /assembly:MyAssembly.dll
                         /classnames:MyNamespace.Person,MyNamespace.Car 
                         /output:MySwagger.json
 
-[TypesToSwaggerCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/SwaggerGeneration/TypesToSwaggerCommand.cs)
+[TypesToSwaggerCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/Generation/TypesToSwaggerCommand.cs)
 
 ## JSON Schema converters
 

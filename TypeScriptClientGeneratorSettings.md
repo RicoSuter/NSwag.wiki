@@ -1,6 +1,6 @@
 - **Package:** NSwag.CodeGeneration
-- **Settings for:** [[SwaggerToTypeScriptClientGenerator]]
-- **Class:** [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration.TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
+- **Settings for:** [[TypeScriptClientGenerator]]
+- **Class:** [TypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration.TypeScript/TypeScriptClientGeneratorSettings.cs)
 
 Inherits [[ClientGeneratorBaseSettings]]
 
@@ -8,7 +8,7 @@ Inherits [[ClientGeneratorBaseSettings]]
 
 - **[TypeScriptGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/TypeScriptGenerator)**: The TypeScript DTO interface/class generator settings (implemented in NJsonSchema)
 - **ClassName:** The client class name. If multiple classes are generated, the placeholder `{controller}` is replaced with the name of the controller. 
-- **Template:** [More information...](https://github.com/NSwag/NSwag/wiki/SwaggerToTypeScriptClientGenerator#templates)
+- **Template:** [More information...](https://github.com/NSwag/NSwag/wiki/TypeScriptClientGenerator#templates)
 	- **JQueryCallbacks:** The generated client class uses callbacks and JQuery for HTTP calls
 	- **JQueryPromises:** The generated client class uses the promises (Q or ES polyfilled) and JQuery for HTTP calls
 	- **AngularJS:** The generated client class uses the $http service from AngularJS
@@ -26,5 +26,5 @@ Inherits [[ClientGeneratorBaseSettings]]
 - **ImportRequiredTypes:** (default: true)
 - **UseGetBaseUrlMethod:** (must be implemented in the base class or extension code)
 
-For more properties: [SwaggerToTypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration.TypeScript/SwaggerToTypeScriptClientGeneratorSettings.cs)
+For more properties: [TypeScriptClientGeneratorSettings.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.CodeGeneration.TypeScript/TypeScriptClientGeneratorSettings.cs)
 

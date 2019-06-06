@@ -7,8 +7,8 @@ In the document, you can [use variables](https://github.com/RSuter/NSwag/wiki/Co
 ```json
 {
   "runtime": "NetCore20",
-  "swaggerGenerator": {
-    "webApiToSwagger": {
+  "documentGenerator": {
+    "webApiToOpenApi": {
       "controllerNames": [],
       "isAspNetCore": false,
       "defaultUrlTemplate": "api/{controller}/{id?}",
@@ -32,7 +32,7 @@ In the document, you can [use variables](https://github.com/RSuter/NSwag/wiki/Co
     }
   },
   "codeGenerators": {
-    "swaggerToTypeScriptClient": {
+    "openApiToTypeScriptClient": {
       "className": "{controller}Client",
       "moduleName": "",
       "namespace": "",
@@ -69,7 +69,7 @@ In the document, you can [use variables](https://github.com/RSuter/NSwag/wiki/Co
       "queryNullValue": "",
       "output": null
     },
-    "swaggerToCSharpClient": {
+    "openApiToCSharpClient": {
       "generateClientClasses": true,
       "generateClientInterfaces": false,
       "generateDtoTypes": true,
@@ -122,7 +122,7 @@ In the document, you can [use variables](https://github.com/RSuter/NSwag/wiki/Co
       "generateImmutableDictionaryProperties": false,
       "output": null
     },
-    "swaggerToCSharpController": {
+    "openApiToCSharpController": {
       "controllerStyle": "Partial",
       "useCancellationToken": false,
       "aspNetNamespace": "System.Web.Http",

@@ -2,9 +2,9 @@
 
 Support in C# with the `NSwag.Core.Yaml` package.
 
-The CLI and NSwagStudio should support YAML as input. 
+The CLI and NSwagStudio support YAML as input. 
 
 ```csharp
-var document = await SwaggerDocumentYaml.FromYamlAsync("...");
+var document = await OpenApiDocumentYaml.FromYamlAsync("...");
 var yaml = document.ToYaml();
 ```

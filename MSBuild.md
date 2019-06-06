@@ -6,8 +6,8 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 
 ```xml
 <Target Name="NSwag" AfterTargets="Build">
-    <Exec Command="$(NSwagExe) aspnetcore2swagger /assembly:$(OutDir)/MyWebAssembly.dll /output:swagger.json" />
-    <Exec Command="$(NSwagExe) swagger2tsclient /input:swagger.json /output:Scripts/MyController.ts" />
+    <Exec Command="$(NSwagExe) aspnetcore2openapi /assembly:$(OutDir)/MyWebAssembly.dll /output:swagger.json" />
+    <Exec Command="$(NSwagExe) openapi2tsclient /input:swagger.json /output:Scripts/MyController.ts" />
 </Target>
 ```
 

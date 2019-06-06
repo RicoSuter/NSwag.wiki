@@ -16,7 +16,7 @@ The document processors are executed after the Swagger document has been complet
 ```CSharp
 public class MyDocumentProcessor : IDocumentProcessor
 {
-    public async Task ProcessAsync(DocumentProcessorContext context)
+    public void Process(DocumentProcessorContext context)
     {
         // TODO: Process context.Document
     }
@@ -28,7 +28,7 @@ public class MyDocumentProcessor : IDocumentProcessor
 ```CSharp
 public class MyDocumentProcessor : IDocumentProcessor
 {
-    public async Task ProcessAsync(DocumentProcessorContext context)
+    public void Process(DocumentProcessorContext context)
     {
         var assembly = GetType().GetTypeInfo().Assembly;
         var types = assembly.ExportedTypes
@@ -63,7 +63,7 @@ To implement a custom operation processor, just create a class which implements 
 ```CSharp
 public class MyOperationProcessor : IOperationProcessor
 {
-    public async Task<bool> ProcessAsync(OperationProcessorContext context)
+    public bool Process(OperationProcessorContext context)
     {
         // TODO: Process context.Document
         return true; // return false to exclude the operation from the document

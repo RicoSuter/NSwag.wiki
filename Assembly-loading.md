@@ -5,8 +5,8 @@ Jump to: [How to compile .NET Core projects](#net-core)
 
 When a Swagger specification is generated with either the 
 
-- [[AspNetCoreToSwaggerCommand]],
-- [[WebApiToSwaggerCommand]] or
+- [[AspNetCoreToOpenApiCommand]],
+- [[WebApiToOpenApiCommand]] or
 - [[TypesToSwaggerCommand]] 
 
 then the selected assemblies are loaded in a separate AppDomain (when host is running on full .NET) or AssemblyLoadContext (running on .NET Core) to avoid assembly conflicts. 
@@ -17,8 +17,8 @@ NSwagStudio internally starts one of the NSwag command line binaries depending o
 
 This page gives you some tips how to properly configure NSwag to load assemblies: 
 
-- [[AspNetCoreToSwaggerGenerator]]: 
-- [[WebApiToSwaggerGenerator class|WebApiAssemblyToSwaggerGenerator]]: Uses AppDomain or AssemblyLoadContext depending in which environment (full .NET, .NET Core) it is running
+- [[AspNetCoreOpenApiDocumentGenerator]]: 
+- [[WebApiOpenApiDocumentGenerator]]: Uses AppDomain or AssemblyLoadContext depending in which environment (full .NET, .NET Core) it is running
 - [[NSwagStudio]]: NSwagStudio starts one of the NSwag command line binaries, selected with the `Runtime` setting
 - [[NSwag.NPM|CommandLine]]: AppDomain or AssemblyLoadContext via `/runtime:NetCore20` switches
 - [[NSwag.MSBuild|MSBuild]]: AppDomain or AssemblyLoadContext via different `${NSwagExe}` properties
@@ -84,7 +84,7 @@ First publish your project with `dotnet publish`, then add the DLL with the cont
 
 **.NET Core 1.0**
 
-To generate the Swagger specification for a controller in a .NET Core assembly, follow these steps: 
+To generate the Swagger/OpenAPI specification for a controller in a .NET Core assembly, follow these steps: 
 
 1. Right-click your ASP.NET Core Web API project and select "Publish..." to publish your project to the file system (publishes all necessary .dll to your file system). 
 2. Conigure NSwag (the Web API assembly input settings):  

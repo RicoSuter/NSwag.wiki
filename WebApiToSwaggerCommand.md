@@ -1,11 +1,11 @@
 - **Package:** NSwag.Commands
-- **Command:** [WebApiToSwaggerCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/SwaggerGeneration/WebApi/WebApiToSwaggerCommand.cs)
+- **Command:** [WebApiToOpenApiCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/Generation/WebApi/WebApiToOpenApiCommand.cs)
 
-The `WebApiToSwaggerCommand` class generates a Swagger specification for a Web API controller which is loaded from an external .NET assembly. 
+The `WebApiToOpenApiCommand` class generates a Swagger specification for a Web API controller which is loaded from an external .NET assembly. 
 
 The external assembly is loaded in a separate AppDomain so that there are no type collisions and the assembly can be correctly unloaded. 
 
-The generator uses the [[WebApiToSwaggerGenerator]] generator to produce the Swagger specification.
+The generator uses the [[WebApiOpenApiDocumentGenerator]] generator to produce the Swagger specification.
 
 More information about the [[Assembly loading]].
 

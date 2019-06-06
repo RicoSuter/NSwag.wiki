@@ -1,10 +1,10 @@
-- **Package:** NSwag.SwaggerGeneration.WebApi
-- **Settings for:** [[WebApiToSwaggerGenerator]]
+- **Package:** NSwag.Generation.WebApi
+- **Settings for:** [[WebApiOpenApiDocumentGenerator]]
 
 All available properties: 
 
-- [WebApiToSwaggerGeneratorSettings.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.SwaggerGeneration.WebApi/WebApiToSwaggerGeneratorSettings.cs) 
-- [SwaggerGeneratorSettings.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.SwaggerGeneration/SwaggerGeneratorSettings.cs)
+- [WebApiOpenApiDocumentGeneratorSettings.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Generation.WebApi/WebApiOpenApiDocumentGeneratorSettings.cs) 
+- [SwaggerGeneratorSettings.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Generation/SwaggerGeneratorSettings.cs)
 - [JsonSchemaGeneratorSettings.cs](https://github.com/RSuter/NJsonSchema/blob/master/src/NJsonSchema/Generation/JsonSchemaGeneratorSettings.cs) (from the [NJsonSchema project](http://njsonschema.org))
 
 ## Details

@@ -3,5 +3,5 @@
 
 Base class of: 
 
-- [[SwaggerToCSharpClientGenerator]]
-- [[SwaggerToTypeScriptClientGenerator]]
+- [[CSharpClientGenerator]]
+- [[TypeScriptClientGenerator]]

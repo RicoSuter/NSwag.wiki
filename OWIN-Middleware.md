@@ -2,7 +2,7 @@
 
 The NuGet package provides extension methods to register the NSwag ASP.NET OWIN middlewares: 
 
-**The middlewares are based on [[WebApiToSwaggerGenerator]] - the old reflection based ASP.NET Core and ASP.NET generator. These middlewares will be deprecated eventually and will not receive many bug fixes and new features.**
+**The middlewares are based on [[WebApiOpenApiDocumentGenerator]] - the old reflection based ASP.NET Core and ASP.NET generator. These middlewares will be deprecated eventually and will not receive many bug fixes and new features.**
 
 Swagger only:
 

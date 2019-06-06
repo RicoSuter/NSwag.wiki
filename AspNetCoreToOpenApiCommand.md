@@ -5,9 +5,9 @@ We recommend to not use any settings beside assembly/project settings and specif
 Then generate the document via CLI:
 
 ```
-aspnetcore2swagger /assembly:MyAspNetCoreApp.dll /documentName:v1 /output:swagger.json
+aspnetcore2openapi /assembly:MyAspNetCoreApp.dll /documentName:v1 /output:swagger.json
 ```
 
-The command is based on the [[AspNetCoreToSwaggerGenerator]]. 
+The command is based on the [[AspNetCoreOpenApiDocumentGenerator]]. 
 
 **Important for .NET Core:** [[Assembly loading]].

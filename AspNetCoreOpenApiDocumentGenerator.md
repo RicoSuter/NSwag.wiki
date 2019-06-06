@@ -1,10 +1,10 @@
-- **Package:** NSwag.SwaggerGeneration.AspNetCore
-- **Settings:** [[AspNetCoreToSwaggerGeneratorSettings]]
-- **Usage:** Via code (below) or middleware: [[AddOpenApiDocument(), AddSwaggerDocument(), UseSwagger()|AspNetCore Middleware]]
+- **Package:** NSwag.Generation.AspNetCore
+- **Settings:** [[AspNetCoreOpenApiDocumentGeneratorSettings]]
+- **Usage:** Via code (below) or middleware: [[AddOpenApiDocument(), AddSwaggerDocument(), UseOpenApi()|AspNetCore Middleware]]
 
-This generator uses the [ASP.NET Core API Explorer](https://andrewlock.net/introduction-to-the-apiexplorer-in-asp-net-core/) service to generate specs and will eventually supersede the reflection based generator [[WebApiToSwaggerGenerator]]. It is recommended to use this generator for new projects and also start migrating existing projects. 
+This generator uses the [ASP.NET Core API Explorer](https://andrewlock.net/introduction-to-the-apiexplorer-in-asp-net-core/) service to generate specs and will eventually supersede the reflection based generator [[WebApiOpenApiDocumentGenerator]]. It is recommended to use this generator for new projects and also start migrating existing projects. 
 
-The `AspNetCoreToSwaggerGenerator` class is used to generate a OpenAPI/Swagger specification from ASP.NET Core controllers using the API Explorer and is used by the [[AspNetCore Middleware]] or via CLI.
+The `AspNetCoreOpenApiDocumentGenerator` class is used to generate a OpenAPI/Swagger specification from ASP.NET Core controllers using the API Explorer and is used by the [[AspNetCore Middleware]] or via CLI.
 The generator internally uses [the JsonSchemaGenerator class (NJsonSchema project)](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas of the request and response DTO types.
 
 **Important:** If you run this generator via [[NSwag.MSBuild|MSBuild]] as part of your csproj build (after build target), you need to set NoBuild to true to avoid endless build recursions...
@@ -15,29 +15,29 @@ The generator internally uses [the JsonSchemaGenerator class (NJsonSchema projec
 
 - **Package:** NSwag.Annotations
 
-**SwaggerResponseAttribute(httpAction, type)** (not recommended/deprecated)
-
-Defines the response type of a Web API action method and HTTP action. See [Specify the response type of an action](https://github.com/NSwag/NSwag/wiki/WebApiToSwaggerGenerator#specify-the-response-type-of-an-action). 
-
-**SwaggerDefaultResponseAttribute()** (not recommended/deprecated)
-
-Adds the default response (HTTP 200/204) based on the return type of the operation method. This can be used in conjunction with the `SwaggerResponseAttribute` or another response defining attribute (`ProducesResponseTypeAttribute`, etc.). This is needed because if one of these attributes is available, you have to define all responses and the default response is not automatically added. If an HTTP 200/204 response is already defined then the attribute is ignored (useful if the attribute is defined on the controller or the base class). 
-
-**SwaggerIgnoreAttribute()**
+**OpenApiIgnoreAttribute()**
 
 Excludes a Web API method from the Swagger specification. 
 
-**SwaggerOperationAttribute(operationId)**
+**OpenApiOperationAttribute(operationId)**
 
 Defines a custom operation ID for a Web API action method.
 
-**SwaggerTagsAttribute(tags)**
+**OpenApiTagsAttribute(tags)**
 
-Defines the operation tags. See [Specify the operation tags](https://github.com/NSwag/NSwag/wiki/AspNetCoreToSwaggerGenerator#specify-the-operation-tags). 
+Defines the operation tags. See [Specify the operation tags](https://github.com/NSwag/NSwag/wiki/AspNetCoreOpenApiDocumentGenerator#specify-the-operation-tags). 
 
-**SwaggerExtensionDataAttribute()**
+**OpenApiExtensionDataAttribute()**
 
 Adds extension data to the document (when applied to a controller class), an operation or parameter. 
+
+**SwaggerResponseAttribute(httpAction, type)** (not recommended/deprecated, use ASP.NET Core's `ProducesResponseType` instead)
+
+Defines the response type of a Web API action method and HTTP action. See [Specify the response type of an action](https://github.com/NSwag/NSwag/wiki/WebApiOpenApiDocumentGenerator#specify-the-response-type-of-an-action). 
+
+**SwaggerDefaultResponseAttribute()** (not recommended/deprecated, use ASP.NET Core's `ProducesDefaultResponseType` instead)
+
+Adds the default response (HTTP 200/204) based on the return type of the operation method. This can be used in conjunction with the `SwaggerResponseAttribute` or another response defining attribute (`ProducesResponseTypeAttribute`, etc.). This is needed because if one of these attributes is available, you have to define all responses and the default response is not automatically added. If an HTTP 200/204 response is already defined then the attribute is ignored (useful if the attribute is defined on the controller or the base class). 
 
 - **Package:** NJsonSchema
 
@@ -48,12 +48,13 @@ Can be defined on DTO properties (handled by NJsonSchema), operation parameters 
     [return: NotNull]
     public string GetName()
 
-The default behavior can be changed with the `WebApiToSwaggerGeneratorSettings.DefaultReferenceTypeNullHandling` setting (default: Null). 
+The default behavior can be changed with the `WebApiOpenApiDocumentGeneratorSettings.DefaultReferenceTypeNullHandling` setting (default: Default = Use Nullable Reference Types or Null for reference types). 
 
 ## Specify the operation response type and description
 
 In ASP.NET Core you should only use ASP.NET Core attributes and avoid `SwaggerResponseAttribute`s and `SwaggerDefaultResponseAttribute`s. 
-The response type and description can be defined with the `ProducesResponseTypeAttribute` and with XML docs: 
+
+The response type and description can be defined with the `ProducesResponseTypeAttribute` and XML docs: 
 
 ```csharp
 /// <summary>
@@ -122,7 +123,7 @@ public async Task<ActionResult> Create([FromBody]Person person)
 }
 ```
 
-In order to correctly serialize the custom exception, just add the [JsonExceptionConverter](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Annotations/Converters/JsonExceptionConverter.cs) from the **NSwag.Annotations** NuGet package (or use the [JsonExceptionFilterAttribute](https://github.com/NSwag/NSwag/wiki/JsonExceptionFilterAttribute)): 
+In order to correctly serialize the custom exception, just add the [JsonExceptionConverter](https://github.com/RicoSuter/NJsonSchema/blob/master/src/NJsonSchema/Converters/JsonExceptionConverter.cs) from the **NJsonSchema** NuGet package (or use the [[JsonExceptionFilterAttribute]]: 
 
 ```csharp
 [JsonConverter(typeof(JsonExceptionConverter))]
@@ -141,10 +142,10 @@ public class LocationNotFoundException : Exception
 
 ## Specify the operation tags
 
-With the `SwaggerTagsAttribute` you can specify the Swagger tags for a Web API action method: 
+With the `OpenApiTagsAttribute` you can specify the Swagger/OpenAPI tags for a Web API action method: 
 
 ```csharp
-[SwaggerTags("foo", "bar")]
+[OpenApiTags("foo", "bar")]
 public void MyActionMethod() 
 {
 	...
@@ -161,10 +162,10 @@ An operation parameter is treated as form file upload if it is/inherits/implemen
 - HttpPostedFile
 - HttpPostedFileBase
 
-You can also add the `SwaggerFileAttribute` to a parameter or a class (implemented in the `NSwag.Annotations` package): 
+You can also add the `OpenApiFileAttribute` to a parameter or a class (implemented in the `NSwag.Annotations` package): 
 
 ```CSharp
-public void MyOperation([SwaggerFile] MyClass myParameter)
+public void MyOperation([OpenApiFile] MyClass myParameter)
 {
     ...
 }
