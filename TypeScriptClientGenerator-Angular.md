@@ -5,10 +5,13 @@
 
 **Additional settings**
 
+Angular template only: 
+
 - **BaseUrlTokenName**
 - **HttpClass:** Http | HttpClient
-- **UseSingletonProvider:** (Angular 6+ only)
 - **RxJsVersion:** (use 6.0 for Angular 6+)
+- **UseSingletonProvider:** (Angular 6+ only)
+- **InjectionTokenType**
  
 First create an NgModule with the generated services:
 

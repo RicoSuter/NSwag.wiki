@@ -14,7 +14,7 @@ var document = await generator.GenerateForControllerAsync<PersonsController>();
 var swaggerSpecification = document.ToJson();
 ```
 
-The generator internally uses [the JsonSchemaGenerator class (NJsonSchema project)](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas of the request and response DTO types.
+The generator internally uses [the JsonSchemaGenerator class from the NJsonSchema project](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas of the request and response DTO types.
 
 To generate the Swagger specification for Web API controllers in an external .NET assembly, use the [[WebApiAssemblyToSwaggerGenerator]] class.
 
