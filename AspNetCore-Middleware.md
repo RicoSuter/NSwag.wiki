@@ -2,7 +2,7 @@
 
 The NuGet package provides extension methods to register the NSwag ASP.NET Core services and middlewares: 
 
-**The middlewares are based on the [[AspNetCoreOpenApiDocumentGenerator]] class which generates OpenAPI/Swagger specifications from ASP.NET Core controllers with the ASP.NET Core API Explorer.**
+**The middlewares are based on the [[AspNetCoreOpenApiDocumentGenerator]] class which generates OpenAPI/Swagger specifications from ASP.NET Core controllers with the ASP.NET Core API Explorer. Check out this page for more insights about how to customize the generator output. This page is about setting up and configuring the middlewares in ASP.NET Core.**
 
 To use the middlewares, open `Startup.cs` and add the following code to `ConfigureServices()` (full samples below): 
 
@@ -207,8 +207,8 @@ app.UseSwaggerUi3(settings =>
 ```
 
 - [OAuth2Client](https://github.com/NSwag/NSwag/blob/master/src/NSwag.AspNetCore/OAuth2ClientSettings.cs): Defines the settings for the OAuth2 client (i.e. the Swagger UI frontend)
-- [DocumentSecurityDefinitionProcessor](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Generation.WebApi/Processors/Security/DocumentSecurityDefinitionProcessor.cs): Adds a security definition to the OpenAPI specification
-- [OperationSecurityScopeAppender](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Generation.WebApi/Processors/Security/OperationSecurityScopeProcessor.cs) (Reflection based): Scans the AuthorizeAttribute attributes on controllers and action methods and adds the given roles as security scopes to the OpenAPI specification
+- [SecurityDefinitionAppender](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Generation/Processors/Security/SecurityDefinitionAppender.cs): Adds a security definition to the OpenAPI specification
+- [OperationSecurityScopeProcessor](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Generation/Processors/Security/OperationSecurityScopeProcessor.cs) (Reflection based): Scans the AuthorizeAttribute attributes on controllers and action methods and adds the given roles as security scopes to the OpenAPI specification
 - [AspNetCoreOperationSecurityScopeProcessor](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Generation.AspNetCore/Processors/AspNetCoreOperationSecurityScopeProcessor.cs) (ASP.NET Core metadata based): For ASP.NET Core 2.2+ it is recommended to use the `AspNetCoreOperationSecurityScopeProcessor` instead of the `OperationSecurityScopeAppender` as it will use the metadata exposed by ASP.NET Core and should produce better results.
 
 ### Enable API Key authorization
@@ -264,6 +264,8 @@ new OAuth2ClientSettings
 ```
 
 ## Hosting behind a reverse proxy or as an IIS virtual application
+
+**v13 automatically handles common proxy routes, paths and headers, see [this PR](https://github.com/RicoSuter/NSwag/pull/2196)**
 
 When the application is hosted as an IIS virtual application or behind a (reverse) proxy, the request path to swagger.json is missing the path of the virtual application.
 For example, https://example.com/myapi/swagger will make a request to https://example.com/swagger/v1/swagger.json
