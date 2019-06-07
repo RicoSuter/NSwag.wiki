@@ -14,4 +14,10 @@ var specificationJson = "{ ... }";
 var document = await OpenApiDocument.FromJsonAsync(specificationJson);
 ```
 
+To convert a document to JSON, call `ToJson()`: 
+
+```csharp
+var json = document.ToJson();
+```
+
 See also [[OpenAPI 3 support]].

@@ -93,7 +93,7 @@ To populate the info (title, description, version), host, basepath, and schemes 
                          /ServiceBasePath:"/api"
                          /ServiceSchemes:"http,https"
  
-[WebApiToSwaggerCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/Generation/WebApi/WebApiToSwaggerCommand.cs)
+[WebApiToSwaggerCommand.cs](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Commands/Commands/Generation/WebApi/WebApiToOpenApiCommand.cs)
 
 ## Client Generators
 
@@ -102,7 +102,7 @@ Generate TypeScript client code from a Swagger specification, see [[TypeScriptCl
     nswag openapi2tsclient /input:MyWebService.json 
                            /output:MyModule.ts
 
-[TypeScriptClientCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/TypeScriptClientCommand.cs)
+[TypeScriptClientCommand.cs](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/OpenApiToTypeScriptClientCommand.cs)
 
 Generate C# client code from a Swagger specification, see [[CSharpClientGenerator]]:
 
@@ -111,7 +111,7 @@ Generate C# client code from a Swagger specification, see [[CSharpClientGenerato
                            /namespace:MyNamespace
                            /output:MyServiceClient.cs
 
-[CSharpClientCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/CSharpClientCommand.cs)
+[CSharpClientCommand.cs](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/OpenApiToCSharpClientCommand.cs)
 
 ## Generate Swagger from .NET types
 
@@ -130,17 +130,17 @@ Generate C# classes from a JSON Schema:
     nswag jsonschema2csclient /input:JsonSchema.json 
                               /output:MyClasses.cs
 
-[JsonSchemaToCSharpCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/JsonSchemaToCSharpCommand.cs)
+[JsonSchemaToCSharpCommand.cs](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/JsonSchemaToCSharpCommand.cs)
 
 Generate TypeScript interfaces from a JSON Schema: 
 
     nswag jsonschema2tsclient /input:JsonSchema.json 
                               /output:MyInterfaces.ts
 
-[JsonSchemaToTypeScriptCommand.cs](https://github.com/NSwag/NSwag/blob/master/src/NSwag.Commands/Commands/JsonSchemaToTypeScriptCommand.cs)
+[JsonSchemaToTypeScriptCommand.cs](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Commands/Commands/CodeGeneration/JsonSchemaToTypeScriptCommand.cs)
 
 ## Appendix: How to use UseDocumentProvider
 
-[Run a customized build](https://github.com/RSuter/NSwag/wiki/Assembly-loading#net-core) and select the assembly in NSwagStudio, create an nswag.json and execute it via CLI (`nswag run nswag.json`):  
+[Run a customized build](https://github.com/RicoSuter/NSwag/wiki/Assembly-loading#net-core) and select the assembly in NSwagStudio, create an nswag.json and execute it via CLI (`nswag run nswag.json`):  
 
 [![](https://user-images.githubusercontent.com/2603405/47795762-5d143780-dd23-11e8-849a-a56d4b1dbd42.png)](https://user-images.githubusercontent.com/2603405/47795762-5d143780-dd23-11e8-849a-a56d4b1dbd42.png)

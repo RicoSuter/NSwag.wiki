@@ -2,16 +2,17 @@
 - **Settings:** [[AspNetCoreOpenApiDocumentGeneratorSettings]]
 - **Usage:** Via code (below) or middleware: [[AddOpenApiDocument(), AddSwaggerDocument(), UseOpenApi()|AspNetCore Middleware]]
 
-This generator uses the [ASP.NET Core API Explorer](https://andrewlock.net/introduction-to-the-apiexplorer-in-asp-net-core/) service to generate specs and will eventually supersede the reflection based generator [[WebApiOpenApiDocumentGenerator]]. It is recommended to use this generator for new projects and also start migrating existing projects. 
+This generator uses the [ASP.NET Core API Explorer](https://andrewlock.net/introduction-to-the-apiexplorer-in-asp-net-core/) service to generate specs and will replaces the reflection based generator [[WebApiOpenApiDocumentGenerator]]. It is recommended to always use this generator for ASP.NET Core projects!
 
-The `AspNetCoreOpenApiDocumentGenerator` class is used to generate a OpenAPI/Swagger specification from ASP.NET Core controllers using the API Explorer and is used by the [[AspNetCore Middleware]] or via CLI.
+The `AspNetCoreOpenApiDocumentGenerator` class is used to generate a OpenAPI/Swagger specification from ASP.NET Core controllers using the API Explorer and is used by the [[AspNetCore Middleware]] or via CLI. 
+
 The generator internally uses [the JsonSchemaGenerator class (NJsonSchema project)](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas of the request and response DTO types.
 
-**Important:** If you run this generator via [[NSwag.MSBuild|MSBuild]] as part of your csproj build (after build target), you need to set NoBuild to true to avoid endless build recursions...
+**Important:** If you run this generator via [[NSwag.MSBuild|MSBuild]] as part of your `.csproj` build (after build target), you need to set `NoBuild` to true to avoid endless build recursions...
 
 **Remarks:** If you are using .NET Core >= v2.1, you may need to set the [CompatibilityVersion](https://docs.microsoft.com/en-us/aspnet/core/migration/20_21?view=aspnetcore-2.1#changes-to-startup).
 
-## Additionally supported attributes 
+## OpenAPI related attributes 
 
 - **Package:** NSwag.Annotations
 
@@ -31,11 +32,11 @@ Defines the operation tags. See [Specify the operation tags](https://github.com/
 
 Adds extension data to the document (when applied to a controller class), an operation or parameter. 
 
-**SwaggerResponseAttribute(httpAction, type)** (not recommended/deprecated, use ASP.NET Core's `ProducesResponseType` instead)
+**SwaggerResponseAttribute(httpAction, type)** (not recommended/deprecated, use ASP.NET Core's `ProducesResponseTypeAttribute` instead)
 
 Defines the response type of a Web API action method and HTTP action. See [Specify the response type of an action](https://github.com/NSwag/NSwag/wiki/WebApiOpenApiDocumentGenerator#specify-the-response-type-of-an-action). 
 
-**SwaggerDefaultResponseAttribute()** (not recommended/deprecated, use ASP.NET Core's `ProducesDefaultResponseType` instead)
+**SwaggerDefaultResponseAttribute()** (not recommended/deprecated, use ASP.NET Core's `ProducesDefaultResponseTypeAttribute` instead)
 
 Adds the default response (HTTP 200/204) based on the return type of the operation method. This can be used in conjunction with the `SwaggerResponseAttribute` or another response defining attribute (`ProducesResponseTypeAttribute`, etc.). This is needed because if one of these attributes is available, you have to define all responses and the default response is not automatically added. If an HTTP 200/204 response is already defined then the attribute is ignored (useful if the attribute is defined on the controller or the base class). 
 
@@ -49,6 +50,8 @@ Can be defined on DTO properties (handled by NJsonSchema), operation parameters 
     public string GetName()
 
 The default behavior can be changed with the `WebApiOpenApiDocumentGeneratorSettings.DefaultReferenceTypeNullHandling` setting (default: Default = Use Nullable Reference Types or Null for reference types). 
+
+There are [many more attributes](https://github.com/RicoSuter/NJsonSchema/wiki/JsonSchemaGenerator#provided-njsonschema-attributes) to control DTO schema generation.
 
 ## Specify the operation response type and description
 
@@ -94,7 +97,6 @@ public IActionResult DownloadFile(string name)
 {
     ....
 }
-
 ```
 
 ## Working with HTTP status codes and exceptions

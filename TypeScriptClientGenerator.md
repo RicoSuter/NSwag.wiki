@@ -91,11 +91,11 @@ Template for Aurelia using the `HttpClient` from `aurelia-fetch-client`. By usin
 
 [Sample project](https://github.com/NSwag/NSwag/tree/master/src/NSwag.Sample.NetCoreAurelia)
 
-## Datetime handling
+## Date and time handling
 
 - When generating DTO classes instead of interfaces, datetime values are automatically converted into a `Date` or MomentJS `moment` object. 
 
-## TimeSpan handling
+## Time span handling
 
 - When generating DTO classes instead of interfaces, TimeSpan values are automatically converted into a `Date` or MomentJS `moment.Duration` object. See [Moment Durations](https://momentjs.com/docs/#/durations/).
 

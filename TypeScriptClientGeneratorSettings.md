@@ -21,10 +21,19 @@ Inherits [[ClientGeneratorBaseSettings]]
 - **ConfigurationClass**
 - **UseTransformOptionsMethod**
 - **UseTransformResultMethod**
-- **BaseUrlTokenName** (Angular template only)
 - **ProtectedMethods:** Methods which are generated with the `protected` keyword (usually used to provide an own implementation and call the protected in it)
 - **ImportRequiredTypes:** (default: true)
 - **UseGetBaseUrlMethod:** (must be implemented in the base class or extension code)
+- **QueryNullValue**
+- **ExceptionClass**
+
+Angular template only: 
+
+- **BaseUrlTokenName**
+- **HttpClass**
+- **RxJsVersion**
+- **UseSingletonProvider**
+- **InjectionTokenType**
 
 For more properties: [TypeScriptClientGeneratorSettings.cs](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.CodeGeneration.TypeScript/TypeScriptClientGeneratorSettings.cs)
 
