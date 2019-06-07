@@ -58,8 +58,15 @@ public class Startup
 
     public void ConfigureServices(IServiceCollection services)
     {
-        // SetCompatibilityVersion is only needed for the UseSwagger() methods on ASP.NET Core >= 2.1
-        services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
+        services.AddMvc()
+            .SetCompatibilityVersion(CompatibilityVersion.Version_2_2)
+            .AddJsonOptions(options =>
+            {
+                // Use camel case properties in the serializer and the spec (optional)
+                options.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
+                // Use string enums in the serializer and the spec (optional)
+                options.SerializerSettings.Converters.Add(new StringEnumConverter());
+            });
 
         // Add OpenAPI/Swagger document
         services.AddOpenApiDocument(); // registers a OpenAPI v3.0 document with the name "v1" (default)
@@ -71,7 +78,7 @@ public class Startup
         app.UseMvc();
         
         // Add OpenAPI/Swagger middlewares
-        app.UseSwagger(); // Serves the registered OpenAPI/Swagger documents by default on `/swagger/{documentName}/swagger.json`
+        app.UseOpenApi(); // Serves the registered OpenAPI/Swagger documents by default on `/swagger/{documentName}/swagger.json`
         app.UseSwaggerUi3(); // Serves the Swagger UI 3 web ui to view the OpenAPI/Swagger documents by default on `/swagger`
 ```
 
@@ -120,7 +127,7 @@ For more information on the `GroupNameFormat` property, have a look at [this com
 
 ## Post process the served OpenAPI/Swagger specification document
 
-You can post process a generated document with the `PostProcess` setting from `AddSwaggerDocument()` or `UseSwagger()` or use a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] (recommended).
+You can post process a generated document with the `PostProcess` setting from `AddSwaggerDocument()` or `UseOpenApi()` or use a custom [[Document Processor or Operation Processor|Document Processors and Operation Processors]] (recommended).
 
 ```csharp
 services.AddSwaggerDocument(document =>

@@ -140,6 +140,26 @@ public class LocationNotFoundException : Exception
 }
 ```
 
+## Response nullability
+
+By default responses in ASP.NET Core are nullable (i.e. you can return `null` in your operation).
+However because most people design their APIs to never return `null` the default in the spec generator is to make responses not nullable. 
+You can change this behavior globally by changing the `DefaultResponseReferenceTypeNullHandling` setting to `Null`.
+
+To specify the nullability of a specific response, use XML docs like this: 
+
+```csharp
+/// <response code="200" nullable="true">The order.</response>
+[HttpPost]
+[ProducesResponseType(typeof(Order), 200)]
+public IActionResult GetOrder(int id)
+{
+    ...
+}
+```
+
+For more information, have a look at [this PR](https://github.com/RicoSuter/NSwag/pull/2215).
+
 ## Specify the operation tags
 
 With the `OpenApiTagsAttribute` you can specify the Swagger/OpenAPI tags for a Web API action method: 
