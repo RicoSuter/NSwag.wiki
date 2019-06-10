@@ -56,21 +56,27 @@ Build with
 
 or use the following tag in the csproj: 
 
-    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+```xml
+<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+```
 
 so that all required DLLs are in the output folder (when used in CLI/NSwagStudio). Or use the following when used as MSBuild task: 
 
-    <Target Name="NSwag" AfterTargets="Build">
-      <Copy SourceFiles="@(Reference)" DestinationFolder="$(OutDir)References" />
-      <Exec Command="$(NSwagExe_Core20) run nswag.json /variables:Configuration=$(Configuration)" />
-      <RemoveDir Directories="$(OutDir)References" />
-    </Target>
+```xml
+<Target Name="NSwag" AfterTargets="Build">
+  <Copy SourceFiles="@(Reference)" DestinationFolder="$(OutDir)References" />
+  <Exec Command="$(NSwagExe_Core20) run nswag.json /variables:Configuration=$(Configuration)" />
+  <RemoveDir Directories="$(OutDir)References" />
+</Target>
+```
 
 **.NET Core 2.0**
 
 Because an ASP.NET Core 2.0 app is not published with all required DLLs, you have to add the following config to your .csproj: 
 
-    <PublishWithAspNetCoreTargetManifest>false</PublishWithAspNetCoreTargetManifest>
+```xml
+<PublishWithAspNetCoreTargetManifest>false</PublishWithAspNetCoreTargetManifest>
+```
 
 This makes the compiler output all required DLLs to the output directory. If you want to fully publish only once, use: 
 
