@@ -146,8 +146,25 @@ public class LocationNotFoundException : Exception
 
 By default responses in ASP.NET Core are nullable (i.e. you can return `null` in your operation).
 However because most people design their APIs to never return `null` the default in the spec generator is to make responses not nullable. 
-You can change this behavior globally by changing the `DefaultResponseReferenceTypeNullHandling` setting to `Null`.
+A not nullable response would look like this (OpenAPI 3): 
 
+```json
+"/pet/{petId}": {
+  "get": {
+    "responses": {
+      "200": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Pet"
+            }
+          }
+        }
+      },
+```
+
+You can change this behavior globally by changing the `DefaultResponseReferenceTypeNullHandling` setting to `Null`.
 To specify the nullability of a specific response, use XML docs like this: 
 
 ```csharp
@@ -158,6 +175,29 @@ public IActionResult GetOrder(int id)
 {
     ...
 }
+```
+
+A nullable response in OpenAPI 3 would look like this: 
+
+```json
+"/pet/{petId}": {
+  "get": {
+    "responses": {
+      "200": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "nullable": true,
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Pet"
+                }
+              ]
+            }
+          }
+        }
+      },
 ```
 
 For more information, have a look at [this PR](https://github.com/RicoSuter/NSwag/pull/2215).
