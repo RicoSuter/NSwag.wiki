@@ -15,7 +15,7 @@ Commands:
 
 - **run**: Executes an nswag.json config file (recommended)
 - **aspnetcore2openapi**: [[AspNetCoreToSwaggerCommand]]
-- **webapi2openapi**: [[WebApiToSwaggerCommand]] (should not be used for ASP.NET Core projects)
+- **webapi2openapi**: [[WebApiToOpenApiCommand]] (should not be used for ASP.NET Core projects)
 - **types2openapi**: [[TypesToOpenApiCommand]]
 - **openapi2csclient**: [[CSharpClientCommand]]
 - **openapi2cscontroller**: [[CSharpControllerCommand]]
@@ -93,7 +93,7 @@ To populate the info (title, description, version), host, basepath, and schemes 
                          /ServiceBasePath:"/api"
                          /ServiceSchemes:"http,https"
  
-[WebApiToSwaggerCommand.cs](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Commands/Commands/Generation/WebApi/WebApiToOpenApiCommand.cs)
+[WebApiToOpenApiCommand.cs](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Commands/Commands/Generation/WebApi/WebApiToOpenApiCommand.cs)
 
 ## Client Generators
 
