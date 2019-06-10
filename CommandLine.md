@@ -14,7 +14,7 @@ To see all available commands and parameters, run the command line application "
 Commands: 
 
 - **run**: Executes an nswag.json config file (recommended)
-- **aspnetcore2openapi**: [[AspNetCoreToSwaggerCommand]]
+- **aspnetcore2openapi**: [[AspNetCoreToOpenApiCommand]]
 - **webapi2openapi**: [[WebApiToOpenApiCommand]] (should not be used for ASP.NET Core projects)
 - **types2openapi**: [[TypesToOpenApiCommand]]
 - **openapi2csclient**: [[CSharpClientCommand]]
