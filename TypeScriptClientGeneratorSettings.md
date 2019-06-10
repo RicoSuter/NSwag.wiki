@@ -24,6 +24,7 @@ Inherits [[ClientGeneratorBaseSettings]]
 - **ProtectedMethods:** Methods which are generated with the `protected` keyword (usually used to provide an own implementation and call the protected in it)
 - **ImportRequiredTypes:** (default: true)
 - **UseGetBaseUrlMethod:** (must be implemented in the base class or extension code)
+    - Implement a method `getBaseUrl(defaultUrl: string, requestedUrl?: string) { return requestedUrl ? requestedUrl : defaultUrl; }`
 - **QueryNullValue**
 - **ExceptionClass**
 
