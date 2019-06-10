@@ -16,7 +16,7 @@ Commands:
 - **run**: Executes an nswag.json config file (recommended)
 - **aspnetcore2openapi**: [[AspNetCoreToSwaggerCommand]]
 - **webapi2openapi**: [[WebApiToSwaggerCommand]] (should not be used for ASP.NET Core projects)
-- **types2swagger**: [[TypesToSwaggerCommand]]
+- **types2openapi**: [[TypesToOpenApiCommand]]
 - **openapi2csclient**: [[CSharpClientCommand]]
 - **openapi2cscontroller**: [[CSharpControllerCommand]]
 - **openapi2tsclient**: [[TypeScriptClientCommand]]
@@ -121,7 +121,7 @@ Generate a Swagger/OpenAPI specification describing only the given .NET types:
                         /classnames:MyNamespace.Person,MyNamespace.Car 
                         /output:MySwagger.json
 
-[TypesToSwaggerCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/Generation/TypesToSwaggerCommand.cs)
+[TypesToOpenApiCommand.cs](https://github.com/RSuter/NSwag/blob/master/src/NSwag.Commands/Commands/Generation/TypesToOpenApiCommand.cs)
 
 ## JSON Schema converters
 

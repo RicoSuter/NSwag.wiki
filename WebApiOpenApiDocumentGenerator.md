@@ -16,8 +16,6 @@ var swaggerSpecification = document.ToJson();
 
 The generator internally uses [the JsonSchemaGenerator class from the NJsonSchema project](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas of the request and response DTO types.
 
-To generate the Swagger specification for Web API controllers in an external .NET assembly, use the [[WebApiAssemblyToSwaggerGenerator]] class.
-
 **ASP.NET Core**
 
 **Important: This reflection based generator will eventually be deprecated by the new APi Explorer based generator [[AspNetCoreOpenApiDocumentGenerator]]!**
