@@ -21,8 +21,8 @@ Web API specific
 
 Extension points
 
-- **OperationProcessors**: Processors to customize the Swagger generation of Web API operations (see [[Operation and Document Processors]])
-- **DocumentProcessors**: Processors to postprocess the generated Swagger specification (see [[Operation and Document Processors]])
+- **OperationProcessors**: Processors to customize the Swagger generation of Web API operations (see [[Document Processors and Operation Processors]])
+- **DocumentProcessors**: Processors to postprocess the generated Swagger specification (see [[Document Processors and Operation Processors]])
 
 Templating
 
