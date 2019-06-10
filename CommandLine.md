@@ -63,7 +63,7 @@ With the [[NSwag.MSBuild|MSBuild]] package you can pass, the current `Configurat
 
 ## Swagger Generators
 
-For ASP.NET Core apps, see [[AspNetCoreToSwaggerCommand]]
+For ASP.NET Core apps, see [[AspNetCoreToOpenApiCommand]]
 
 ### Deprecated 
 
