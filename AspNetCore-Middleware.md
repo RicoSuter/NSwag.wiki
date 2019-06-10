@@ -2,7 +2,7 @@
 
 The NuGet package provides extension methods to register the NSwag ASP.NET Core services and middlewares: 
 
-**The middlewares are based on the [[AspNetCoreOpenApiDocumentGenerator]] class which generates OpenAPI/Swagger specifications from ASP.NET Core controllers with the ASP.NET Core API Explorer. Check out this page for more insights about how to customize the generator output. This page is about setting up and configuring the middlewares in ASP.NET Core.**
+**The middlewares are based on the [[AspNetCoreOpenApiDocumentGenerator]] class which generates OpenAPI/Swagger specifications from ASP.NET Core controllers with the ASP.NET Core API Explorer.** 
 
 To use the middlewares, open `Startup.cs` and add the following code to `ConfigureServices()` (full samples below): 
 
