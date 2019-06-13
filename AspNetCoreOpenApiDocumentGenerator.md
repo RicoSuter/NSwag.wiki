@@ -12,7 +12,7 @@ This generator replaces the reflection based generator [[WebApiOpenApiDocumentGe
 
 ## DTO schemas
 
-The generator internally uses [the JsonSchemaGenerator class from the NJsonSchema project](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas of the request and response DTO types. All settings and extension points can also be used in NSwag (see wiki for more information).
+The generator internally uses the [`JsonSchemaGenerator` class from the NJsonSchema project](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas of the request and response DTO types. All settings and extension points can also be used in NSwag (see wiki for more information).
 
 ## OpenAPI related attributes 
 
