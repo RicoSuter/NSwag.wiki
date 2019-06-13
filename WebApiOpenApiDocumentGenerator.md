@@ -18,7 +18,7 @@ The generator internally uses [the JsonSchemaGenerator class from the NJsonSchem
 
 **ASP.NET Core**
 
-**Important: This reflection based generator will eventually be deprecated by the new APi Explorer based generator [[AspNetCoreOpenApiDocumentGenerator]]!**
+**Important: This reflection based generator is deprecated for ASP.NET Core projects and replaced by the new APi Explorer based generator [[AspNetCoreOpenApiDocumentGenerator]]!**
 
 When generating a Swagger specification for an ASP.NET Core application, set the `IsAspNetCore` setting to true. 
 
