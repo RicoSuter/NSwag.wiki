@@ -2,15 +2,15 @@
 - **Settings:** [[AspNetCoreOpenApiDocumentGeneratorSettings]]
 - **Usage:** Via code (below) or middleware: [[AddOpenApiDocument(), AddSwaggerDocument(), UseOpenApi()|AspNetCore Middleware]]
 
-This generator uses the [ASP.NET Core API Explorer](https://andrewlock.net/introduction-to-the-apiexplorer-in-asp-net-core/) service to generate specs and replaces the reflection based generator [[WebApiOpenApiDocumentGenerator]]. It is recommended to always use this generator for ASP.NET Core projects!
-
-The `AspNetCoreOpenApiDocumentGenerator` class is used to generate a OpenAPI/Swagger specification from ASP.NET Core controllers using the API Explorer and is used by the [[AspNetCore Middleware]] or via CLI. 
+This generator uses the [ASP.NET Core API Explorer](https://andrewlock.net/introduction-to-the-apiexplorer-in-asp-net-core/) service. The `AspNetCoreOpenApiDocumentGenerator` class is used to generate a OpenAPI/Swagger specification from ASP.NET Core controllers using the API Explorer and is used by the [[AspNetCore Middleware]] or via CLI. 
 
 The generator internally uses [the JsonSchemaGenerator class (NJsonSchema project)](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas of the request and response DTO types.
 
 **Important:** If you run this generator via [[NSwag.MSBuild|MSBuild]] as part of your `.csproj` build (after build target), you need to set `NoBuild` to true to avoid endless build recursions...
 
 **Remarks:** If you are using .NET Core >= v2.1, you may need to set the [CompatibilityVersion](https://docs.microsoft.com/en-us/aspnet/core/migration/20_21?view=aspnetcore-2.1#changes-to-startup).
+
+This generator replaces the reflection based generator [[WebApiOpenApiDocumentGenerator]]. **It is recommended to always use this generator for ASP.NET Core projects!**
 
 ## OpenAPI related attributes 
 
