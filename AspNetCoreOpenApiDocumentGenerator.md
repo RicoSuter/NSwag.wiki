@@ -2,7 +2,7 @@
 - **Settings:** [[AspNetCoreOpenApiDocumentGeneratorSettings]]
 - **Usage:** Via code (below) or middleware: [[AddOpenApiDocument(), AddSwaggerDocument(), UseOpenApi()|AspNetCore Middleware]]
 
-This generator uses the [ASP.NET Core API Explorer](https://andrewlock.net/introduction-to-the-apiexplorer-in-asp-net-core/) service to generate specs and will replaces the reflection based generator [[WebApiOpenApiDocumentGenerator]]. It is recommended to always use this generator for ASP.NET Core projects!
+This generator uses the [ASP.NET Core API Explorer](https://andrewlock.net/introduction-to-the-apiexplorer-in-asp-net-core/) service to generate specs and replaces the reflection based generator [[WebApiOpenApiDocumentGenerator]]. It is recommended to always use this generator for ASP.NET Core projects!
 
 The `AspNetCoreOpenApiDocumentGenerator` class is used to generate a OpenAPI/Swagger specification from ASP.NET Core controllers using the API Explorer and is used by the [[AspNetCore Middleware]] or via CLI. 
 
