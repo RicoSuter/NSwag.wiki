@@ -15,7 +15,7 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 
 ```xml
 <Target Name="NSwag" AfterTargets="Build">
-    <Exec Command="$(NSwagExe) run nswag.json /variables:Configuration=$(Configuration)"" />
+    <Exec Command="$(NSwagExe) run nswag.json /variables:Configuration=$(Configuration)" />
 </Target>
 ```
 
