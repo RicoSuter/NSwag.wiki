@@ -10,7 +10,7 @@ This generator uses the [ASP.NET Core API Explorer](https://andrewlock.net/intro
 
 This generator replaces the reflection based generator [[WebApiOpenApiDocumentGenerator]]. **It is recommended to always use this generator for ASP.NET Core projects!**
 
-## DTO schemas
+## Request, response and model schemas
 
 The generator internally uses the [`JsonSchemaGenerator` class from the NJsonSchema project](https://github.com/NJsonSchema/NJsonSchema/wiki/JsonSchemaGenerator) to generate the JSON Schemas of the request and response DTO types. All settings and extension points can also be used in NSwag (see wiki for more information).
 
