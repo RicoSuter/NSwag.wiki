@@ -67,7 +67,7 @@ For ASP.NET Core apps, see [[AspNetCoreToOpenApiCommand]]
 
 ### Deprecated 
 
-**These commands should not be used with ASP.NET Core**
+**The following commands should not be used with ASP.NET Core**
 
 To generate a Swagger/OpenAPI specification from a Web API controller in a .NET assembly, see [[WebApiOpenApiDocumentGenerator]] for more information:
 
