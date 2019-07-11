@@ -1,7 +1,14 @@
 - **Package:** NSwag.ApiDescription.Client
 - **Open issues:** [Label NSwag.ApiDescription.Design](https://github.com/RSuter/NSwag/labels/project%3A%20NSwag.ApiDescription.Design)
 
-TBD
+In the web project: 
+
+```
+    <OpenApiRetrieveDocuments>true</OpenApiRetrieveDocuments>
+    <OpenApiDocumentsDirectory>.</OpenApiDocumentsDirectory>
+```
+
+In the client project:
 
 ```
 <ServiceProjectReference
