@@ -19,3 +19,5 @@ In the client project:
  ClassName="MyOtherApiClient"
  GenerateNSwagTypeScriptOptions="/template:Angular /OperationGenerationMode:SingleClientFromOperationId /RxJsVersion:6 /UseSingletonProvider:true /InjectionTokenType:InjectionToken" />
 ```
+
+PR: https://github.com/RicoSuter/NSwag/pull/2226
