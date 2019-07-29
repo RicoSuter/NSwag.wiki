@@ -6,7 +6,7 @@ Inherits from [[ClientGeneratorBase]]
 The following code generates the TypeScript client code and DTO classes for a given Swagger specification: 
 
 ```cs
-var document = SwaggerDocument.FromUrl(swaggerSpecUrl);
+var document = OpenApiDocument.FromUrl(swaggerSpecUrl);
 
 var settings = new TypeScriptClientGeneratorSettings
 {
