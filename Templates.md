@@ -18,7 +18,7 @@ TypeScript
 
 **Community Templates:**
 
-If you have made a custom template and you want to share it, then this is the right place for that.
+If you have made a custom template and you want to share it, then this is the right place for that. Please put a GitHub link to your sources below.
 
 CSharp
 
