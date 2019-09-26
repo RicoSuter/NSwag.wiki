@@ -204,6 +204,12 @@ A nullable response in OpenAPI 3 would look like this:
 
 For more information, have a look at [this PR](https://github.com/RicoSuter/NSwag/pull/2215).
 
+## Nullable Reference Types (.NET Core 3/C# 8)
+
+NSwag supports handling of Nullable Reference Types: 
+
+![image](https://user-images.githubusercontent.com/2603405/65725507-21a8f700-e0b3-11e9-9a82-6cb139a12980.png)
+
 ## Specify the operation tags
 
 With the `OpenApiTagsAttribute` you can specify the Swagger/OpenAPI tags for a Web API action method: 
