@@ -204,7 +204,9 @@ A nullable response in OpenAPI 3 would look like this:
 
 For more information, have a look at [this PR](https://github.com/RicoSuter/NSwag/pull/2215).
 
-## Nullable Reference Types (.NET Core 3/C# 8)
+## .NET Core 3 and C# 8
+
+### Nullable Reference Types
 
 NSwag supports handling of Nullable Reference Types: 
 
