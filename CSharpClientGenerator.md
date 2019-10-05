@@ -5,7 +5,12 @@
 The following code generates the C# client code and DTO classes from a given Swagger specification: 
 
 ```csharp
-var document = await OpenApiDocument.FromJsonAsync("...");
+
+System.Net.WebClient wclient = new System.Net.WebClient();         
+
+var document = await OpenApiDocument.FromJsonAsync(wclient.DownloadString("Https://RestAPIaddress.json"));
+
+wclient.Dispose();
 
 var settings = new CSharpClientGeneratorSettings
 {
