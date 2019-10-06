@@ -8,7 +8,7 @@ The following code generates the C# client code and DTO classes from a given Swa
 
 System.Net.WebClient wclient = new System.Net.WebClient();         
 
-var document = await OpenApiDocument.FromJsonAsync(wclient.DownloadString("Https://RestAPIaddress.json"));
+var document = await OpenApiDocument.FromJsonAsync(wclient.DownloadString("Https://SwaggerSpecificationURL.json"));
 
 wclient.Dispose();
 
