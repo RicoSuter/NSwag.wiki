@@ -7,7 +7,7 @@ To use the command line tool `nswag.exe` (.NET 4.6+) / `dotnet-nswag.dll` (.NET 
 - [[NSwag NPM Module|NSwag.NPM]]: Bindings for the .NET 4.6+ and .NET Core command line tools (depending on installed framework/OS platform)
 - [Download latest **NSwagStudio MSI installer**](http://rsuter.com/Projects/NSwagStudio/installer.php) or install package `NSwagStudio` via [Chocolatey](https://chocolatey.org/): After installing the application, the path to the `nswag.exe` binary is registered in the `PATH` variable so that the tool can be used in the Windows command line. 
 - [Download the latest command line tools](http://rsuter.com/Projects/NSwagStudio/archive.php): Extract the ZIP archive and use the `nswag.exe` binary in the Windows command line. 
-- [NSwag.MSBuild NuGet package](https://github.com/NSwag/NSwag/wiki/MSBuild)
+- [NSwag.MSBuild NuGet package](https://github.com/RicoSuter/NSwag/wiki/NSwag.MSBuild)
 
 To see all available commands and parameters, run the command line application "nswag.exe" without parameters and enter "help" as command. All "input" parameters accept file paths, URLs and JSON data. 
 
