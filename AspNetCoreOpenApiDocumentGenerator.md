@@ -55,6 +55,10 @@ The default behavior can be changed with the `WebApiOpenApiDocumentGeneratorSett
 
 There are [many more attributes](https://github.com/RicoSuter/NJsonSchema/wiki/JsonSchemaGenerator#provided-njsonschema-attributes) to control DTO schema generation.
 
+**BindRequiredAttribute** (ASP.NET Core)
+
+Requires that an HTTP operation parameter is bound. Makes the parameter not-nullable and required in the specification.
+
 ## Specify the operation response type and description
 
 In ASP.NET Core you should only use ASP.NET Core attributes and avoid `SwaggerResponseAttribute`s and `SwaggerDefaultResponseAttribute`s. 
