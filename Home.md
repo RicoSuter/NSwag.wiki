@@ -11,7 +11,7 @@
 
 **Automated/CLI:**
 
-- Run as part of the [[MSBuild]] process
+- Run as part of the [[NSwag.MSBuild|MSBuild]] process
 - [[Command Line|CommandLine]] (via NPM or MSI Installer)
 - ([[T4 templates|T4]]) (outdated, not recommended)
 
