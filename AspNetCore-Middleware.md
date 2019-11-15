@@ -160,9 +160,9 @@ The `PostProcess` and `TransformToExternalPath` config might be needed when serv
 
 See [sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/NSwag/tree/master/src/NSwag.Sample.NETCore20/Startup.cs)
 
-## Enable authorization in generator and Swagger UI
+## Enable authentication in generator and Swagger UI
 
-### Add OAuth2 authorization (OpenAPI 3)
+### Add OAuth2 authentication (OpenAPI 3)
 
 ```Csharp
 // Add security definition and scopes to document
@@ -219,7 +219,7 @@ app.UseSwaggerUi3(settings =>
 - [OperationSecurityScopeProcessor](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Generation/Processors/Security/OperationSecurityScopeProcessor.cs) (Reflection based): Scans the AuthorizeAttribute attributes on controllers and action methods and adds the given roles as security scopes to the OpenAPI specification
 - [AspNetCoreOperationSecurityScopeProcessor](https://github.com/RicoSuter/NSwag/blob/master/src/NSwag.Generation.AspNetCore/Processors/AspNetCoreOperationSecurityScopeProcessor.cs) (ASP.NET Core metadata based): For ASP.NET Core 2.2+ it is recommended to use the `AspNetCoreOperationSecurityScopeProcessor` instead of the `OperationSecurityScopeAppender` as it will use the metadata exposed by ASP.NET Core and should produce better results.
 
-### Enable API Key authorization
+### Enable API Key authentication
 
 ```csharp
 services.AddOpenApiDocument(document => 
@@ -237,7 +237,7 @@ services.AddOpenApiDocument(document =>
 });
 ```
 
-### Enable JWT authorization
+### Enable JWT authentication
 
 You achieve this by telling NSwag to use API key authorization. Inside the API key text box in the Swagger UI you will need to paste in `Bearer {your JWT key}`
 
