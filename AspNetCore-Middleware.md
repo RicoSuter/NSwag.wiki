@@ -162,6 +162,8 @@ See [sample project: Advanced Config (.NET Core 2.0)](https://github.com/RSuter/
 
 ## Enable authentication in generator and Swagger UI
 
+TODO: Add PKCE Auth: https://github.com/RicoSuter/NSwag/issues/2375#issuecomment-554394786
+
 ### Add OAuth2 authentication (OpenAPI 3)
 
 ```Csharp
