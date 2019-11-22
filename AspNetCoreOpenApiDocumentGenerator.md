@@ -34,6 +34,10 @@ Defines the operation tags. See [Specify the operation tags](https://github.com/
 
 Adds extension data to the document (when applied to a controller class), an operation or parameter. 
 
+**OpenApiBodyParameterAttribute([mimeType])**
+
+Specifies that the operation consumes the POST body (internally).
+
 **SwaggerResponseAttribute(httpAction, type)** (not recommended/deprecated, use ASP.NET Core's `ProducesResponseTypeAttribute` instead)
 
 Defines the response type of a Web API action method and HTTP action. See [Specify the response type of an action](https://github.com/NSwag/NSwag/wiki/WebApiOpenApiDocumentGenerator#specify-the-response-type-of-an-action). 
