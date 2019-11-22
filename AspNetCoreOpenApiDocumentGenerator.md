@@ -36,7 +36,7 @@ Adds extension data to the document (when applied to a controller class), an ope
 
 **OpenApiBodyParameterAttribute([mimeType])**
 
-Specifies that the operation consumes the POST body (internally).
+Specifies that the operation consumes the POST body. This is used when the body is read programmatically in the operation and **not** specified as a method parameter (`[FromBody]`).
 
 **SwaggerResponseAttribute(httpAction, type)** (not recommended/deprecated, use ASP.NET Core's `ProducesResponseTypeAttribute` instead)
 
