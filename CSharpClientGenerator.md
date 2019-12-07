@@ -49,6 +49,16 @@ var code = generator.GenerateFile();
 
 ## Customize the generated client class
 
+### Provide base path via HttpClient
+
+Set InjectHttpClient to true.
+
+Set UseBaseUrl to false.
+
+Use a BaseAddress with a / at the end.
+
+https://stackoverflow.com/a/23438417/876814
+
 ### Extend the generated partial class
 
 If you generate a C# client class, then it is marked as partial: 
