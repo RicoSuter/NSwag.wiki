@@ -51,11 +51,10 @@ var code = generator.GenerateFile();
 
 ### Provide base path via HttpClient
 
-Set InjectHttpClient to true.
+- Set InjectHttpClient to true.
+- Set UseBaseUrl to false.
 
-Set UseBaseUrl to false.
-
-Use a BaseAddress with a / at the end.
+You must place a slash at the end of the BaseAddress of the injected HttpClient.
 
 https://stackoverflow.com/a/23438417/876814
 
