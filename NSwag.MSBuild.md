@@ -58,6 +58,7 @@ For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` (e.g. `$(NS
 - NSwagExe_Core21
 - NSwagExe_Core22
 - NSwagExe_Core30
+- NSwagExe_Core31
 - NSwagDir
 - NSwagDir_Core10
 - NSwagDir_Core11
@@ -65,6 +66,7 @@ For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` (e.g. `$(NS
 - NSwagDir_Core21
 - NSwagDir_Core22
 - NSwagDir_Core30
+- NSwagDir_Core31
 
 [NSwag.MSBuild.props](https://github.com/RSuter/NSwag/blob/master/src/NSwag.MSBuild/NSwag.MSBuild.props)
 
