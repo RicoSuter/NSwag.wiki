@@ -1,4 +1,5 @@
 - **Package:** NSwag.Generation.AspNetCore
+- **Type:** [NSwag.Generation.AspNetCore.AspNetCoreOpenApiDocumentGeneratorSettings](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation.AspNetCore/versions/latest?type=NSwag.Generation.AspNetCore.AspNetCoreOpenApiDocumentGeneratorSettings&namespace=NSwag.Generation.AspNetCore&assembly=netstandard-2.0)
 - **Settings for:** [[AspNetCoreOpenApiDocumentGenerator]]
 
 Available properties: 
