@@ -1,4 +1,5 @@
 - **Package:** NSwag.Generation.AspNetCore
+- **Type:** [NSwag.Generation.AspNetCore.AspNetCoreOpenApiDocumentGenerator](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation.AspNetCore/versions/latest?type=NSwag.Generation.AspNetCore.AspNetCoreOpenApiDocumentGenerator&namespace=All&assembly=netstandard-2.0)
 - **Settings:** [[AspNetCoreOpenApiDocumentGeneratorSettings]]
 - **Usage:** Via code (below) or middleware: [[AddOpenApiDocument(), AddSwaggerDocument(), UseOpenApi()|AspNetCore Middleware]]
 
