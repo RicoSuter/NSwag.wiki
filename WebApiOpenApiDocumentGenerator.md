@@ -1,4 +1,5 @@
 - **Package:** NSwag.Generation.WebApi
+- **Type:** [NSwag.Generation.WebApi.WebApiOpenApiDocumentGenerator](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation.WebApi/versions/latest?type=NSwag.Generation.WebApi.WebApiOpenApiDocumentGenerator&namespace=NSwag.Generation.WebApi&assembly=netstandard-2.0)
 - **Settings:** [[WebApiOpenApiDocumentGeneratorSettings]]
 - **Usage:** Code (below)
 
