@@ -2,8 +2,9 @@
 - **Type:** [NSwag.Generation.WebApi.WebApiOpenApiDocumentGeneratorSettings](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation.WebApi/versions/latest?type=NSwag.Generation.WebApi.WebApiOpenApiDocumentGeneratorSettings&namespace=NSwag.Generation.WebApi&assembly=netstandard-2.0)
 - **Settings for:** [[WebApiOpenApiDocumentGenerator]]
 
-[Available properties](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation.WebApi/versions/latest?type=NSwag.Generation.WebApi.WebApiOpenApiDocumentGeneratorSettings&namespace=NSwag.Generation.WebApi&assembly=netstandard-2.0)
+List of all setting properties:
 
+- [WebApiOpenApiDocumentGeneratorSettings](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation.WebApi/versions/latest?type=NSwag.Generation.WebApi.WebApiOpenApiDocumentGeneratorSettings&namespace=NSwag.Generation.WebApi&assembly=netstandard-2.0)
 - [OpenApiDocumentGeneratorSettings](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation/versions/latest?type=NSwag.Generation.OpenApiDocumentGeneratorSettings&namespace=NSwag.Generation&assembly=netstandard-2.0)
 - [JsonSchemaGeneratorSettings](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NJsonSchema/versions/latest?type=NJsonSchema.Generation.JsonSchemaGeneratorSettings&namespace=NJsonSchema.Generation&assembly=netstandard-2.0) (from the [NJsonSchema project](http://njsonschema.org))
 
