@@ -69,7 +69,7 @@ public class WebApiApplication : System.Web.HttpApplication
 		...
 ```
 
-Be careful about settings.GeneratorSettings.DefaultUrlTemplate`, make sure the DefaultUrlTemplate is the same as you configured in `config.Routes.MapHttpRoute`, otherwise you will encounter exception as following:
+Be careful about `settings.GeneratorSettings.DefaultUrlTemplate`, make sure the DefaultUrlTemplate is the same as you configured in `config.Routes.MapHttpRoute`, otherwise you will encounter exception as following:
 > The method 'Post' on path '/api/admin/v/product' is registered multiple times
 
 Now, start the web project and browse to "http:/localhost:port/swagger" and the Swagger UI should be loaded.
