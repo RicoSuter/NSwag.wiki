@@ -1,4 +1,4 @@
-This page explains how to use the NSwag OWIN middleware in your "Global.asax"-based web project. It is recommended to migrate your project to a completely OWIN-based project and use the [[OWIN middleware]] directly. The OWIN middlewares will be deprecated eventually and will not receive many bug fixes and new features.
+This page explains how to use the NSwag OWIN middleware in your "Global.asax"- based web project. It is recommended to migrate your project to a completely OWIN-based project and use the [[OWIN middleware]] directly. The OWIN middlewares will be deprecated eventually and will not receive many bug fixes and new features.
 
 [Sample project](https://github.com/NSwag/NSwag/tree/master/src/NSwag.Sample.NetGlobalAsax)
 
@@ -69,7 +69,7 @@ public class WebApiApplication : System.Web.HttpApplication
 		...
 ```
 
-Be careful about settings.GeneratorSettings.DefaultUrlTemplate,make sure the DefaultUrlTemplate is the same as you configured in config.Routes.MapHttpRoute, otherwise you will encounter exception as following:
+Be careful about settings.GeneratorSettings.DefaultUrlTemplate, make sure the DefaultUrlTemplate is the same as you configured in config.Routes.MapHttpRoute, otherwise you will encounter exception as following:
 > The method 'Post' on path '/api/admin/v/product' is registered multiple times
 
 Now, start the web project and browse to "http:/localhost:port/swagger" and the Swagger UI should be loaded.
