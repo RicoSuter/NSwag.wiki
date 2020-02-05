@@ -22,7 +22,7 @@ Inherits [[CSharpGeneratorBaseSettings]]
 - **HttpClientType:** Specifies the HttpClient type. By default the 'System.Net.Http.HttpClient' is used.
 - **ParameterDateTimeFormat:** Specifies the format for DateTime type method parameters (default: s).
 - **GenerateUpdateJsonSerializerSettingsMethod:** Generate the UpdateJsonSerializerSettings method (must be implemented in the base class otherwise, default: true)
-- **UseRequestAndResponseSerializationSettings:** Gets or sets a value indicating whether to generate different request and response serialization settings (default: false).
+- **UseRequestAndResponseSerializationSettings:** Value indicating whether to generate different request and response serialization settings (default: false).
 - **SerializeTypeInformation:** Indicates whether the generated client will automatically use `TypeNameHandling.Auto` property of the `Newtonsoft.Json` serializer. Furthermore, this option will update the generated client code for the correct use of the property. For more information about the property see: [Newtonsoft.Json documentation](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_TypeNameHandling.htm)
 - **QueryNullValue:** The null value used for query parameters which are null (default: '').
 - **ExposeJsonSerializerSettings:** Specifies whether to expose the JsonSerializerSettings property (default: false).
