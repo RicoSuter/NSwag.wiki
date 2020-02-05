@@ -7,9 +7,9 @@ Inherits [[ClientGeneratorBaseSettings]]
 
 - **[CSharpGeneratorSettings](https://github.com/NJsonSchema/NJsonSchema/wiki/CSharpGeneratorSettings)**: The C# DTO class generator settings (implemented in NJsonSchema)
     - **Namespace:** The namespace of the client and DTO classes
-- **AdditionalNamespaceUsages**
-- **AdditionalContractNamespaceUsages**
-- **ResponseArrayType** (default: `System.Collections.Generic.ICollection`)
-- **ResponseDictionaryType** (default: `System.Collections.Generic.IDictionary`)
-- **ParameterArrayType** (default: `System.Collections.Generic.IEnumerable`)
-- **ParameterDictionaryType** (default: `System.Collections.Generic.IDictionary`)
+- **AdditionalNamespaceUsages:** The additional namespace usages.
+- **AdditionalContractNamespaceUsages:** The additional contract namespace usages.
+- **ResponseArrayType:** The generic array .NET type of operation responses (default: 'System.Collections.Generic.ICollection').
+- **ResponseDictionaryType:** The generic dictionary .NET type of operation responses (default: 'System.Collections.Generic.IDictionary').
+- **ParameterArrayType:** The generic array .NET type of operation parameters (default: 'System.Collections.Generic.IEnumerable').
+- **ParameterDictionaryType:** The generic dictionary .NET type of operation parameters (default: 'System.Collections.Generic.IDictionary').
