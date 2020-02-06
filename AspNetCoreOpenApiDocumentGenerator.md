@@ -217,7 +217,7 @@ For more information, have a look at [this PR](https://github.com/RicoSuter/NSwa
 
 ### Support for System.Text.Json
 
-NSwag cannot support System.Text.Json because the library does not expose metadata to generate schemas. However we internally use a Newtonsoft.JSON contact resolver so that the schema is generated with the Newtonsoft.JSON schema rules:
+NSwag cannot support System.Text.Json because the library does not expose metadata to generate schemas. However we internally use a Newtonsoft.JSON contract resolver so that the schema is generated with the Newtonsoft.JSON schema rules:
 
 See this epic for more information: https://github.com/RicoSuter/NSwag/issues/2243
 
