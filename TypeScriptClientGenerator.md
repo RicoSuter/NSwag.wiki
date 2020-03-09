@@ -203,3 +203,54 @@ class GeoClient extends generated.GeoClientBase {
     }
 }
 ```
+
+## Inject an Authorization header
+
+To inject a dynamic authorization header into the request use the following params in your nswag.json
+
+```json
+  "codeGenerators": {
+    "openApiToTypeScriptClient": {
+      "clientBaseClass": "AuthorizedApiBase",
+      "configurationClass": "IConfig",
+      "extensionCode": "AuthorizedApiBase.ts",
+      [...]
+    }
+  }
+```
+
+And provide the flowing typescript code
+```ts
+/**
+ * Configuration interface needed in base class.
+ * The config is provided to the API client at initialization time.
+ * API clients inherit from #AuthorizedApiBase and provide the config.
+ */
+export interface IConfig {
+  /**
+   * Returns a valid value for the Authorization header.
+   * Used to dynamically inject the current auth header.
+   */
+  getAuthorization: () => string;
+}
+
+/**
+ * The base class for all API clients.
+ * Injects Authorization header into the requests, see #transformOptions.
+ */
+export class AuthorizedApiBase {
+  private readonly config: IConfig;
+
+  protected constructor(config: IConfig) {
+    this.config = config;
+  }
+
+  protected transformOptions = (options: RequestInit): Promise<RequestInit> => {
+    options.headers = {
+      ...options.headers,
+      Authorization: this.config.getAuthorization(),
+    };
+    return Promise.resolve(options);
+  };
+}
+```
