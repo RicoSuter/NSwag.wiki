@@ -263,7 +263,7 @@ services.AddOpenApiDocument(document =>
 });
 ```
 
-This applies the security scheme to the [specific operations](https://github.com/RicoSuter/NSwag/issues/2304) that require it:
+As an alternative, this applies the security scheme only to the [specific operations](https://github.com/RicoSuter/NSwag/issues/2304) that require it:
 
 ```csharp
 services.AddOpenApiDocument(document =>
