@@ -243,6 +243,8 @@ services.AddOpenApiDocument(document =>
 
 You achieve this by telling NSwag to use API key authorization. Inside the API key text box in the Swagger UI you will need to paste in `Bearer {your JWT key}`
 
+This applies the [security scheme](https://swagger.io/docs/specification/authentication/) to the whole document:
+
 ```csharp
 services.AddMvc();
 services.AddOpenApiDocument(document =>
@@ -258,6 +260,24 @@ services.AddOpenApiDocument(document =>
     document.OperationProcessors.Add(
         new AspNetCoreOperationSecurityScopeProcessor("JWT"));
 //      new OperationSecurityScopeProcessor("JWT"));
+});
+```
+
+This applies the security scheme to the [specific operations](https://github.com/RicoSuter/NSwag/issues/2304) that require it:
+
+```csharp
+services.AddOpenApiDocument(document =>
+{
+    document.DocumentProcessors.Add(
+        new SecurityDefinitionAppender("JWT",
+        new OpenApiSecurityScheme
+        {
+            Type = OpenApiSecuritySchemeType.ApiKey,
+            Name = "Authorization",
+            In = OpenApiSecurityApiKeyLocation.Header,
+            Description = "Type into the textbox: Bearer {your JWT token}."
+        }));
+    document.OperationProcessors.Add(new AspNetCoreOperationSecurityScopeProcessor("JWT"));
 });
 ```
 
