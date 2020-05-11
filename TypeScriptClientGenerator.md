@@ -222,22 +222,18 @@ To inject a dynamic authorization header into the request use the following para
 And provide the flowing typescript code
 ```ts
 /**
- * Configuration interface needed in base class.
+ * Configuration class needed in base class.
  * The config is provided to the API client at initialization time.
  * API clients inherit from #AuthorizedApiBase and provide the config.
  */
-export interface IConfig {
+export class IConfig {
   /**
    * Returns a valid value for the Authorization header.
    * Used to dynamically inject the current auth header.
    */
-  getAuthorization: () => string;
+  getAuthorization: () => 'the-authentication-token';
 }
 
-/**
- * The base class for all API clients.
- * Injects Authorization header into the requests, see #transformOptions.
- */
 export class AuthorizedApiBase {
   private readonly config: IConfig;
 
