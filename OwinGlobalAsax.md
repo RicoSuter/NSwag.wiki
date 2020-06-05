@@ -32,7 +32,7 @@ In the `system.webServer` tag, set `runAllManagedModulesForAllRequests` to `true
 ```xml
 <system.webServer>
 	...
-	<modules runAllManagedModulesForAllRequests="true">
+	<modules runAllManagedModulesForAllRequests="true" />
 		...
 ```
 
