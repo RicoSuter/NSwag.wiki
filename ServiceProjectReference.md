@@ -21,3 +21,9 @@ In the client project:
 ```
 
 PR: https://github.com/RicoSuter/NSwag/pull/2226
+
+***
+
+Note: `ServiceProjectReference` appears to have been renamed to `OpenApiReference`. Some sources that may be useful for updating the documentation here:
+* https://github.com/RicoSuter/NSwag/issues/2251#issuecomment-534312570
+* https://docs.microsoft.com/en-us/aspnet/core/web-api/microsoft.dotnet-openapi?view=aspnetcore-3.1
