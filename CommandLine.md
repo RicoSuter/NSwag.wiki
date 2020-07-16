@@ -51,6 +51,10 @@ You can use variables in the document and replace them via command line. Just de
       ],
 ```
 
+You can define multiple variables by seperate key value pairs with a comma.
+
+    nswag run /variables:Configuration=Release,SecondVariable=true
+
 As you can see, you can define the default variables with the `defaultVariables` properties and use it with `$(MyVariable)`.
 
 You can now replace the parameter via command line
