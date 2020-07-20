@@ -234,7 +234,7 @@ services.AddOpenApiDocument(document =>
     });
 
     document.OperationProcessors.Add(
-        new AspNetCoreOperationSecurityScopeProcessor("bearer"));
+        new AspNetCoreOperationSecurityScopeProcessor("apikey"));
 //      new OperationSecurityScopeProcessor("apikey"));
 });
 ```
