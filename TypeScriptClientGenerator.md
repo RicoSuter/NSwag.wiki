@@ -214,6 +214,7 @@ To inject a dynamic authorization header into the request use the following para
       "clientBaseClass": "AuthorizedApiBase",
       "configurationClass": "IConfig",
       "extensionCode": "AuthorizedApiBase.ts",
+      "useTransformOptionsMethod": true,
       [...]
     }
   }
