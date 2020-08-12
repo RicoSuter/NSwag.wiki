@@ -47,7 +47,7 @@ Sample projects:
 First, you need to install the required NSwag NuGet packages. 
 
 - [NSwag.AspNetCore](https://www.nuget.org/packages/NSwag.AspNetCore)
-- If you are using .NET Core >= v2.1 with new API Explorer based generator, you may need to set the [CompatibilityVersion](https://docs.microsoft.com/en-us/aspnet/core/migration/20_21?view=aspnetcore-2.1#changes-to-startup)
+- If you are using .NET Core >= v2.1 and < 3.0 with new API Explorer based generator, you may need to set the [CompatibilityVersion](https://docs.microsoft.com/en-us/aspnet/core/migration/20_21?view=aspnetcore-2.1#changes-to-startup)
 - If you are using .NET Core <= v2.0 or ASP.NET Core with full .NET Framework, you may need to muanually install [Microsoft.AspNetCore.StaticFiles](https://www.nuget.org/packages/Microsoft.AspNetCore.StaticFiles)
 
 ## Register the middleware
