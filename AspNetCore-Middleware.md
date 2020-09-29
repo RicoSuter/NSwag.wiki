@@ -81,6 +81,14 @@ public class Startup
         // Add OpenAPI/Swagger middlewares
         app.UseOpenApi(); // Serves the registered OpenAPI/Swagger documents by default on `/swagger/{documentName}/swagger.json`
         app.UseSwaggerUi3(); // Serves the Swagger UI 3 web ui to view the OpenAPI/Swagger documents by default on `/swagger`
+        
+        // Register the middleware before UseRouting()
+        //app.UseRouting();
+        //app.UseEndpoints(endpoints =>
+                //{
+                    //endpoints.MapControllers();
+                //});
+    }
 ```
 
 # Customization
