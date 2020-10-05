@@ -1,12 +1,12 @@
 - **Package:** NSwag.Generation.WebApi
-- **Type:** [NSwag.Generation.WebApi.WebApiOpenApiDocumentGeneratorSettings](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation.WebApi/versions/latest?type=NSwag.Generation.WebApi.WebApiOpenApiDocumentGeneratorSettings&namespace=NSwag.Generation.WebApi&assembly=netstandard-2.0)
+- **Type:** [NSwag.Generation.WebApi.WebApiOpenApiDocumentGeneratorSettings](https://apimundo.com/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation.WebApi/versions/latest?type=NSwag.Generation.WebApi.WebApiOpenApiDocumentGeneratorSettings&namespace=NSwag.Generation.WebApi&assembly=netstandard-2.0)
 - **Settings for:** [[WebApiOpenApiDocumentGenerator]]
 
 List of all setting properties:
 
-- [WebApiOpenApiDocumentGeneratorSettings](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation.WebApi/versions/latest?type=NSwag.Generation.WebApi.WebApiOpenApiDocumentGeneratorSettings&namespace=NSwag.Generation.WebApi&assembly=netstandard-2.0) inherits from
-- [OpenApiDocumentGeneratorSettings](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation/versions/latest?type=NSwag.Generation.OpenApiDocumentGeneratorSettings&namespace=NSwag.Generation&assembly=netstandard-2.0) inherits from
-- [JsonSchemaGeneratorSettings](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NJsonSchema/versions/latest?type=NJsonSchema.Generation.JsonSchemaGeneratorSettings&namespace=NJsonSchema.Generation&assembly=netstandard-2.0) (from the [NJsonSchema project](http://njsonschema.org))
+- [WebApiOpenApiDocumentGeneratorSettings](https://apimundo.com/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation.WebApi/versions/latest?type=NSwag.Generation.WebApi.WebApiOpenApiDocumentGeneratorSettings&namespace=NSwag.Generation.WebApi&assembly=netstandard-2.0) inherits from
+- [OpenApiDocumentGeneratorSettings](https://apimundo.com/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Generation/versions/latest?type=NSwag.Generation.OpenApiDocumentGeneratorSettings&namespace=NSwag.Generation&assembly=netstandard-2.0) inherits from
+- [JsonSchemaGeneratorSettings](https://apimundo.com/organizations/nuget-org/nuget-feeds/public/packages/NJsonSchema/versions/latest?type=NJsonSchema.Generation.JsonSchemaGeneratorSettings&namespace=NJsonSchema.Generation&assembly=netstandard-2.0) (from the [NJsonSchema project](http://njsonschema.org))
 
 ## Details
 

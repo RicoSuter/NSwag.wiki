@@ -1,5 +1,5 @@
 - **Package:** NSwag.Core
-- **Type:** [NSwag.OpenApiDocument](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Core/versions/latest?type=NSwag.OpenApiDocument&namespace=NSwag&assembly=netstandard-2.0)
+- **Type:** [NSwag.OpenApiDocument](https://apimundo.com/organizations/nuget-org/nuget-feeds/public/packages/NSwag.Core/versions/latest?type=NSwag.OpenApiDocument&namespace=NSwag&assembly=netstandard-2.0)
 
 Class to describe an OpenAPI 3.0.0 or Swagger 2.0 specification. Head over to the [official OpenAPI 3 specification](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.0.md/) for more information. 
 

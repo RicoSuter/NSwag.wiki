@@ -1,5 +1,5 @@
 - **Package:** NSwag.CodeGeneration.TypeScript
-- **Type:** [NSwag.CodeGeneration.TypeScript.TypeScriptClientGenerator](https://apiverse.io/organizations/nuget-org/nuget-feeds/public/packages/NSwag.CodeGeneration.TypeScript/versions/latest?type=NSwag.CodeGeneration.TypeScript.TypeScriptClientGenerator&namespace=NSwag.CodeGeneration.TypeScript&assembly=netstandard-2.0)
+- **Type:** [NSwag.CodeGeneration.TypeScript.TypeScriptClientGenerator](https://apimundo.com/organizations/nuget-org/nuget-feeds/public/packages/NSwag.CodeGeneration.TypeScript/versions/latest?type=NSwag.CodeGeneration.TypeScript.TypeScriptClientGenerator&namespace=NSwag.CodeGeneration.TypeScript&assembly=netstandard-2.0)
 - **Settings:** [[TypeScriptClientGeneratorSettings]]
 
 Inherits from [[ClientGeneratorBase]]
