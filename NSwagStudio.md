@@ -1,4 +1,4 @@
-**MSI installer:** [Download latest **NSwagStudio MSI installer**](http://rsuter.com/Projects/NSwagStudio/installer.php) (Windows Desktop application)
+**MSI installer:** [Download latest **NSwagStudio MSI installer**](https://rsuter.com/Projects/NSwagStudio/installer.php) (Windows Desktop application)
 
 **Chocolatey package:** [NSwagStudio](https://chocolatey.org/packages/nswagstudio)
 
