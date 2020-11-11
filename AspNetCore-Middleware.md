@@ -1,5 +1,6 @@
 - **Package:** NSwag.AspNetCore 
     - .NETStandard 1.6+, .NET Standard 2.0, .NET Core and .NET 4.5.1+
+    - Supports ASP.NET Core 2.1 - 5.0
 
 The NuGet package provides extension methods to register the NSwag ASP.NET Core services and middlewares: 
 
