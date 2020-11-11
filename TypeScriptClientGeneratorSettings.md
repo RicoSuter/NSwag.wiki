@@ -16,3 +16,7 @@
 - **RxJsVersion**
 - **UseSingletonProvider**
 - **InjectionTokenType**
+
+**Fetch template only:**
+
+- **UseAbortSignal**
