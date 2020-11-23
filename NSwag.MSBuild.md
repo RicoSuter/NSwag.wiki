@@ -59,6 +59,7 @@ For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` (e.g. `$(NS
 - NSwagExe_Core22
 - NSwagExe_Core30
 - NSwagExe_Core31
+- NSwagExe_Net50
 - NSwagDir
 - NSwagDir_Core10
 - NSwagDir_Core11
