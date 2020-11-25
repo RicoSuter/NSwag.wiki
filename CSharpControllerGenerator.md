@@ -8,8 +8,10 @@ Generates Web API/ASP.NET Core controllers from a Swagger/OpenAPI specification.
 
 To generate ASP.NET Core controllers set: 
 
-- AspNetNamespace = "Microsoft.AspNetCore.Mvc"
-- ControllerBaseClass = "Microsoft.AspNetCore.Mvc.Controller"
+```cs
+ControllerTarget = CSharpControllerTarget.AspNetCore
+ControllerBaseClass = "Microsoft.AspNetCore.Mvc.Controller"
+```
 
 ### CLI example
 
