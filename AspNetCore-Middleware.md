@@ -334,3 +334,10 @@ Also see: https://github.com/RicoSuter/NSwag/pull/2196
 For more info, see [[CommandLine]] or [[MSBuild]]. 
 
 [![](https://user-images.githubusercontent.com/2603405/47795762-5d143780-dd23-11e8-849a-a56d4b1dbd42.png)](https://user-images.githubusercontent.com/2603405/47795762-5d143780-dd23-11e8-849a-a56d4b1dbd42.png)
+
+## Generate specification in YAML format
+
+```csharp
+app.UseOpenApi(p => p.Path = "/swagger/{documentName}/swagger.yaml");
+app.UseSwaggerUi3(p => p.DocumentPath = "/swagger/{documentName}/swagger.yaml");
+```
