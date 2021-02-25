@@ -23,10 +23,10 @@
 
 ## Tutorials
 
-- [Video Tutorial: How to integrate NSwag into your ASP.NET Core Web API project (5 mins)](https://www.youtube.com/watch?v=lF9ZZ8p2Ciw)
 - [Integrate the NSwag toolchain into your ASP.NET Web API project](https://blog.rsuter.com/nswag-tutorial-integrate-the-nswag-toolchain-into-your-asp-net-web-api-project/)
 - [Generate an Angular 2 TypeScript client from an existing ASP.NET Web API web assembly](https://blog.rsuter.com/nswag-tutorial-generate-an-angular-2-typescript-client-from-an-existing-asp-net-web-api-web-assembly/)
 - [Implement a custom operation processor to define ReDoc code samples](https://blog.rsuter.com/nswag-tutorial-implement-a-custom-operation-processor-to-define-redoc-code-samples/)
+- [ASP.NET Core API with multiple versions, OpenAPI generation and Azure API Management](https://blog.rsuter.com/versioned-aspnetcore-apis-with-openapi-generation-and-azure-api-management/)
 
 ## Swagger/OpenAPI Document
 
