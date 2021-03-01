@@ -251,3 +251,24 @@ export class AuthorizedApiBase {
   };
 }
 ```
+
+This is a working solution for Angular 9
+
+```ts
+export class AuthorizedApiBase {
+  
+  authToken = '';
+  protected constructor() {
+  }
+  
+  setAuthToken(token: string) {
+	  this.authToken = token;
+  }
+
+
+  protected transformOptions(options: any): Promise<any> {
+    options.headers = options.headers.append('authorization', `Bearer ${this.authToken}`);
+    return Promise.resolve(options);
+  }
+}
+```
