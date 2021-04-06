@@ -123,7 +123,7 @@ Check out [the NJsonSchema documentation](https://github.com/NJsonSchema/NJsonSc
 
 ### Extension code variables
 
-In the `ExtensionCode` you can use the `{clientClasses}` variable which generates a mapping dictionary for all generated client classes. The output will look like: 
+In the `ExtensionCode` you can use the `{clientClasses}` variable which generates a mapping dictionary for all generated client classes. Note: ensure the placeholder is exactly as written without spaces. The output will look like: 
 
 ```javascript
 {"PersonController": PersonController, "CompanyController": CompanyController}
