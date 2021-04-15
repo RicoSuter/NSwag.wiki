@@ -19,25 +19,14 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 </Target>
 ```
 
-**Recommended for .NET Core 2.0/2.1:**
+**Recommended for .NET Core/NET5 and later:**
 
 ```xml
 <Target Name="NSwag" AfterTargets="Build">
-  <Copy SourceFiles="@(ReferencePath)" DestinationFolder="$(OutDir)References" />
-  <Exec Command="$(NSwagExe_Core20) run nswag.json /variables:Configuration=$(Configuration)" />
-  <RemoveDir Directories="$(OutDir)References" />
+  <Exec EnvironmentVariables="ASPNETCORE_ENVIRONMENT=Development" Command="$(NSwagExe_Core31) run nswag.json /variables:Configuration=$(Configuration)" />
 </Target>
 ```
 
-**Recommended for .NET Core 2.2:**
-
-```xml
-<Target Name="NSwag" AfterTargets="Build">
-  <Copy SourceFiles="@(ReferencePath)" DestinationFolder="$(OutDir)References" />
-  <Exec Command="$(NSwagExe_Core22) run nswag.json /variables:Configuration=$(Configuration),OutDir=$(OutDir)" />
-  <RemoveDir Directories="$(OutDir)References" />
-</Target>
-```
 
 For more information about the missing DLLs in .NET Core, see [[Assembly loading#net-core]].
 
@@ -46,28 +35,19 @@ More information on [nswag run](https://github.com/RSuter/NSwag/wiki/CommandLine
 **Runtime:**
 
 If you need to run the NSwag command line in x86 mode, use the `$(NSwagExe_x86)` placeholder.
-For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` (e.g. `$(NSwagExe_Core20)` for .NET Core 2.0) should be used instead of `$(NSwagExe)`.
+For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` or  `$(NSwagExe_Net##)` (e.g. `$(NSwagExe_Core31)` for .NET Core 3.1) should be used instead of `$(NSwagExe)`.
 
 **Available properties:** 
 
 - NSwagExe
 - NSwagExe_x86
-- NSwagExe_Core10
-- NSwagExe_Core11
-- NSwagExe_Core20
 - NSwagExe_Core21
-- NSwagExe_Core22
-- NSwagExe_Core30
 - NSwagExe_Core31
 - NSwagExe_Net50
 - NSwagDir
-- NSwagDir_Core10
-- NSwagDir_Core11
-- NSwagDir_Core20
 - NSwagDir_Core21
-- NSwagDir_Core22
-- NSwagDir_Core30
 - NSwagDir_Core31
+- NSwagDir_Net50
 
 [NSwag.MSBuild.props](https://github.com/RSuter/NSwag/blob/master/src/NSwag.MSBuild/NSwag.MSBuild.props)
 
