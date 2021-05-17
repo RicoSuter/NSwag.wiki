@@ -22,8 +22,16 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 **Recommended for .NET Core/NET5 and later:**
 
 ```xml
-<Target Name="NSwag" AfterTargets="Build">
-  <Exec EnvironmentVariables="ASPNETCORE_ENVIRONMENT=Development" Command="$(NSwagExe_Core31) run nswag.json /variables:Configuration=$(Configuration)" />
+<PropertyGroup>
+  <TargetsTriggeredByCompilation>NSwag</TargetsTriggeredByCompilation>
+</PropertyGroup>
+
+<Target Name="NSwag" Condition=" '$(Configuration)' == 'Debug' ">
+  <Message Importance="High" Text="$(NSwagExe_Net50) run nswag.json /variables:Configuration=$(Configuration)" />
+
+  <Exec WorkingDirectory="$(ProjectDir)" EnvironmentVariables="ASPNETCORE_ENVIRONMENT=Development" Command="$(NSwagExe_Net50) run nswag.json /variables:Configuration=$(Configuration)" />
+
+  <Delete Files="$(ProjectDir)\obj\$(MSBuildProjectFile).NSwag.targets" /> <!-- This thingy trigger project rebuild -->
 </Target>
 ```
 
