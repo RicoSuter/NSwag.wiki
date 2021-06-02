@@ -250,7 +250,7 @@ services.AddOpenApiDocument(document =>
 
 ### Enable JWT authentication
 
-You achieve this by telling NSwag to use API key authorization. Inside the API key text box in the Swagger UI you will need to paste in `Bearer {your JWT key}`
+You achieve this by telling NSwag to use JWT token authorization.
 
 This applies the [security scheme](https://swagger.io/docs/specification/authentication/) to the whole document:
 
@@ -258,17 +258,17 @@ This applies the [security scheme](https://swagger.io/docs/specification/authent
 services.AddMvc();
 services.AddOpenApiDocument(document =>
 {
-    document.AddSecurity("JWT", Enumerable.Empty<string>(), new OpenApiSecurityScheme
+    document.AddSecurity("Bearer", Enumerable.Empty<string>(), new OpenApiSecurityScheme
     {
-        Type = OpenApiSecuritySchemeType.ApiKey,
-        Name = "Authorization",
-        In = OpenApiSecurityApiKeyLocation.Header,
-        Description = "Type into the textbox: Bearer {your JWT token}."
+        Type = OpenApiSecuritySchemeType.Http,
+        Scheme = JwtBearerDefaults.AuthenticationScheme,
+        BearerFormat = "JWT", 
+        Description = "Type into the textbox: {your JWT token}."
     });
 
     document.OperationProcessors.Add(
-        new AspNetCoreOperationSecurityScopeProcessor("JWT"));
-//      new OperationSecurityScopeProcessor("JWT"));
+        new AspNetCoreOperationSecurityScopeProcessor("Bearer"));
+//      new OperationSecurityScopeProcessor("Bearer"));
 });
 ```
 
@@ -277,16 +277,14 @@ As an alternative, this applies the security scheme only to the [specific operat
 ```csharp
 services.AddOpenApiDocument(document =>
 {
-    document.DocumentProcessors.Add(
-        new SecurityDefinitionAppender("JWT",
-        new OpenApiSecurityScheme
-        {
-            Type = OpenApiSecuritySchemeType.ApiKey,
-            Name = "Authorization",
-            In = OpenApiSecurityApiKeyLocation.Header,
-            Description = "Type into the textbox: Bearer {your JWT token}."
-        }));
-    document.OperationProcessors.Add(new AspNetCoreOperationSecurityScopeProcessor("JWT"));
+    document.AddSecurity("Bearer", new OpenApiSecurityScheme
+    {
+        Type = OpenApiSecuritySchemeType.Http,
+        Scheme = JwtBearerDefaults.AuthenticationScheme,
+        BearerFormat = "JWT", 
+        Description = "Type into the textbox: {your JWT token}."
+    });
+    document.OperationProcessors.Add(new AspNetCoreOperationSecurityScopeProcessor("Bearer"));
 });
 ```
 
