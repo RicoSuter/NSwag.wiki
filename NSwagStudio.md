@@ -1,4 +1,4 @@
-**MSI installer:** [Download latest **NSwagStudio MSI installer**](https://github.com/RicoSuter/NSwag/releases/latest/download/NSwagStudio.msi) (Windows Desktop application)
+**MSI installer:** [Download latest **NSwagStudio MSI installer (NSwagStudio.msi)**](https://github.com/RicoSuter/NSwag/releases) (Windows Desktop application)
 
 **Chocolatey package:** [NSwagStudio](https://chocolatey.org/packages/nswagstudio)
 
