@@ -175,6 +175,8 @@ TODO: Add PKCE Auth: https://github.com/RicoSuter/NSwag/issues/2375#issuecomment
 
 ### Add OAuth2 authentication (OpenAPI 3)
 
+**Ensure that the page 'oauth2-redirect.html' is allowed as Redirect URL on the Swagger UI route (e.g. `https://localhost:5001/swagger/oauth2-redirect.html`).**
+
 ```Csharp
 // Add security definition and scopes to document
 services.AddOpenApiDocument(document =>
@@ -248,11 +250,9 @@ services.AddOpenApiDocument(document =>
 });
 ```
 
-### Enable JWT authentication
+### Enable manual JWT token authentication 
 
 You achieve this by telling NSwag to use JWT token authorization.
-
-**Ensure that the pate 'oauth2-redirect.html' is allowed as Redirect URL on the Swagger UI route (e.g. `https://localhost:5001/swagger/oauth2-redirect.html`).**
 
 This applies the [security scheme](https://swagger.io/docs/specification/authentication/) to the whole document:
 
