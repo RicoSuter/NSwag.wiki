@@ -252,6 +252,8 @@ services.AddOpenApiDocument(document =>
 
 You achieve this by telling NSwag to use JWT token authorization.
 
+**Ensure that the pate 'oauth2-redirect.html' is allowed as Redirect URL on the Swagger UI route (e.g. `https://localhost:5001/swagger/oauth2-redirect.html`).**
+
 This applies the [security scheme](https://swagger.io/docs/specification/authentication/) to the whole document:
 
 ```csharp
