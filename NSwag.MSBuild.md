@@ -45,13 +45,17 @@ For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` or  `$(NSwa
 
 - NSwagExe
 - NSwagExe_x86
+- NSwagExe_Core21
 - NSwagExe_Core31
 - NSwagExe_Net50
 - NSwagExe_Net60
+- NSwagExe_Net70
 - NSwagDir
+- NSwagDir_Core21
 - NSwagDir_Core31
 - NSwagDir_Net50
 - NSwagDir_Net60
+- NSwagDir_Net70
 
 [NSwag.MSBuild.props](https://github.com/RSuter/NSwag/blob/master/src/NSwag.MSBuild/NSwag.MSBuild.props)
 
