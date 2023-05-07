@@ -1,5 +1,9 @@
 This roadmap may change. 
 
+## NSwag v14
+
+https://github.com/RicoSuter/NSwag/issues/2181
+
 ## NSwag v13
 
 https://github.com/RSuter/NSwag/issues/1700
