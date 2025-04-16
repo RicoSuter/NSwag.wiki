@@ -1,6 +1,6 @@
 Package: **NSwag.MSBuild**
 
-Important for .NET Core: [[Assembly loading#net-core]]
+Important for modern .NET (non-framework): [[Assembly loading#net-core]]
 
 After installing the `NSwag.MSBuild` NuGet package in your project, you can use the variable `$(NSwagExe)` in your `.csproj` file to run the NSwag command line tool in an MSBuild target. This way the tools can easily be updated via NuGet. The `/controller` parameter can be omitted to generate a Swagger specification for all controllers. 
 
@@ -19,7 +19,7 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 </Target>
 ```
 
-**Recommended for .NET Core/NET5 and later:**
+### Recommended for .NET 8 and later:
 
 ```xml
 <PropertyGroup>
@@ -27,35 +27,28 @@ After installing the `NSwag.MSBuild` NuGet package in your project, you can use 
 </PropertyGroup>
 
 <Target Name="NSwag" AfterTargets="PostBuildEvent" Condition=" '$(Configuration)' == 'Debug' ">
-  <Exec WorkingDirectory="$(ProjectDir)" EnvironmentVariables="ASPNETCORE_ENVIRONMENT=Development" Command="$(NSwagExe_Net50) run nswag.json /variables:Configuration=$(Configuration)" />
+  <Exec WorkingDirectory="$(ProjectDir)" EnvironmentVariables="ASPNETCORE_ENVIRONMENT=Development" Command="$(NSwagExe_Net80) run nswag.json /variables:Configuration=$(Configuration)" />
 </Target>
 ```
-
 
 For more information about the missing DLLs in .NET Core, see [[Assembly loading#net-core]].
 
 More information on [nswag run](https://github.com/RSuter/NSwag/wiki/CommandLine#execute-nswag-configuration-document). 
 
-**Runtime:**
+### Runtime:
 
 If you need to run the NSwag command line in x86 mode, use the `$(NSwagExe_x86)` placeholder.
-For .NET Core projects, one of the placeholders `$(NSwagExe_Core##)` or  `$(NSwagExe_Net##)` (e.g. `$(NSwagExe_Core31)` for .NET Core 3.1) should be used instead of `$(NSwagExe)`.
+For modern .NET projects, one of the placeholders `$(NSwagExe_Net##)` (e.g. `$(NSwagExe_Net90)` for .NET 8) should be used instead of `$(NSwagExe)`.
 
 **Available properties:** 
 
 - NSwagExe
 - NSwagExe_x86
-- NSwagExe_Core21
-- NSwagExe_Core31
-- NSwagExe_Net50
-- NSwagExe_Net60
-- NSwagExe_Net70
+- NSwagExe_Net80
+- NSwagExe_Net90
 - NSwagDir
-- NSwagDir_Core21
-- NSwagDir_Core31
-- NSwagDir_Net50
-- NSwagDir_Net60
-- NSwagDir_Net70
+- NSwagDir_Net80
+- NSwagDir_Net90
 
 [NSwag.MSBuild.props](https://github.com/RSuter/NSwag/blob/master/src/NSwag.MSBuild/NSwag.MSBuild.props)
 
