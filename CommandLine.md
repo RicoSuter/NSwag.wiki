@@ -4,7 +4,7 @@ Important for .NET Core: [[Assembly loading#net-core]]
 
 To use the command line tool `nswag.exe` (.NET 4.6+) / `dotnet-nswag.dll` (.NET Core), choose one of the following methods: 
 
-- .NET Global Tool: `dotnet tool install --global NSwag.ConsoleCore`
+- **.NET Global Tool:** `dotnet tool install --global NSwag.ConsoleCore`
 - [NSwag.MSBuild NuGet package](https://github.com/RicoSuter/NSwag/wiki/NSwag.MSBuild)
 - [Download latest **NSwagStudio MSI installer**](https://github.com/RicoSuter/NSwag/releases) or install package `NSwagStudio` via [Chocolatey](https://chocolatey.org/): After installing the application, the path to the `nswag.exe` binary is registered in the `PATH` variable so that the tool can be used in the Windows command line. 
 - [[NSwag NPM Module|NSwag.NPM]]: Bindings for the .NET 4.6+ and .NET Core command line tools (depending on installed framework/OS platform)
